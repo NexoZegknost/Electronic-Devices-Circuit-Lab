@@ -1,10 +1,10 @@
-% Lab 6 -- Exercise 10  |  Nguyễn Huỳnh Hữu Đức – 2510290  |  Mini Project B, complete system  |  Status: Replace (new)
+% Lab 6 -- Exercise 10  |  Nguyễn Huỳnh Hữu Đức – 2510290  |  Mini Project 2, complete system  |  Status: Replace (new)
 % Netlist (Lab6/Ex10.asc): VBUS b0 0 PULSE(24 12 10m 50u 50u 10m 30m) AC 1 ; VRIP bus b0 SINE(0 1 100)
 %   RA bus div 100k ; RB div 0 10k ; U0 LT1013 follower (div -> in) ; input side Ex08 ; output side Ex09 (VISO = 100 V)
 % ngspice cross-check: .four 100 V(ob,gb): DC 4.931 V, H1(100 Hz) = 0.203 V (-9.8 deg); .ac: G0 = 0.2055, f-3dB = 632 Hz;
 %   12 V level: 2.34 V average with ripple (2.466 V without ripple)
-\exercise{Complete Isolated Bus-Voltage Monitor}{Replace}{New -- Mini Project B, complete system}
-\statusreason{Final exercise of Mini Project~B: the blocks of Exercises~6.6, 6.8 and 6.9 are connected into one product and
+\exercise{Complete Isolated Bus-Voltage Monitor}{Replace}{New -- Mini Project 2, complete system}
+\statusreason{Final exercise of Mini Project~2: the blocks of Exercises~6.6, 6.8 and 6.9 are connected into one product and
 characterised in the time and frequency domains.}
 
 \task{Connect the divider and buffer (Exercise~6.6) to the isolation amplifier (Exercises~6.8--6.9). Side B floats at 100\,V.
@@ -64,14 +64,16 @@ Response time to the bus step: $\tau = 1/(2\pi\cdot638) = 0.25$\,ms, 10--90\,\% 
 ; .meas AC G0 FIND mag(V(ob,gb)) AT=1
 ; .meas AC f3dB WHEN mag(V(ob,gb))=G0/sqrt(2) FALL=1
 \end{spice}
-\simfig{ex10_sim}{Bus voltage and isolated output in the time domain, and frequency response of the monitor (Exercise 6.10)}
+\simfig{ex10_sim_1}{Bus voltage \texttt{V(bus)} and isolated output \texttt{V(ob,gb)} in the time domain: 24\,V to 12\,V step with 100\,Hz ripple (Exercise 6.10)}
+\simfig{ex10_sim_2}{Frequency response of the monitor, \texttt{V(ob,gb)}: magnitude (solid) and phase (dotted) (Exercise 6.10)}
+\simfig{ex10_sim_3}{Fourier spectrum of the isolated output \texttt{V(ob,gb)} (Exercise 6.10)}
 
 \subsubsection*{Theory vs. Simulation}
 \begin{comparison}[3]{Theory vs. simulation, Exercise 6.10}
-\cmprow{Overall gain $G$ (\texttt{.ac}, 1\,Hz)}{V/V}{0.2055}{\todo{LTspice}}{}
-\cmprow{$-3$\,dB bandwidth}{Hz}{638}{\todo{LTspice}}{}
-\cmprow{DC output at 24\,V (\texttt{.four})}{V}{4.931}{\todo{LTspice}}{}
-\cmprow{100\,Hz ripple at the output (\texttt{.four} $H_1$)}{V}{0.203}{\todo{LTspice}}{}
+\cmprow{Overall gain $G$ (\texttt{.ac}, 1\,Hz)}{V/V}{0.2055}{0.2054}{$-0.05$}
+\cmprow{$-3$\,dB bandwidth}{Hz}{638}{632}{$-0.9$}
+\cmprow{DC output at 24\,V (\texttt{.four})}{V}{4.931}{4.931}{0.0}
+\cmprow{100\,Hz ripple at the output (\texttt{.four} $H_1$)}{V}{0.203}{0.203}{$-0.1$}
 \end{comparison}
 
 \subsubsection*{Questions}

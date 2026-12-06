@@ -1,11 +1,11 @@
-% Lab 6 -- Exercise 4  |  Nguyễn Huỳnh Hữu Đức – 2510290  |  Mini Project A, block 4  |  Status: Replace (new)
+% Lab 6 -- Exercise 4  |  Nguyễn Huỳnh Hữu Đức – 2510290  |  Mini Project 1, block 4  |  Status: Replace (new)
 % Netlist (Lab6/Ex04.asc): VCC v12 0 12 ; VDRV drv 0 PULSE(0 11 1m 1u 1u 4m 10m)
 %   RG drv g 100 ; M1 d g 0 0 SW ; RFAN v12 f1 24 ; LFAN f1 d 1m ; DFLY d k 1N5819 ; RFLY v12 k {RF}
 %   RBL drv bl 47k ; QL led_k bl 0 QLAB ; DLED led_a led_k QTLP690C ; RLED v12 led_a 1k
 % ngspice cross-check: Ifan = 0.505 A (incl. LED), VDS(on) = 0.111 V, VCEsat = 0.116 V,
 %   Vpk = 12.37 V with the diode, 9.3 kV without (no breakdown in the level-1 model)
-\exercise{Power Stage: MOSFET Fan Driver and LED Indicator}{Replace}{New -- Mini Project A, block 4}
-\statusreason{New exercise of Mini Project~A. It reuses the MOSFET switch of Lab~5 (Exercises~5.8--5.9) and the BJT switch of Lab~3 in one power stage.}
+\exercise{Power Stage: MOSFET Fan Driver and LED Indicator}{Replace}{New -- Mini Project 1, block 4}
+\statusreason{New exercise of Mini Project~1. It reuses the MOSFET switch of Lab~5 (Exercises~5.8--5.9) and the BJT switch of Lab~3 in one power stage.}
 
 \task{The op-amp cannot supply the 0.5\,A of a 12\,V fan. An N-MOSFET switches the fan (modelled as $R = 24\,\Omega$ in series
 with $L = 1$\,mH) and a BJT switches an indicator LED. The Schmitt-trigger output is replaced by the pulse source
@@ -13,7 +13,7 @@ with $L = 1$\,mH) and a BJT switches an indicator LED. The Schmitt-trigger outpu
 Calculate the fan current, $R_{DS(on)}$, $V_{DS(on)}$, the LED current and the base current, and check that the BJT is saturated.
 Simulate both cases and compare the drain voltage peak when the fan is switched off.}
 
-\photofig{fan_80mm.jpg}{A 12\,V brushless cooling fan, the load of Mini Project~A}{source: Wikimedia Commons, see credits}
+\photofig{fan_80mm.jpg}{A 12\,V brushless cooling fan, the load of Mini Project~1}{source: Wikimedia Commons, see credits}
 
 \begin{knowledge}{Switching inductive loads and driving LEDs}
 \begin{itemize}[leftmargin=*,itemsep=2pt]
@@ -66,11 +66,11 @@ the 1\,$\mu$s switching time: $v_L \approx 1\,\text{mH}\cdot0.5\,\text{A}/1\,\mu
 
 \subsubsection*{Theory vs. Simulation}
 \begin{comparison}[3]{Theory vs. simulation, Exercise 6.4}
-\cmprow{Fan current $I_{FAN}$}{A}{0.495}{\todo{LTspice}}{}
-\cmprow{$V_{DS(on)}$}{V}{0.11}{\todo{LTspice}}{}
-\cmprow{LED current}{mA}{10}{\todo{LTspice}}{}
-\cmprow{Drain peak with diode}{V}{12.4}{\todo{LTspice}}{}
-\cmprow{Drain peak without diode}{V}{$\gg 100$}{\todo{LTspice}}{}
+\cmprow{Fan current $I_{FAN}$}{A}{0.495}{0.4954}{0.07}
+\cmprow{$V_{DS(on)}$}{V}{0.11}{0.111}{0.7}
+\cmprow{LED current}{mA}{10}{10.04}{0.4}
+\cmprow{Drain peak with diode}{V}{12.4}{12.37}{$-0.25$}
+\cmprow{Drain peak without diode}{V}{$\gg 100$}{7797}{--}
 \end{comparison}
 \begin{solution}
 The level-1 MOSFET model has no breakdown voltage, so without the diode the simulation shows a peak of several kilovolts.

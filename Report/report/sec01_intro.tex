@@ -11,7 +11,7 @@ Các bài thực hành mô phỏng của môn \courseName{} (\courseCode) hiện
 \end{itemize}
 
 \subsection*{Phạm vi}
-Đề bài ánh xạ 6 chương mô phỏng của tài liệu gốc sang 6 bài lab mới (Bảng 1 của đề). Tài liệu nhóm nộp gồm \textbf{5 lab hoàn chỉnh}:
+Đề bài ánh xạ 6 chương mô phỏng của tài liệu gốc sang 6 bài lab mới (Bảng 1 của đề). Tài liệu nhóm nộp gồm \textbf{6 lab hoàn chỉnh}:
 
 \begin{table}[H]\centering\renewcommand{\arraystretch}{1.25}
 \begin{tabular}{l l l}
@@ -22,12 +22,13 @@ Lab 2 & Ch.~2 -- Diode Circuits Analysis & \texttt{.dc}, \texttt{.tran}, biến 
 Lab 3 & Ch.~3 -- Bipolar Junction Transistor & phân cực, khoá BJT, gương dòng, optocoupler \\
 Lab 4 & Ch.~5 -- Operational Amplifier & \texttt{.ac}, bộ lọc, Schmitt trigger \\
 Lab 5 & Ch.~6 -- Field Effect Transistor & JFET, MOSFET, nested \texttt{.dc}, chuyển mạch tải cảm \\
+Lab 6 & Ch.~7 (không có đề; theo yêu cầu giảng viên) & Schmitt trigger, quạt điều khiển theo nhiệt độ, đo điện áp bus cách ly (opto + op-amp) \\
 \bottomrule
 \end{tabular}
 \caption{Các lab trong tài liệu thực hành mới}
 \end{table}
 
-Lab~6 (Ch.~7 -- 24 Hour Project for Midterm) gồm các bài tổng hợp nội dung Lab~1--3 (điện trở tương đương, dòng điện, diode, Zener, BJT). Nhóm không tìm thấy đề bài của chương này trong tài liệu gốc được cung cấp (tài liệu nhận được chỉ có Ch.~1 đến Ch.~6), nên không có cơ sở để chuyển đổi và không viết được Lab~6. Khung Lab~6 (\texttt{labs/lab6}) vẫn được giữ lại để bổ sung khi có tài liệu gốc. Các chương và mục dùng Altium Designer (Ch.~4, phần Altium của Ch.~5, Ch.~6) và Ch.~8 nằm ngoài phạm vi theo đề.
+Lab~6 (Ch.~7 -- 24 Hour Project for Midterm) không có bài tập trong tài liệu gốc (tài liệu nhận được chỉ có Ch.~1 đến Ch.~6). Theo yêu cầu của giảng viên ngày 05/12/2026, nhóm xây dựng Lab~6 gồm hai mini project: (1) quạt tự động điều khiển theo nhiệt độ bằng Schmitt trigger dùng op-amp và (2) bộ đo điện áp bus cách ly dùng optocoupler và op-amp. Lab~6 có 10 bài chính (Ex~6.1--6.10, trạng thái \textit{Thay thế}) và 4 bài nâng cao (Adv~6.A1--6.A4). Các chương và mục dùng Altium Designer (Ch.~4, phần Altium của Ch.~5, Ch.~6) và Ch.~8 nằm ngoài phạm vi theo đề.
 
 \subsection*{Sản phẩm}
 \begin{table}[H]\centering\renewcommand{\arraystretch}{1.25}
@@ -36,7 +37,7 @@ Lab~6 (Ch.~7 -- 24 Hour Project for Midterm) gồm các bài tổng hợp nội 
 \textbf{STT} & \textbf{Sản phẩm (Bảng 3 của đề)} & \textbf{File nộp} \\ \midrule
 1 & Tài liệu thực hành mới & \texttt{manual.pdf} + mã nguồn LaTeX (\texttt{manual.tex}, \texttt{labs/}, \texttt{shared/}) \\
 2 & File lời giải cho giảng viên & \texttt{solutions.pdf} \\
-3 & File mô phỏng LTspice & \texttt{ltspice/Lab1/Ex01.asc} \dots{} \texttt{ltspice/Lab5/Adv02.asc} (60 file), nén \texttt{.zip} \\
+3 & File mô phỏng LTspice & \texttt{ltspice/Lab1/Ex01.asc} \dots{} \texttt{ltspice/Lab6/Adv04.asc} (74 file), nén \texttt{.zip} \\
 4 & Hướng dẫn cài đặt offline & \texttt{install\_guide.pdf} \\
 5 & Báo cáo dự án (Phần B) & \texttt{report.pdf} và \texttt{report.docx} \\
 \bottomrule

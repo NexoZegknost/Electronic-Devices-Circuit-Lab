@@ -1,94 +1,95 @@
-% Lab 6 -- Advanced Exercise 2  |  Nguyễn Huỳnh Hữu Đức – 2510290  |  Mini Project B
-% Netlist (Lab6/Adv02.asc): Ex09 circuit with VIN = 2.182 V and VISO = 0 +
-%   open-loop channel: GOL 0 la2 in 0 2m ; DLED2 la2 lc2 LEDIR ; VLED2 lc2 0 0 ; BPDOL gb ool I=Ipd(I(VLED2)) ; ROL ool gb 254k
-% ngspice cross-check: servo output 4.931 V for every AG/TA; open loop 4.926 V (AG=1, 25 C), 4.261 V (70 C), 5.295 V (0 C),
-%   3.448 V (AG=0.7, 25 C), 2.983 V (AG=0.7, 70 C)
-\advexercise{Ageing and Temperature: Open Loop versus Servo Loop}{\texttt{.step param} (two parameters), \texttt{.op}, \texttt{.meas}}
+% Lab 6 -- Advanced Exercise 2  |  Nguyễn Huỳnh Hữu Đức – 2510290  |  Mini Project 1
+% Netlist (Lab6/Adv02.asc): Ex03 circuit (VTEMP = 30) with BNTC I=V(vref,vs)/Rsens(V(temp))
+%   RW1 vref vhi 3k ; RW2 vhi vlo 43k ; RW3 vlo 0 5.1k ; U2 LT1013 (+vlo, -vs -> flo) ; U3 LT1013 (+vs, -vhi -> fhi)
+%   DF1 flo fault ; DF2 fhi fault ; RF fault 0 10k ; DG1 out gor ; DG2 fault gor ; RGP gor 0 100k ; RG gor g 100 ; M1 + fan + DFLY
+%   RBA fault ba 47k ; QA al_k ba 0 ; DALM al_a al_k QTLP690C ; RALM v12 al_a 1k
+% ngspice cross-check: MODE 0: Vs = 2.82 V, fault = 0, fan off; MODE 1: Vs = 0, fault = 10.72 V, gate 10.24 V, fan on;
+%   MODE 2: Vs = 5.10 V, fault = 10.73 V, fan on
+\advexercise{Fail-Safe Fan: Detecting an Open or Shorted Sensor}{Window comparator, \texttt{.step param}, \texttt{if()}, \texttt{.op}}
 
 \subsubsection*{Objective}
-Industrial isolation amplifiers are guaranteed for 10--20 years over $-40$ to $85\,^\circ$C. During that time the LED of
-an optocoupler loses light output. This exercise compares, side by side and with the same full-scale input, an
-optocoupler used directly (open loop) and the servo-loop isolation of Project~B, while the LED ages and the temperature
-changes.
+What does the fan of Mini Project~1 do if the NTC wire breaks? $V_S$ drops to 0\,V, the controller ``sees'' a very cold
+temperature and the fan never starts: the power supply overheats. Safety-related products must be \emph{fail-safe}: every
+detectable fault must lead to the safe state. Here a window comparator watches $V_S$; outside the plausible range it
+forces the fan ON and lights an alarm LED.
 
-\begin{knowledge}{Why feedback removes drift}
+\begin{knowledge}{Window comparator and fail-safe design}
 \begin{itemize}[leftmargin=*,itemsep=2pt]
-  \item Open loop: $V_{OUT} \propto \mathrm{CTR}$, so every relative change of the CTR appears 1:1 at the output.
-  \item Servo loop: $V_{OUT} = K_3 (R_2/R_1) V_{IN}$. Ageing and temperature change the LED light, but both photodiodes see
-        the same light, so $K_3$ stays constant. The loop simply raises $I_F$ to compensate, as long as U1 can still deliver
-        the current (headroom).
-  \item Engineering rule: put the uncertain element \emph{inside} the loop and use stable, matched elements for the feedback.
-  \item In LTspice two \texttt{.step} lines create all combinations (here $3\times3 = 9$ operating points). Plot a measurement
-        against one parameter with \emph{Plot .step'ed .meas data}.
+  \item A \textbf{window comparator} uses two comparators: one output goes high when the signal is below $V_{LO}$, the other
+        when it is above $V_{HI}$. Two diodes combine them into one FAULT signal (diode OR, Lab~2).
+  \item The window is chosen so that every \emph{physically possible} temperature lies inside it, while the two typical
+        faults lie outside: NTC open $\Rightarrow V_S \approx 0$; NTC shorted $\Rightarrow V_S \approx V_{REF}$.
+  \item The safe state of a cooling fan is ON. A second diode OR adds FAULT to the gate drive, so either the Schmitt
+        trigger \emph{or} a fault switches the MOSFET on.
+  \item In LTspice the fault is injected with \texttt{if()}: \texttt{MODE = 1} replaces the NTC by 1\,G$\Omega$ (open),
+        \texttt{MODE = 2} by 1\,$\Omega$ (short).
 \end{itemize}
-\further{\href{https://docs.broadcom.com/doc/AV00-0291EN}{Broadcom: Analog isolation using HCNR201/200}}
+\further{\href{https://en.wikipedia.org/wiki/Fail-safe}{Fail-safe} \textbullet\ \href{https://en.wikipedia.org/wiki/Comparator}{Comparator (window comparator)}}
 \end{knowledge}
 
 \subsubsection*{Task}
-\task{Both channels receive $V_{IN} = 2.182$\,V. The open-loop channel drives a second LED with a constant current
-$I_F = 2\,\text{mA/V}\cdot V_{IN} = 4.36$\,mA and reads its photocurrent across $R_{OL} = 254$\,k$\Omega$, which calibrates it to
-4.93\,V for a new part at 25\,$^\circ$C. Step $AG$ = 1, 0.85, 0.7 and $T_A$ = 0, 25, 70\,$^\circ$C. Calculate both outputs for
-every case and the worst-case error of each channel.}
-\circuitfig{adv02}{Circuit of Advanced Exercise 6.A2: servo-loop and open-loop optocoupler channels}
+\task{The resistor chain $R_{W1} = 3$\,k$\Omega$, $R_{W2} = 43$\,k$\Omega$, $R_{W3} = 5.1$\,k$\Omega$ from $V_{REF}$ sets $V_{HI}$ and $V_{LO}$.
+\begin{enumerate}[label=(\alph*),itemsep=1pt]
+  \item Calculate $V_{HI}$, $V_{LO}$ and the temperature range that is accepted as valid.
+  \item For the three cases normal (30\,$^\circ$C), NTC open and NTC shorted, predict $V_S$, FAULT, the gate voltage and whether the fan and the alarm LED are on.
+  \item Simulate the three cases with \texttt{.step param MODE list 0 1 2}.
+\end{enumerate}}
+\circuitfig{adv02}{Circuit of Advanced Exercise 6.A2: fail-safe fan with window comparator}
 \components{
 \begin{itemize}[leftmargin=*,itemsep=1pt]
-  \item Servo channel: Exercise~6.9 ($V_{ISO} = 0$). Open channel: VCCS \texttt{GOL} (2\,mA/V), LED \texttt{LEDIR}, sense source \texttt{VLED2}, PD \texttt{I=Ipd(I(VLED2))}, $R_{OL} = 254$\,k$\Omega$.
-  \item \texttt{.step param AG list 1 0.85 0.7} and \texttt{.step param TA list 0 25 70}.
+  \item Mini Project~1 blocks as in Exercises~6.1, 6.3, 6.4; U2, U3: \texttt{LT1013}; DF1, DF2, DG1, DG2: \texttt{1N4148}; $R_F = 10$\,k$\Omega$, $R_{GP} = 100$\,k$\Omega$.
+  \item Alarm: $R_{BA} = 47$\,k$\Omega$, QA \texttt{QLAB}, LED \texttt{QTLP690C}, $R_{ALM} = 1$\,k$\Omega$.
+  \item NTC: \texttt{I=V(vref,vs)/Rsens(V(temp))}, with \texttt{.func Rsens(t)=if(MODE==1,1G,if(MODE==2,1,Rntc(t)))}.
 \end{itemize}}
 
 \subsubsection*{Theoretical Calculation}
-\answerspace{8}
+\answerspace{9}
 \begin{solution}
-Open loop: $V_{OL} = 4.926\cdot AG\cdot[1-0.003(T_A-25)]$. Temperature factors: 0\,$^\circ$C: 1.075, 25\,$^\circ$C: 1, 70\,$^\circ$C: 0.865.
-\begin{center}\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}cccc@{}}\toprule
-$AG$ & 0\,$^\circ$C & 25\,$^\circ$C & 70\,$^\circ$C\\\midrule
-1    & 5.30\,V & 4.93\,V & 4.26\,V\\
-0.85 & 4.50\,V & 4.19\,V & 3.62\,V\\
-0.7  & 3.71\,V & 3.45\,V & 2.98\,V\\\bottomrule
-\end{tabular}
-\end{center}
-Worst-case open-loop error: $-39.5$\,\% (old part, 70\,$^\circ$C), and $+7.5$\,\% at 0\,$^\circ$C, which even exceeds the 5\,V ADC range.
-Servo loop: 4.931\,V in all nine cases; the LED current rises from 4.6\,mA (new, 0\,$^\circ$C) to about 8.6\,mA (old, 70\,$^\circ$C),
-still far from U1's limit ($\approx 10$\,mA with $R_3 = 1$\,k$\Omega$).
+(a) $V_{HI} = 5.1\cdot48.1/51.1 = 4.80$\,V, $V_{LO} = 5.1\cdot5.1/51.1 = 0.509$\,V.
+$V_S = 4.80$\,V $\Rightarrow R_{NTC} = 625\,\Omega \Rightarrow T = 104\,^\circ$C; $V_S = 0.509$\,V $\Rightarrow R_{NTC} = 90.2$\,k$\Omega \Rightarrow T = -17\,^\circ$C.
+Valid range $-17$ to $104\,^\circ$C, which covers every real operating condition.
+
+(b) Normal, 30\,$^\circ$C: $R_{NTC} = 8.04$\,k$\Omega$, $V_S = 2.83$\,V, inside the window and below $V_L$: FAULT = 0, fan off, alarm off.
+Open: $V_S \approx 0 < V_{LO}$: U2 high ($\approx 11.5$\,V), FAULT $\approx 11.5 - 0.75 = 10.75$\,V, gate $\approx 10$\,V: fan ON, alarm ON.
+Short: $V_S \approx 5.1\,\text{V} > V_{HI}$: U3 high, FAULT $\approx 10.75$\,V; the Schmitt trigger is also high: fan ON, alarm ON.
 \end{solution}
 
 \subsubsection*{Simulation}
 \begin{spice}
-.model LEDIR D(Is=1e-20 N=1.5 Rs=2 Cjo=20p)
-.param K1=0.005 TCK=-0.003 TA=25 AG=1 K3=1
-.func Ipd(i)=K1*AG*(1+TCK*(TA-25))*i*pwr((abs(i)+1u)/1m,-0.08)
-.param VISO=0
-.step param AG list 1 0.85 0.7
-.step param TA list 0 25 70
+.func Rntc(t)=10k*exp(3950*(1/(t+273.15)-1/298.15))
+.model DZ5V1 D(BV=5.1 IBV=5m)
+.model SW NMOS(Level=1 Vto=2 Kp=0.5 Lambda=0)
+.model QLAB NPN(IS=1e-16 BF=100 BR=1)
+.param MODE=0
+.step param MODE list 0 1 2
 .op
-.meas OP Vservo FIND V(ob,gb)
-.meas OP Vopen FIND V(ool,gb)
+.meas OP Vs FIND V(vs)
+.meas OP Vfault FIND V(fault)
+.meas OP Vgate FIND V(g)
+.meas OP Ifan FIND I(RFAN)
+.meas OP Ialarm FIND I(RALM)
 \end{spice}
-\simfig{adv02_sim}{Outputs of the open-loop and servo-loop channels for all combinations of ageing and temperature (Advanced Exercise 6.A2)}
+\simfig{adv02_sim}{Sensor voltage, FAULT and fan current for the normal, open and shorted NTC (Advanced Exercise 6.A2)}
 
 \subsubsection*{Theory vs. Simulation}
 \begin{comparison}[3]{Theory vs. simulation, Advanced Exercise 6.A2}
-\cmprow{Open loop, new, 25\,$^\circ$C}{V}{4.93}{\todo{LTspice}}{}
-\cmprow{Open loop, $AG = 0.7$, 70\,$^\circ$C}{V}{2.98}{\todo{LTspice}}{}
-\cmprow{Servo loop, new, 25\,$^\circ$C}{V}{4.931}{\todo{LTspice}}{}
-\cmprow{Servo loop, $AG = 0.7$, 70\,$^\circ$C}{V}{4.931}{\todo{LTspice}}{}
+\cmprow{$V_S$ normal / open / short}{V}{2.83 / 0 / 5.1}{2.819 / 0.001 / 5.105}{$-0.4$ / -- / $+0.1$}
+\cmprow{FAULT normal / open / short}{V}{0 / 10.75 / 10.75}{0 / 10.72 / 10.73}{-- / $-0.3$ / $-0.2$}
+\cmprow{Fan current normal / open / short}{A}{0 / 0.5 / 0.5}{0 / 0.4949 / 0.4953}{-- / $-1.0$ / $-0.9$}
+\cmprow{Alarm LED normal / open / short}{mA}{0 / 10 / 10}{0 / 10.04 / 10.04}{-- / $+0.4$ / $+0.4$}
 \end{comparison}
 
 \subsubsection*{Questions}
 \begin{enumerate}[itemsep=2pt]
-  \item Reduce $AG$ further. At which value does the servo loop fail, and what happens at the output then?
-  \item Set $K_3 = 0.95$. Which channel is affected, and can the error be calibrated away once?
+  \item Which fault of the protection circuit itself would still leave the fan off? How could it be detected?
+  \item Why is the MOSFET gate pulled down by $R_{GP}$? What would happen without it if both diodes are reverse-biased?
 \end{enumerate}
 \answerspace{5}
 \begin{solution}
 \begin{enumerate}[itemsep=2pt]
-  \item U1 can lower its output to about 0\,V, so $I_{F,max} \approx (12-1.65)/1\,\text{k} \approx 10.3$\,mA. The loop fails when the
-        required $I_F$ exceeds this. With $I_F \propto (AG\cdot f_T)^{-1/0.92}$ and $I_F = 4.96$\,mA for a new part at 25\,$^\circ$C, the limit is
-        $AG\cdot f_T \approx 0.51$: about $AG = 0.6$ at 70\,$^\circ$C and $AG = 0.5$ at 25\,$^\circ$C. (The real LT1013 cannot pull its output
-        fully to 0\,V while sinking 10\,mA, so the limit comes slightly earlier.) U1 then saturates and the output falls below the
-        correct value, like the open-loop channel.
-  \item Only the servo channel ($V_{OUT} \propto K_3$): the output drops by 5\,\% to 4.68\,V. Because $K_3$ is stable over time and
-        temperature, a single trim of $R_2$ removes the error permanently, which is impossible for the drifting open-loop CTR.
+  \item An open MOSFET, an open fan winding or a broken fan connector: the controller sets the gate high but no current
+        flows. Measuring the fan current (a small shunt resistor and a comparator) or the fan's tacho signal detects it.
+  \item When both diodes block, the gate would float and its charge (and leakage) would decide the state: the MOSFET could stay
+        half-on and overheat. $R_{GP}$ discharges the gate to 0\,V, the defined OFF state.
 \end{enumerate}
 \end{solution}

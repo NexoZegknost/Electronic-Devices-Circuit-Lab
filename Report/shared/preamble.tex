@@ -86,11 +86,20 @@
   \end{figure}}
 
 % \guidefig{tệp}{chú thích}      -> labs/labN/images/guide/tệp.png  (ảnh hướng dẫn thao tác)
-% \circuitfig{tệp}{chú thích}    -> labs/labN/images/circuit/tệp.png (schematic chụp từ LTspice)
+% \circuitfig{tệp}{chú thích}    -> lời giải: labs/labN/images/circuit/tệp.png (LTspice); bản SV: images/circuit_task/tệp.png
 % \simfig[cao]{tệp}{chú thích}   -> labs/labN/images/sim/tệp.png    (đồ thị / kết quả)
 % \installfig{tệp}{chú thích}    -> images/install/tệp.png
 \newcommand{\guidefig}[2]{\figslot{\labdir/images/guide/#1.png}{width=0.85\linewidth,height=0.36\textheight,keepaspectratio}{#2}{4.5cm}}
-\newcommand{\circuitfig}[2]{\figslot{\labdir/images/circuit/#1.png}{width=0.75\linewidth,height=0.32\textheight,keepaspectratio}{#2}{5cm}}
+% Bản lời giải: schematic chụp từ LTspice (images/circuit). Bản SV: sơ đồ vẽ tay/TikZ ở images/circuit_task
+% (nếu có), để SV phải tự đọc mạch; không có thì dùng ảnh trong images/circuit.
+\newcommand{\circuitfig}[2]{%
+  \ifsolution
+    \figslot{\labdir/images/circuit/#1.png}{width=0.96\linewidth,height=0.36\textheight,keepaspectratio}{#2}{5cm}%
+  \else
+    \IfFileExists{\labdir/images/circuit_task/#1.png}%
+      {\figslot{\labdir/images/circuit_task/#1.png}{width=0.75\linewidth,height=0.32\textheight,keepaspectratio}{#2}{5cm}}%
+      {\figslot{\labdir/images/circuit/#1.png}{width=0.96\linewidth,height=0.36\textheight,keepaspectratio}{#2}{5cm}}%
+  \fi}
 % Bản SV (manual): ô trống nét đứt để sinh viên tự chèn ảnh mô phỏng của mình.
 % Ô tự giãn đến cuối trang khi phần còn lại của trang quá ít để chứa bảng so sánh
 % (tránh để trống nửa trang khi bảng + Remarks bị đẩy sang trang sau).

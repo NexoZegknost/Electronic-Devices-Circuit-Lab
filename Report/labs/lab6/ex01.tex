@@ -1,10 +1,10 @@
-% Lab 6 -- Exercise 1  |  Nguyễn Huỳnh Hữu Đức – 2510290  |  Mini Project A, block 1  |  Status: Replace (new)
+% Lab 6 -- Exercise 1  |  Nguyễn Huỳnh Hữu Đức – 2510290  |  Mini Project 1, block 1  |  Status: Replace (new)
 % Netlist (Lab6/Ex01.asc): VCC v12 0 12 ; RZ v12 vref 1k ; DZ 0 vref DZ5V1 (cathode at vref)
 %   BNTC vref vs I=V(vref,vs)/Rntc(V(temp)) ; RB vs 0 10k ; VTEMP temp 0 25
 % ngspice cross-check: Vref(25C) = 5.107 V, Vs = 2.554 / 3.338 / 3.559 V at 25 / 40 / 45 C
-\exercise{Temperature Sensor: Zener Reference and NTC Divider}{Replace}{New -- Mini Project A, block 1}
+\exercise{Temperature Sensor: Zener Reference and NTC Divider}{Replace}{New -- Mini Project 1, block 1}
 \statusreason{Chapter~7 of the original manual contains no exercises. Following the instructor's request, Lab~6 is rebuilt
-as two student-proposed mini projects. This exercise is the first block of Project~A (temperature-controlled fan).}
+as two student-proposed mini projects. This exercise is the first block of Mini Project~1 (temperature-controlled fan).}
 
 \task{An NTC thermistor ($R_{25} = 10$\,k$\Omega$, $B = 3950$\,K) and a fixed resistor $R_B = 10$\,k$\Omega$ form a divider
 that is supplied from a 5.1\,V Zener reference, so the sensor voltage $V_S$ does not depend on the 12\,V supply.
@@ -63,9 +63,9 @@ Sweep the temperature source from 0 to 100\,$^\circ$C and plot \texttt{V(vs)} an
 
 \subsubsection*{Theory vs. Simulation}
 \begin{comparison}[3]{Theory vs. simulation, Exercise 6.1}
-\cmprow{$V_{REF}$ at 25\,$^\circ$C}{V}{5.10}{\todo{LTspice}}{}
-\cmprow{$V_S$ at 25\,$^\circ$C}{V}{2.55}{\todo{LTspice}}{}
-\cmprow{$V_S$ at 40\,$^\circ$C}{V}{3.33}{\todo{LTspice}}{}
-\cmprow{$V_S$ at 45\,$^\circ$C}{V}{3.55}{\todo{LTspice}}{}
-\cmprow{$R_{NTC}$ at 45\,$^\circ$C}{k$\Omega$}{4.35}{\todo{LTspice}}{}
+\cmprow{$V_{REF}$ at 25\,$^\circ$C}{V}{5.10}{5.107}{0.14}
+\cmprow{$V_S$ at 25\,$^\circ$C}{V}{2.55}{2.554}{0.15}
+\cmprow{$V_S$ at 40\,$^\circ$C}{V}{3.33}{3.338}{0.23}
+\cmprow{$V_S$ at 45\,$^\circ$C}{V}{3.55}{3.559}{0.26}
+\cmprow{$R_{NTC}$ at 45\,$^\circ$C}{k$\Omega$}{4.35}{4.348}{$-0.04$}
 \end{comparison}

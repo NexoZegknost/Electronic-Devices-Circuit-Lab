@@ -1,4 +1,4 @@
-% Lab 6 -- Advanced Exercise 1  |  Nguyễn Huỳnh Hữu Đức – 2510290  |  Mini Project A
+% Lab 6 -- Advanced Exercise 1  |  Nguyễn Huỳnh Hữu Đức – 2510290  |  Mini Project 1
 % Netlist (Lab6/Adv01.asc): sensor of Ex01 with VTEMP temp 0 {TC} ; VTRI tri 0 PULSE(3 4 0 0.5m 0.5m 1n 1m)
 %   U1 LT1013 (+vs, -tri, v12, 0, out) ; power stage of Ex04 driven by out
 % ngspice cross-check: duty = 9.0 / 55.5 / 93.5 % at 35 / 45 / 55 C
@@ -7,7 +7,7 @@
 \subsubsection*{Objective}
 An ON/OFF fan is noisy and wastes energy: it runs at full speed even when a little air would be enough. Computer fans
 and modern chargers instead vary the fan speed with \emph{pulse-width modulation} (PWM). In this exercise the Schmitt trigger
-of Project~A is replaced by a PWM comparator whose duty cycle rises continuously with the temperature.
+of Mini Project~1 is replaced by a PWM comparator whose duty cycle rises continuously with the temperature.
 
 \begin{knowledge}{Pulse-width modulation (PWM)}
 \begin{itemize}[leftmargin=*,itemsep=2pt]
@@ -39,7 +39,7 @@ and 55\,$^\circ$C (full power $12^2/24 = 6$\,W). Simulate with \texttt{.step par
 $V_S = 5.1\cdot10/(10+R_{NTC})$: 35\,$^\circ$C: 3.09\,V, $D = 9$\,\%, 0.5\,W; 40\,$^\circ$C: 3.33\,V, 33\,\%, 2.0\,W;
 45\,$^\circ$C: 3.55\,V, 55\,\%, 3.3\,W; 50\,$^\circ$C: 3.75\,V, 75\,\%, 4.5\,W; 55\,$^\circ$C: 3.93\,V, 93\,\%, 5.6\,W.
 Below 33\,$^\circ$C the fan is off; above 57\,$^\circ$C ($V_S > 4$\,V) it runs continuously.
-\todo{insert the LTspice values of duty and Ifan for every TC}
+LTspice: $D = 9.2/33.6/55.7/75.6/93.3$\,\% and $I_{fan} = 55/175/285/384/471$\,mA (average), i.e.\ $P_{fan} = 0.44/1.86/3.16/4.34/5.44$\,W at 35/40/45/50/55\,$^\circ$C.
 \end{solution}
 
 \subsubsection*{Simulation}
@@ -60,10 +60,10 @@ Below 33\,$^\circ$C the fan is off; above 57\,$^\circ$C ($V_S > 4$\,V) it runs c
 
 \subsubsection*{Theory vs. Simulation}
 \begin{comparison}[3]{Theory vs. simulation, Advanced Exercise 6.A1}
-\cmprow{Duty cycle at 35\,$^\circ$C}{\%}{9}{\todo{LTspice}}{}
-\cmprow{Duty cycle at 45\,$^\circ$C}{\%}{55}{\todo{LTspice}}{}
-\cmprow{Duty cycle at 55\,$^\circ$C}{\%}{93}{\todo{LTspice}}{}
-\cmprow{Fan power at 45\,$^\circ$C}{W}{3.3}{\todo{LTspice}}{}
+\cmprow{Duty cycle at 35\,$^\circ$C}{\%}{9}{9.2}{2.5}
+\cmprow{Duty cycle at 45\,$^\circ$C}{\%}{55}{55.7}{1.3}
+\cmprow{Duty cycle at 55\,$^\circ$C}{\%}{93}{93.3}{0.3}
+\cmprow{Fan power at 45\,$^\circ$C}{W}{3.3}{3.16}{$-4.1$}
 \end{comparison}
 
 \subsubsection*{Questions}

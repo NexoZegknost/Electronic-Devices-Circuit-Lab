@@ -1,12 +1,12 @@
-% Lab 6 -- Exercise 6  |  Nguyễn Huỳnh Hữu Đức – 2510290  |  Mini Project B, block 1  |  Status: Replace (new)
+% Lab 6 -- Exercise 6  |  Nguyễn Huỳnh Hữu Đức – 2510290  |  Mini Project 2, block 1  |  Status: Replace (new)
 % Netlist (Lab6/Ex06.asc): VBUS bus 0 24 ; VCCA v12 0 12
 %   RA1 bus div1 100k ; RB1 div1 0 10k                     (divider alone)
 %   RA2 bus div2 100k ; RB2 div2 0 10k ; RL2 div2 0 100k   (divider loaded by the next stage)
 %   RA3 bus div3 100k ; RB3 div3 0 10k ; U0 LT1013 follower (+div3, -buf, out buf) ; RL3 buf 0 100k
 % ngspice cross-check: V(div1) = 2.182 V, V(div2) = 2.000 V, V(buf) = 2.182 V at 24 V
-\exercise{Input Stage: Bus Divider, Loading and Buffer}{Replace}{New -- Mini Project B, block 1}
+\exercise{Input Stage: Bus Divider, Loading and Buffer}{Replace}{New -- Mini Project 2, block 1}
 \statusreason{Chapter~7 of the original manual contains no exercises. Following the instructor's request (op-amp-based isolated
-voltage converter), this is the first block of Mini Project~B.}
+voltage converter), this is the first block of Mini Project~2.}
 
 \task{The 0--24\,V bus is scaled down to 0--2.18\,V by $R_A = 100$\,k$\Omega$ and $R_B = 10$\,k$\Omega$. The next stage
 (Exercise~6.8) has an input resistance of 100\,k$\Omega$. Compare three versions at $V_{BUS} = 24$\,V: the divider alone, the
@@ -53,8 +53,8 @@ Buffered: 2.182\,V (error practically 0). A gain error of 8.3\,\% would make a 2
 
 \subsubsection*{Theory vs. Simulation}
 \begin{comparison}[3]{Theory vs. simulation, Exercise 6.6 ($V_{BUS} = 24$\,V)}
-\cmprow{Divider alone}{V}{2.182}{\todo{LTspice}}{}
-\cmprow{Divider loaded by 100\,k$\Omega$}{V}{2.000}{\todo{LTspice}}{}
-\cmprow{Divider + buffer}{V}{2.182}{\todo{LTspice}}{}
-\cmprow{Loading error}{\%}{$-8.3$}{\todo{LTspice}}{}
+\cmprow{Divider alone}{V}{2.182}{2.182}{0.0}
+\cmprow{Divider loaded by 100\,k$\Omega$}{V}{2.000}{2.000}{0.0}
+\cmprow{Divider + buffer}{V}{2.182}{2.182}{0.0}
+\cmprow{Loading error}{\%}{$-8.3$}{$-8.33$}{0.4}
 \end{comparison}

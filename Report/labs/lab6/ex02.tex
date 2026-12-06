@@ -1,9 +1,9 @@
-% Lab 6 -- Exercise 2  |  Nguyễn Huỳnh Hữu Đức – 2510290  |  Mini Project A, block 2  |  Status: Replace (new)
+% Lab 6 -- Exercise 2  |  Nguyễn Huỳnh Hữu Đức – 2510290  |  Mini Project 1, block 2  |  Status: Replace (new)
 % Netlist (Lab6/Ex02.asc): sensor of Ex01 ; VTEMP tr 0 PWL(0 40 50m 48) ; VNOISE temp tr SINE(0 0.3 1k)
 %   RR1 vref vr 10k ; RR2 vr 0 22k ; U1 LT1013 (+vs, -vr, V+ v12, V- 0, out)
 % ngspice cross-check (LT1013 macro): Vr = 3.511 V, first switching at 43.9 C, 3 rising edges between 24 and 25 ms
-\exercise{Comparator without Hysteresis: Chattering}{Replace}{New -- Mini Project A, block 2}
-\statusreason{New exercise of Mini Project~A. It shows why the simple comparator is not acceptable and motivates the Schmitt trigger of Exercise~6.3.}
+\exercise{Comparator without Hysteresis: Chattering}{Replace}{New -- Mini Project 1, block 2}
+\statusreason{New exercise of Mini Project~1. It shows why the simple comparator is not acceptable and motivates the Schmitt trigger of Exercise~6.3.}
 
 \task{The first idea is to switch the fan with a plain comparator: U1 compares $V_S$ with a fixed threshold $V_R$ made by a
 divider from $V_{REF}$. The temperature rises slowly from 40 to 48\,$^\circ$C in 50\,ms (time is compressed to keep the
@@ -58,7 +58,7 @@ the output should switch three to four times instead of once.
 
 \subsubsection*{Theory vs. Simulation}
 \begin{comparison}[3]{Theory vs. simulation, Exercise 6.2}
-\cmprow{Threshold $V_R$}{V}{3.506}{\todo{LTspice}}{}
-\cmprow{Switching temperature}{$^\circ$C}{43.9}{\todo{LTspice}}{}
-\cmprow{Number of rising edges}{--}{3--4}{\todo{LTspice}}{}
+\cmprow{Threshold $V_R$}{V}{3.506}{3.511}{0.14}
+\cmprow{Switching temperature}{$^\circ$C}{43.9}{44.0}{0.3}
+\cmprow{Number of rising edges}{--}{3--4}{3}{--}
 \end{comparison}

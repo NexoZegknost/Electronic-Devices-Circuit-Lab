@@ -1,15 +1,15 @@
-% Lab 6 -- Exercise 3  |  Nguyễn Huỳnh Hữu Đức – 2510290  |  Mini Project A, block 3  |  Status: Replace (new)
+% Lab 6 -- Exercise 3  |  Nguyễn Huỳnh Hữu Đức – 2510290  |  Mini Project 1, block 3  |  Status: Replace (new)
 % Netlist (Lab6/Ex03.asc): sensor of Ex01 ; VTEMP temp 0 PWL(0 30 50m 55 100m 30)
 %   RR1 vref vr 10k ; RR2 vr 0 22k ; R1 vs p 20k ; R2 out p 1Meg ; U1 LT1013 (+p, -vr, v12, 0, out)
-% ngspice cross-check (LT1013 macro, VOH = 10.83 V): ON at 45.8 C (VH = 3.600 V), OFF at 40.0 C (VL = 3.347 V)
-\exercise{Designing the Schmitt Trigger}{Replace}{New -- Mini Project A, block 3}
-\statusreason{New exercise of Mini Project~A, requested by the instructor (op-amp Schmitt trigger). Lab~4 Exercise~4.10 analyses an
+% LTspice (LT1013 macro, VOH = 11.46 V): ON at 45.7 C (VH = 3.597 V), OFF at 39.8 C (VL = 3.336 V)
+\exercise{Designing the Schmitt Trigger}{Replace}{New -- Mini Project 1, block 3}
+\statusreason{New exercise of Mini Project~1, requested by the instructor (op-amp Schmitt trigger). Lab~4 Exercise~4.10 analyses an
 inverting Schmitt trigger with given resistors; here the student designs a non-inverting one with a reference for given temperatures.}
 
 \task{Add positive feedback to the comparator: $V_S$ reaches the non-inverting input through $R_1$, and $R_2$ feeds the
 output back. The fan must switch ON at about 45\,$^\circ$C and OFF at about 40\,$^\circ$C.
 \begin{enumerate}[label=(\alph*),itemsep=1pt]
-  \item Using $V_H = 3.55$\,V, $V_L = 3.33$\,V (Exercise~6.1) and $V_{OH} \approx 10.8$\,V, $V_{OL} \approx 0$, choose $R_1/R_2$ and $V_R$.
+  \item Using $V_H = 3.55$\,V, $V_L = 3.33$\,V (Exercise~6.1) and $V_{OH} \approx 11.5$\,V (the LT1013 output saturates about 0.5\,V below the 12\,V supply), $V_{OL} \approx 0$, choose $R_1/R_2$ and $V_R$.
   \item With the chosen standard values $R_1 = 20$\,k$\Omega$, $R_2 = 1$\,M$\Omega$, $R_{R1} = 10$\,k$\Omega$, $R_{R2} = 22$\,k$\Omega$,
         calculate the actual thresholds and switching temperatures.
   \item Sweep the temperature 30\,$\rightarrow$\,55\,$\rightarrow$\,30\,$^\circ$C and plot the hysteresis loop \texttt{V(out)} versus \texttt{V(temp)}.
@@ -42,13 +42,13 @@ output back. The fan must switch ON at about 45\,$^\circ$C and OFF at about 40\,
 \subsubsection*{Theoretical Calculation}
 \answerspace{12}
 \begin{solution}
-(a) $R_1/R_2 = \Delta V/(V_{OH}-V_{OL}) = (3.55-3.33)/10.8 = 0.0204$ $\Rightarrow$ $R_1 = 20$\,k$\Omega$, $R_2 = 1$\,M$\Omega$ (0.020).
+(a) $R_1/R_2 = \Delta V/(V_{OH}-V_{OL}) = (3.55-3.33)/11.5 = 0.0191$ $\Rightarrow$ $R_1 = 20$\,k$\Omega$, $R_2 = 1$\,M$\Omega$ (0.020).
 $V_R = V_H/(1+R_1/R_2) = 3.55/1.02 = 3.48$\,V; the nearest divider with E24 values is 10\,k$\Omega$/22\,k$\Omega$ (3.506\,V).
 
 (b) $V_H = 3.506\cdot1.02 = 3.576$\,V $\Rightarrow$ $R_{NTC} = 4.26$\,k$\Omega$ $\Rightarrow$ $T_{ON} = 45.5\,^\circ$C.
-$V_L = 3.576 - 10.8\cdot0.02 = 3.360$\,V $\Rightarrow$ $R_{NTC} = 5.18$\,k$\Omega$ $\Rightarrow$ $T_{OFF} = 40.6\,^\circ$C.
+$V_L = 3.576 - 11.5\cdot0.02 = 3.346$\,V $\Rightarrow$ $R_{NTC} = 5.24$\,k$\Omega$ $\Rightarrow$ $T_{OFF} = 40.3\,^\circ$C.
 Including the sensor's Thévenin resistance ($\approx 3$\,k$\Omega$ in series with $R_1$, ratio $\approx 0.023$) gives
-$V_H \approx 3.59$\,V and $V_L \approx 3.34$\,V, i.e. about 45.8 and 40.2\,$^\circ$C.
+$V_H \approx 3.59$\,V and $V_L \approx 3.32$\,V, i.e. about 45.9 and 39.8\,$^\circ$C, which is what LTspice finds.
 \end{solution}
 
 \subsubsection*{Simulation}
@@ -67,9 +67,9 @@ $V_H \approx 3.59$\,V and $V_L \approx 3.34$\,V, i.e. about 45.8 and 40.2\,$^\ci
 
 \subsubsection*{Theory vs. Simulation}
 \begin{comparison}[3]{Theory vs. simulation, Exercise 6.3}
-\cmprow{Upper threshold $V_H$}{V}{3.576}{\todo{LTspice}}{}
-\cmprow{Lower threshold $V_L$}{V}{3.360}{\todo{LTspice}}{}
-\cmprow{Fan ON temperature}{$^\circ$C}{45.5}{\todo{LTspice}}{}
-\cmprow{Fan OFF temperature}{$^\circ$C}{40.6}{\todo{LTspice}}{}
-\cmprow{Output high level $V_{OH}$}{V}{10.8}{\todo{LTspice}}{}
+\cmprow{Upper threshold $V_H$}{V}{3.576}{3.597}{0.59}
+\cmprow{Lower threshold $V_L$}{V}{3.346}{3.336}{$-0.30$}
+\cmprow{Fan ON temperature}{$^\circ$C}{45.5}{45.7}{0.4}
+\cmprow{Fan OFF temperature}{$^\circ$C}{40.3}{39.8}{$-1.2$}
+\cmprow{Output high level $V_{OH}$}{V}{11.5}{11.46}{$-0.3$}
 \end{comparison}

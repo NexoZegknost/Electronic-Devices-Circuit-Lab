@@ -1,9 +1,9 @@
-% Lab 6 -- Exercise 8  |  Nguyễn Huỳnh Hữu Đức – 2510290  |  Mini Project B, block 3  |  Status: Replace (new)
+% Lab 6 -- Exercise 8  |  Nguyễn Huỳnh Hữu Đức – 2510290  |  Mini Project 2, block 3  |  Status: Replace (new)
 % Netlist (Lab6/Ex08.asc): VIN in 0 1 ; VCCA v12 0 12 ; R1 in n1 100k ; BPD1 n1 0 I=Ipd(I(VLED)) ; C1 n1 o1 1n
 %   U1 LT1013 (+0, -n1, v12, 0, out o1) ; R3 v12 la 1k ; DLED la lc LEDIR ; VLED lc o1 0
 % ngspice cross-check: at Vin = 2.18 V: IF = 4.956 mA, V(n1) = -5 uV, V(o1) = 5.45 V ; at Vin = 1 V: IF = 2.124 mA
-\exercise{Servo Loop on the Input Side}{Replace}{New -- Mini Project B, block 3}
-\statusreason{New exercise of Mini Project~B: the op-amp feedback loop that linearises the optocoupler.}
+\exercise{Servo Loop on the Input Side}{Replace}{New -- Mini Project 2, block 3}
+\statusreason{New exercise of Mini Project~2: the op-amp feedback loop that linearises the optocoupler.}
 
 \task{U1 drives the LED (through $R_3$, from its output) so that the photodiode PD1 removes from node \texttt{n1} exactly the
 current that flows in through $R_1$. Sweep $V_{IN}$ from 0 to 2.2\,V. Calculate $I_{PD1}$ and the LED current $I_F$ needed
@@ -57,8 +57,8 @@ Output of U1 at full scale: $V_{O1} = 12 - V_F - I_F R_3 \approx 12-1.6-4.96 = 5
 
 \subsubsection*{Theory vs. Simulation}
 \begin{comparison}[3]{Theory vs. simulation, Exercise 6.8}
-\cmprow{$I_{PD1}$ at full scale}{$\mu$A}{21.8}{\todo{LTspice}}{}
-\cmprow{$I_F$ at full scale}{mA}{4.96}{\todo{LTspice}}{}
-\cmprow{$I_F$ at $V_{IN} = 1$\,V}{mA}{2.12}{\todo{LTspice}}{}
-\cmprow{$V(n1)$ at full scale}{mV}{$\approx 0$}{\todo{LTspice}}{}
+\cmprow{$I_{PD1}$ at full scale}{$\mu$A}{21.8}{21.8}{0.2}
+\cmprow{$I_F$ at full scale}{mA}{4.96}{4.96}{0.1}
+\cmprow{$I_F$ at $V_{IN} = 1$\,V}{mA}{2.12}{2.13}{0.4}
+\cmprow{$V(n1)$ at full scale}{mV}{$\approx 0$}{$-0.03$}{--}
 \end{comparison}

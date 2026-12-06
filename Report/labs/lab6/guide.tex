@@ -1,60 +1,96 @@
 \section{LTspice Guide}
 
 This guide introduces the LTspice techniques that the mini projects need in addition to Labs~1--5. All screenshots are
-taken from LTspice \ltspiceVersion. Open \texttt{Lab6/Ex03.asc} (the Schmitt trigger of Project~A) to follow the steps.
+taken from LTspice \ltspiceVersion. The examples come from \texttt{Lab6/Ex01.asc} (Steps~1 and~3), \texttt{Lab6/Ex03.asc}
+(Step~4) and \texttt{Lab6/Ex10.asc} (Step~5); open them to follow the steps.
 
-\subsection{Step 1: Organising a multi-block schematic with net labels}
+\subsection{Step 1: Connecting blocks with net labels}
+A mini project has many blocks, and long wires between them make the schematic unreadable. Instead, give a name to every
+node and let LTspice connect all pins that carry the same name. The figure shows the Zener reference of Exercise~6.1
+drawn without a single wire between the three components.
 \begin{enumerate}[itemsep=2pt]
-  \item Draw each block in its own area of the sheet, from left to right in the direction of the signal.
-  \item Instead of long wires between blocks, press \keycap{F4} (\emph{Label Net}) \circnum{1}, type a meaningful name such as
-        \texttt{vref}, \texttt{vs} or \texttt{out} and attach it to a pin. All pins with the same label are connected \circnum{2}.
-  \item Use the label \texttt{0} (or the ground symbol, \keycap{G}) for ground. Project~B has a second, isolated ground
-        named \texttt{gb}: it is an ordinary label, \emph{not} connected to \texttt{0}.
-  \item Add a comment (\keycap{T}, \emph{Comment}) above every block that says what it does \circnum{3}.
+  \item Place the components of the block and press \keycap{F4} (\emph{Label Net}). Type \texttt{v12}, click on the $+$
+        terminal of the source \texttt{VCC1} and the name is attached to that pin \circnum{1}.
+  \item Do the same for the cathode of the Zener diode \texttt{DZ1}, with the name \texttt{vref} \circnum{2}.
+  \item Attach the same names to the two ends of the resistor \texttt{RZ1}: \texttt{vref} on the left and \texttt{v12}
+        on the right \circnum{3}. Although no wire is drawn, \texttt{RZ1} is now connected between the source and the Zener
+        diode, because pins with the same label are one node.
+  \item Ground is the symbol placed with \keycap{G} (label \texttt{0}) \circnum{4}; every ground symbol in the sheet is
+        the same node. Mini Project~2 has a second, isolated ground named \texttt{gb}: it is an ordinary label, \emph{not} connected to \texttt{0}.
 \end{enumerate}
-\guidefig{step01_labels}{Multi-block schematic organised with net labels and block comments}
+\guidefig{step01_net_labels}{Net labels instead of wires: (1)~\texttt{v12} on the source, (2)~\texttt{vref} on the Zener diode, (3)~the same two names on both ends of \texttt{RZ1}, (4)~ground}
+Draw every block in its own area of the sheet, from left to right in the direction of the signal, and use a net label for
+every signal that crosses from one block to the next.
 
 \subsection{Step 2: Placing a real op-amp with supply pins}
 \begin{enumerate}[itemsep=2pt]
-  \item Press \keycap{F2}, open the folder \texttt{[OpAmps]} and choose \texttt{LT1013} \circnum{1}. Unlike the ideal
-        \texttt{opamp} of Lab~4, this symbol has five pins: $+$IN (bottom left), $-$IN (top left), V$+$ (top), V$-$ (bottom) and OUT \circnum{2}.
+  \item Press \keycap{F2} to open the \emph{Component} window. Type \texttt{LT1013} in the \emph{Search} box \circnum{1} and
+        select it in the list, folder \texttt{[OpAmps]} \circnum{2}.
+  \item The preview shows that, unlike the ideal \texttt{opamp} of Lab~4, this symbol has five pins: $-$IN (upper left),
+        $+$IN (lower left), V$+$ (top), V$-$ (bottom) and OUT (right) \circnum{3}.
+  \item Click \emph{Place} \circnum{4}, then click on the sheet to drop the symbol.
   \item Connect V$+$ to the 12\,V supply label \texttt{v12} and V$-$ to ground. No \texttt{.lib} line is needed: the model
         is part of the library installed with LTspice.
-  \item The LT1013 output swings from almost 0\,V to about $V_{+}-1.2$\,V. Read the exact high level \texttt{VOH} from
-        the simulation: you will need it in the Schmitt-trigger calculations.
+  \item The output of the LT1013 swings from almost 0\,V to a little below V$+$. Read the exact high level \texttt{VOH}
+        from the simulation: you will need it in the Schmitt-trigger calculations.
 \end{enumerate}
-\guidefig{step02_lt1013}{Selecting the LT1013 in the component library and connecting its supply pins}
+\guidefig{step02_lt1013}{Selecting the LT1013: (1)~search box, (2)~entry in the \texttt{OpAmps} list, (3)~symbol preview with its five pins, (4)~\emph{Place}}
 
 \subsection{Step 3: Behavioural sources and user functions}
 \begin{enumerate}[itemsep=2pt]
   \item A sensor whose resistance follows a formula is modelled by a \emph{behavioural current source}: press \keycap{F2},
-        choose \texttt{bi} \circnum{1} and enter \texttt{I=V(vref,vs)/Rntc(V(temp))} \circnum{2}. A current $V/R$ between two
-        nodes behaves exactly like a resistor $R$.
-  \item Define the formula once with a SPICE directive (\keycap{S}):
-        \texttt{.func Rntc(t)=10k*exp(3950*(1/(t+273.15)-1/298.15))} \circnum{3}.
+        search for \texttt{bi} and place it between the two nodes of the sensor (here \texttt{vref} and \texttt{vs}), with the
+        instance name \texttt{BNTC} \circnum{4}.
+  \item Hold \keycap{Ctrl} and right-click the symbol to open the \emph{Component Attribute Editor}. In the row \emph{Value}
+        enter \texttt{I=V(vref,vs)/Rntc(V(temp))} \circnum{1} and confirm with \emph{OK} \circnum{2}. A current $V/R$ between
+        two nodes behaves exactly like a resistor $R$.
+  \item Define the formula \texttt{Rntc} once with a SPICE directive (\keycap{S}) \circnum{3}:\\[2pt]
+        \hspace*{1.5em}\texttt{.func Rntc(t)=10k*exp(3950*(1/(t+273.15)-1/298.15))}
   \item Represent the temperature by a voltage source \texttt{VTEMP} (1\,V = 1\,$^\circ$C). A \texttt{.dc VTEMP 0 100 0.5}
         then sweeps the temperature, and a \texttt{PWL} source creates a temperature profile in time.
 \end{enumerate}
-\guidefig{step03_behavioural}{Behavioural current source \texttt{bi} used as an NTC thermistor with a \texttt{.func} definition}
+\guidefig{step03_behavioural}{Behavioural current source used as an NTC thermistor: (1)~formula in the \emph{Value} row, (2)~\emph{OK}, (3)~\texttt{.func} directive, (4)~source \texttt{BNTC} between \texttt{vref} and \texttt{vs}}
 \begin{tipbox}
 \texttt{V(a,b)} is the voltage between two nodes and \texttt{I(VLED)} the current through a voltage source. A 0\,V source
-in series with a component (\texttt{VLED} in Project~B) is the standard trick to make its current available to a formula.
+in series with a component (\texttt{VLED} in Mini Project~2) is the standard trick to make its current available to a formula.
 \end{tipbox}
 
 \subsection{Step 4: Plotting one signal against another (XY plot)}
 \begin{enumerate}[itemsep=2pt]
-  \item Run \texttt{Ex03.asc} and plot \texttt{V(out)} \circnum{1}.
-  \item Right-click the horizontal axis, and in \emph{Quantity Plotted} replace \texttt{time} by \texttt{V(temp)} \circnum{2}.
-        The plot now shows the output against the temperature: the rising and the falling traces form the hysteresis loop \circnum{3}.
+  \item Run \texttt{Ex03.asc} and plot \texttt{V(out)} \circnum{1}. Against time, the output switches on at about 30\,ms and off
+        at about 80\,ms, when the temperature profile crosses 45 and 40\,$^\circ$C.
+  \item Right-click the horizontal axis (the time labels). In the \emph{Horizontal Axis} window replace the entry in
+        \emph{Quantity Plotted} by \texttt{V(temp)} \circnum{2} and click \emph{OK} \circnum{3}.
+  \item The plot now shows the output against the temperature, and the two transitions no longer coincide: they form the
+        hysteresis loop. While the temperature rises, the output jumps from 0 to about 11.4\,V near 46\,$^\circ$C \circnum{4};
+        while it falls, the output returns to 0 only near 40\,$^\circ$C \circnum{5}. The horizontal axis is now
+        \texttt{V(temp)}, i.e.\ the temperature in $^\circ$C \circnum{6}.
+  \item Read the exact switching temperatures and \texttt{VOH} with the \texttt{.meas} results in the \emph{SPICE Error Log}
+        (\keycap{Ctrl}+\keycap{L}) rather than from the cursor.
 \end{enumerate}
-\guidefig{step04_xy}{Hysteresis loop of the Schmitt trigger: \texttt{V(out)} plotted against \texttt{V(temp)}}
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[b]{0.485\linewidth}\centering
+    \includegraphics[width=\linewidth]{\labdir/images/guide/step04_xy_plot.png}\\[-2pt]
+    {\small (a) Before: \texttt{V(out)} against time}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.485\linewidth}\centering
+    \includegraphics[width=\linewidth]{\labdir/images/guide/step04b_hysteresis.png}\\[-2pt]
+    {\small (b) After: \texttt{V(out)} against \texttt{V(temp)}}
+  \end{minipage}
+  \caption{XY plot of the Schmitt trigger: (1)~\texttt{V(out)} against time, (2)~\texttt{V(temp)} typed in \emph{Quantity Plotted}, (3)~\emph{OK}; (4)~fan switched ON while the temperature rises, (5)~fan switched OFF while it falls, (6)~horizontal axis \texttt{V(temp)}}
+\end{figure}
 
 \subsection{Step 5: Several analyses in one schematic}
 \begin{enumerate}[itemsep=2pt]
   \item LTspice runs only one analysis per simulation. Exercise~6.10 therefore contains a \texttt{.tran} block and an
-        \texttt{.ac} block. Right-click a block and choose \emph{Comment} or \emph{SPICE directive} to switch it off or on \circnum{1}.
-  \item The voltage of side~B must always be measured against its own ground: plot \texttt{V(ob,gb)}, not \texttt{V(ob)} \circnum{2}.
+        \texttt{.ac} block. The block that is active is a SPICE directive, shown in black \circnum{1}; the block that is
+        switched off is a comment, shown in blue \circnum{2}.
+  \item To switch a block, right-click its text. In the \emph{Edit Text on the Schematic} window choose \emph{Comment} to
+        switch it off or \emph{SPICE directive} to switch it on \circnum{3}, then click \emph{OK} \circnum{4}. Switch one
+        block off before you switch the other on.
+  \item The voltage of side~B must always be measured against its own ground: plot \texttt{V(ob,gb)}, not \texttt{V(ob)}.
         To do this, click the \texttt{ob} label, hold the mouse button, and release on the \texttt{gb} label.
   \item The \texttt{.four} results and all \texttt{.meas} results are printed in the \emph{SPICE Error Log} (\keycap{Ctrl}+\keycap{L}).
 \end{enumerate}
-\guidefig{step05_blocks}{Switching between the \texttt{.tran} and \texttt{.ac} blocks, and probing a differential voltage}
+\guidefig{step05_directives}{The \texttt{.tran} block (1, active) and the \texttt{.ac} block (2, switched off), and the \emph{Edit Text} window: (3)~\emph{Comment} or \emph{SPICE directive}, (4)~\emph{OK}}

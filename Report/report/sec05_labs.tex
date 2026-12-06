@@ -180,3 +180,40 @@ Phụ trách: \memC. Thư viện LTspice không có các linh kiện \texttt{Jbr
   \item \textbf{Adv 5.A2 -- Switching Loss with an Inductive Load.} Mục tiêu: đo năng lượng tổn hao mỗi lần đóng/cắt tải cảm có kẹp và so với tổn hao dẫn. Dùng điện dung cổng (hiệu ứng Miller), \texttt{.ic} cho cuộn cảm, tính năng lượng bằng \texttt{.meas} và quét điện trở cổng bằng \texttt{.step}.
 \end{itemize}
 \repfig{labs/lab5/images/sim/ex09_sim.png}{Lab 5 -- Ex 5.9: dạng sóng $V_{DS}$ và dòng tải khi đóng cắt tải cảm có diode dập}
+
+%======================================================================
+\subsection{Lab 6 -- Mini Projects: Schmitt Trigger và bộ đo điện áp bus cách ly}
+Phụ trách: \memC. Tài liệu gốc không có bài tập ở Ch.~7, nên theo yêu cầu của giảng viên (05/12/2026) nhóm thiết kế hai mini project. \textbf{Mini Project 1} là quạt tự động: cảm biến NTC với nguồn chuẩn Zener, Schmitt trigger không đảo dùng op-amp \texttt{LT1013} (ngưỡng bật 45\,$^\circ$C, tắt 40\,$^\circ$C), tầng công suất MOSFET kèm LED báo. \textbf{Mini Project 2} là bộ đo điện áp bus cách ly: cầu chia áp, vòng servo phía vào, optocoupler tuyến tính (mô hình hành vi gồm LED và hai photodiode) và bộ khuếch đại transimpedance phía ra. Vì \texttt{LT1013} không có tụ bù ngoài, mọi mạch dùng đúng mô hình có sẵn trong thư viện của LTspice.
+
+\begin{longtable}{c >{\raggedright}p{0.34\linewidth} >{\raggedright}p{0.1\linewidth} >{\raggedright}p{0.2\linewidth} >{\raggedright\arraybackslash}p{0.17\linewidth}}
+\caption{Danh sách bài tập Lab 6}\\
+\toprule
+\textbf{\#} & \textbf{Bài mới (LTspice)} & \textbf{Trạng thái} & \textbf{Lệnh mô phỏng} & \textbf{Sai lệch LT--MP} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{\#} & \textbf{Bài mới (LTspice)} & \textbf{Trạng thái} & \textbf{Lệnh mô phỏng} & \textbf{Sai lệch LT--MP} \\ \midrule
+\endhead
+\bottomrule
+\endlastfoot
+1 & Temperature sensor: Zener reference and NTC divider & Replace & \texttt{.dc}, \texttt{.meas} & $\le 0{,}3$\,\% \\
+2 & Comparator without hysteresis: chattering & Replace & \texttt{.tran} & $\le 0{,}3$\,\% \\
+3 & Designing the Schmitt trigger & Replace & \texttt{.tran}, \texttt{.meas} & $\le 1{,}2$\,\% \\
+4 & Power stage: MOSFET fan driver and LED & Replace & \texttt{.op}, \texttt{.tran} & $\le 0{,}7$\,\% \\
+5 & Complete temperature-controlled fan & Replace & \texttt{.tran} & $\le 1{,}9$\,\% \\
+6 & Input stage: bus divider, loading, buffer & Replace & \texttt{.op} & $\le 0{,}4$\,\% \\
+7 & Optocoupler model: CTR and non-linearity & Replace & \texttt{.dc} & $\le 0{,}1$\,\% \\
+8 & Servo loop on the input side & Replace & \texttt{.dc}, \texttt{.op} & $\le 0{,}4$\,\% \\
+9 & Output side and isolation test & Replace & \texttt{.dc}, \texttt{.step} & $\approx 0$\,\% \\
+10 & Complete isolated bus-voltage monitor & Replace & \texttt{.ac}, \texttt{.tran}, \texttt{.four} & $\le 0{,}9$\,\% \\
+\end{longtable}
+
+\noindent Sai lệch chủ yếu nhỏ vì lời giải dùng đúng các phương trình của mô hình. Riêng Ex~6.3, lý thuyết ban đầu lấy mức ra cao $V_{OH} = 10{,}8$\,V còn LTspice cho 11,46\,V (\texttt{LT1013} bão hoà cách nguồn 12\,V khoảng 0,5\,V); nhóm đã sửa lời giải dùng $V_{OH} \approx 11{,}5$\,V nên nhiệt độ tắt lý thuyết khớp mô phỏng ($40{,}3$ so với $39{,}8\,^\circ$C). Ở Ex~6.6 có sai lệch $-8{,}33$\,\% do tải của tầng chia áp, đây là nội dung của bài.
+
+\noindent\textbf{Bài tập nâng cao:}
+\begin{itemize}
+  \item \textbf{Adv 6.A1 -- Proportional Fan Control with PWM.} Thay Schmitt trigger bằng bộ so sánh với sóng tam giác 1\,kHz; quét nhiệt độ bằng \texttt{.step}, đo chu kỳ làm việc (9,2 / 55,7 / 93,3\,\% tại 35 / 45 / 55\,$^\circ$C) và công suất quạt.
+  \item \textbf{Adv 6.A2 -- Fail-Safe Fan.} Bộ so sánh cửa sổ phát hiện NTC hở hoặc chập (\texttt{.step param MODE list 0 1 2}); khi lỗi, quạt chạy hết công suất và đèn báo sáng (FAULT $\approx 10{,}7$\,V).
+  \item \textbf{Adv 6.A3 -- Ageing and Temperature.} So sánh kênh vòng hở và kênh servo qua 9 tổ hợp lão hoá LED và nhiệt độ (một lệnh \texttt{.step param RUN}, vì LTspice chỉ nhận một \texttt{.step}); kênh servo giữ 4,9313\,V, kênh vòng hở trôi từ 5,30 xuống 2,98\,V.
+  \item \textbf{Adv 6.A4 -- Isolated Supply for Side B.} Nguồn đẩy-kéo (push-pull) cấp điện cách ly cho phía ra: điện áp chỉnh lưu 16,3\,V, $V_{CCB} = 12{,}3$\,V, gợn sóng 1,2\,mV; MOSFET lý tưởng tạo xung khởi động rất lớn nên cần mạch dập (snubber) khi làm thật.
+\end{itemize}
+\repfig{labs/lab6/images/sim/ex10_sim_2.png}{Lab 6 -- Ex 6.10: đáp ứng tần số của bộ đo điện áp bus cách ly (độ lớn và pha)}

@@ -1,9 +1,9 @@
-% Lab 6 -- Exercise 5  |  Nguyễn Huỳnh Hữu Đức – 2510290  |  Mini Project A, complete system  |  Status: Replace (new)
+% Lab 6 -- Exercise 5  |  Nguyễn Huỳnh Hữu Đức – 2510290  |  Mini Project 1, complete system  |  Status: Replace (new)
 % Netlist (Lab6/Ex05.asc): Ex01 sensor + Ex03 Schmitt trigger (out) + Ex04 power stage driven by out (RFLY = 1m)
 %   VTEMP tr 0 PWL(0 30 2 50 4 30) ; VNOISE temp tr SINE(0 0.3 50)
 % ngspice cross-check: fan ON at 45.8 C (t = 1.56 s), OFF at 40.0 C (t = 2.97 s), a single ON/OFF cycle
-\exercise{Complete Temperature-Controlled Fan}{Replace}{New -- Mini Project A, complete system}
-\statusreason{Final exercise of Mini Project~A: the blocks of Exercises~6.1, 6.3 and 6.4 are connected into one product.}
+\exercise{Complete Temperature-Controlled Fan}{Replace}{New -- Mini Project 1, complete system}
+\statusreason{Final exercise of Mini Project~1: the blocks of Exercises~6.1, 6.3 and 6.4 are connected into one product.}
 
 \task{Connect the sensor (Exercise~6.1), the Schmitt trigger (Exercise~6.3) and the power stage (Exercise~6.4): the op-amp output
 now drives the MOSFET gate and the LED transistor. The temperature rises from 30 to 50\,$^\circ$C in 2\,s and falls back to
@@ -44,10 +44,10 @@ so each transition happens only once.
 
 \subsubsection*{Theory vs. Simulation}
 \begin{comparison}[3]{Theory vs. simulation, Exercise 6.5}
-\cmprow{Fan ON time / temperature}{s / $^\circ$C}{1.55 / 45.5}{\todo{LTspice}}{}
-\cmprow{Fan OFF time / temperature}{s / $^\circ$C}{2.94 / 40.6}{\todo{LTspice}}{}
-\cmprow{Number of ON transitions}{--}{1}{\todo{LTspice}}{}
-\cmprow{Fan current when ON}{A}{0.495}{\todo{LTspice}}{}
+\cmprow{Fan ON time / temperature}{s / $^\circ$C}{1.55 / 45.5}{1.54 / 45.7}{$-0.4$ / 0.5}
+\cmprow{Fan OFF time / temperature}{s / $^\circ$C}{2.94 / 40.6}{2.99 / 39.8}{1.8 / $-1.9$}
+\cmprow{Number of ON transitions}{--}{1}{1}{0}
+\cmprow{Fan current when ON}{A}{0.495}{0.4956}{0.1}
 \end{comparison}
 
 \subsubsection*{Questions}

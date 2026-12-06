@@ -1,0 +1,55 @@
+% =====================================================================
+%  LAB 6 -- MINI PROJECT 2: Isolated voltage converter with op-amps (opto + op-amp)
+%  Bài thường: ex06--ex10 ; bài nâng cao: adv03--adv04
+% =====================================================================
+\clearpage
+\section{Mini Project 2: Isolated Voltage Converter with Op-Amps -- Bus-Voltage Monitor}
+
+\subsection{Project Overview}
+A microcontroller must measure the 0--24\,V bus of a battery or a
+solar installation, but its ground must stay galvanically isolated from the bus (safety, ground loops, noise). The
+voltage is transferred by light through an optocoupler. Because the gain of an optocoupler is non-linear and drifts with
+temperature and age, an op-amp servo loop with a second, matched photodiode cancels these errors. The output is 0--4.93\,V
+for a 5\,V ADC.
+
+\begin{center}
+\begin{tikzpicture}[font=\small\sffamily,>=latex,
+  blk/.style={draw=blue!60!black,fill=blue!5,rounded corners=2pt,minimum height=0.95cm,align=center,inner xsep=4pt}]
+  \node[blk] (a) {0--24\,V bus\\divider + buffer};
+  \node[blk,right=0.55cm of a] (b) {Servo amplifier\\U1 + LED + PD1};
+  \node[blk,right=1.1cm of b] (c) {PD2 + trans-\\impedance amp U2};
+  \node[blk,right=0.55cm of c] (d) {0--4.93\,V\\to the ADC};
+  \draw[->,thick] (a) -- (b); \draw[->,thick,decorate,decoration={snake,amplitude=1.2pt,segment length=5pt}] (b) -- node[above,pos=0.25,font=\scriptsize]{light} (c);
+  \draw[->,thick] (c) -- (d);
+  \draw[dashed,red!70!black,thick] ($(b.east)!0.5!(c.west)+(0,0.9)$) -- ++(0,-1.8) node[below,font=\scriptsize,text=red!70!black]{isolation barrier};
+  \node[below=1pt of a,font=\scriptsize\itshape] {Labs 1, 4}; \node[below=1pt of b,font=\scriptsize\itshape] {Labs 2, 3, 4};
+  \node[below=1pt of c,font=\scriptsize\itshape] {Lab 4};
+\end{tikzpicture}
+\end{center}
+
+\noindent\textbf{Specification.} Input 0--24\,V bus (side A); output 0--4.93\,V for a 5\,V ADC (side B, own ground
+\texttt{gb}); isolation tested at 100\,V and 500\,V; gain independent of the optocoupler CTR, its ageing and temperature.
+
+\subsection{Tasks}
+Exercises~6.6--6.9 design and verify one block each, Exercise~6.10 connects them.
+\begin{enumerate}[label=\textbf{Ex~6.\arabic*},start=6,leftmargin=4.8em,itemsep=2pt]
+  \item \emph{Input stage} -- bus divider, loading error and op-amp buffer.
+  \item \emph{Optocoupler model} -- CTR and its non-linearity.
+  \item \emph{Servo loop on the input side} -- U1, LED and feedback photodiode PD1 linearise the optocoupler.
+  \item \emph{Output side and isolation test} -- photodiode PD2, transimpedance amplifier U2, floating ground.
+  \item \emph{Complete system} -- gain, ripple, step response and bandwidth of the whole monitor.
+\end{enumerate}
+\noindent\textbf{Advanced exercises} (long-term accuracy and a real isolated supply):
+\begin{enumerate}[label=\textbf{Adv~6.A\arabic*},start=3,leftmargin=4.8em,itemsep=2pt]
+  \item \emph{Ageing and temperature} -- open-loop optocoupler versus servo loop.
+  \item \emph{Isolated supply for side B} -- push-pull converter with transformer, rectifier and Zener regulator.
+\end{enumerate}
+
+\input{labs/lab6/ex06}
+\input{labs/lab6/ex07}
+\input{labs/lab6/ex08}
+\input{labs/lab6/ex09}
+\input{labs/lab6/ex10}
+
+\input{labs/lab6/adv03}
+\input{labs/lab6/adv04}

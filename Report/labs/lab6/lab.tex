@@ -1,42 +1,28 @@
 % =====================================================================
-%  LAB 6 -- Mini Projects: Temperature-Controlled Fan and Isolated Voltage Monitor
+%  LAB 6 -- Mini Projects (theo yêu cầu của giảng viên, 05/12/2026)
+%    Mini Project 1: Schmitt trigger dùng op-amp  -> quạt tự động theo nhiệt độ
+%    Mini Project 2: chuyển đổi điện áp cách ly dùng op-amp -> đo điện áp bus cách ly (opto + op-amp)
 %  Phụ trách: Nguyễn Huỳnh Hữu Đức – 2510290
-%  Chương gốc: Ch.7 -- 24 Hour Project for Midterm (không có đề trong tài liệu gốc) -> thay bằng 2 mini project
-%  theo yêu cầu của giảng viên (05/12/2026): Schmitt trigger dùng op-amp, chuyển đổi điện áp cách ly dùng op-amp.
+%  Chương gốc: Ch.7 -- 24 Hour Project for Midterm (không có đề trong tài liệu gốc)
+%  Cấu trúc: intro -> guide -> project1 (ex01--05, adv01--02) -> project2 (ex06--10, adv03--04)
 % =====================================================================
-\chapter{Mini Projects: Combining the Building Blocks}
+\chapter{Mini Projects: Op-Amp Schmitt Trigger and Isolated Voltage Converter}
 \setlab{6}
 
 \input{labs/lab6/intro}
 \input{labs/lab6/guide}
 
-\clearpage
-\section{Exercises}
-The ten exercises build two complete products step by step. Exercises~6.1--6.5 form Mini Project~A, Exercises~6.6--6.10
-form Mini Project~B. Each exercise adds one block; the last exercise of each project connects all blocks.
-For each one, perform the theoretical calculation first, then run the simulation and fill in the comparison table.
+\input{labs/lab6/project1}
+\input{labs/lab6/project2}
 
-\input{labs/lab6/ex01}
-\input{labs/lab6/ex02}
-\input{labs/lab6/ex03}
-\input{labs/lab6/ex04}
-\input{labs/lab6/ex05}
-\input{labs/lab6/ex06}
-\input{labs/lab6/ex07}
-\input{labs/lab6/ex08}
-\input{labs/lab6/ex09}
-\input{labs/lab6/ex10}
-
-% ---- Bài tập nâng cao: 2 cho mỗi project ----------------------------
-\clearpage
-\section{Advanced Exercises}
-The advanced exercises turn the two prototypes into products that could be sold: proportional fan control, protection
-against sensor faults, long-term accuracy of the isolation, and the isolated supply that side~B needs.
-
-\input{labs/lab6/adv01}
-\input{labs/lab6/adv02}
-\input{labs/lab6/adv03}
-\input{labs/lab6/adv04}
+\subsection*{Image credits (Lab 6)}
+Real-world photographs, from Wikimedia Commons (free licence; author and licence are given on each file page):
+\begin{itemize}[itemsep=1pt]
+  \item Figure of Exercise~6.7 (optocoupler): \emph{File:5П130 прототип оптрона, Протон Орёл 2005 (01).jpg},
+        \url{https://commons.wikimedia.org/wiki/File:5%D0%9F130_%D0%BF%D1%80%D0%BE%D1%82%D0%BE%D1%82%D0%B8%D0%BF_%D0%BE%D0%BF%D1%82%D1%80%D0%BE%D0%BD%D0%B0,_%D0%9F%D1%80%D0%BE%D1%82%D0%BE%D0%BD_%D0%9E%D1%80%D1%91%D0%BB_2005_(01).jpg}
+  \item Figure of Advanced Exercise~6.A4 (isolated DC--DC module): \emph{File:DC to DC Power Module (50837516042).jpg},
+        \url{https://commons.wikimedia.org/wiki/File:DC_to_DC_Power_Module_(50837516042).jpg}
+\end{itemize}
 
 % ---- Yêu cầu đầu ra -------------------------------------------------
 % Output Requirements hidden: \input{labs/lab6/output}

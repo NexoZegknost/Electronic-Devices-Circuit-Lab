@@ -1,0 +1,57 @@
+% =====================================================================
+%  LAB 6 -- MINI PROJECT 1: Op-amp Schmitt trigger (quạt tự động theo nhiệt độ)
+%  Bài thường: ex01--ex05 ; bài nâng cao: adv01--adv02
+% =====================================================================
+\clearpage
+\section{Mini Project 1: Op-Amp Schmitt Trigger -- Temperature-Controlled Fan}
+
+\subsection{Project Overview}
+An NTC thermistor measures the temperature of a power supply or a
+3D-printer enclosure. When the temperature rises above about 45\,$^\circ$C a 12\,V fan is switched on; it is switched off
+again only below about 40\,$^\circ$C. The 5\,$^\circ$C hysteresis, made with an op-amp Schmitt trigger, prevents the fan
+from switching on and off continuously when the sensor signal is noisy.
+
+\begin{center}
+\begin{tikzpicture}[font=\small\sffamily,>=latex,
+  blk/.style={draw=blue!60!black,fill=blue!5,rounded corners=2pt,minimum height=0.95cm,align=center,inner xsep=4pt}]
+  \node[blk] (a) {Zener reference\\5.1\,V};
+  \node[blk,right=0.55cm of a] (b) {NTC divider\\$V_S(T)$};
+  \node[blk,right=0.55cm of b] (c) {Schmitt trigger\\LT1013};
+  \node[blk,right=0.55cm of c] (d) {MOSFET driver\\+ flyback diode};
+  \node[blk,right=0.55cm of d] (e) {12\,V fan\\LED indicator};
+  \foreach \u/\v in {a/b,b/c,c/d,d/e} \draw[->,thick] (\u) -- (\v);
+  \node[below=1pt of a,font=\scriptsize\itshape] {Lab 2}; \node[below=1pt of b,font=\scriptsize\itshape] {Lab 1};
+  \node[below=1pt of c,font=\scriptsize\itshape] {Lab 4}; \node[below=1pt of d,font=\scriptsize\itshape] {Labs 2, 5};
+  \node[below=1pt of e,font=\scriptsize\itshape] {Lab 3};
+\end{tikzpicture}
+\end{center}
+
+\noindent\textbf{Specification.} Supply 12\,V; NTC $R_{25} = 10$\,k$\Omega$, $B = 3950$\,K; fan ON at $\approx 45\,^\circ$C,
+OFF at $\approx 40\,^\circ$C; fan 12\,V / 0.5\,A; LED indicator lit while the fan runs; exactly one switching in each
+direction even with noise on the sensor line.
+
+\subsection{Tasks}
+The product is built block by block. Exercises~6.1--6.4 design and verify one block each, Exercise~6.5 connects them.
+\begin{enumerate}[label=\textbf{Ex~6.\arabic*},leftmargin=4.8em,itemsep=2pt]
+  \item \emph{Temperature sensor} -- Zener reference and NTC divider; $V_S$ versus temperature.
+  \item \emph{Comparator without hysteresis} -- show why a plain comparator chatters with a noisy sensor.
+  \item \emph{Schmitt trigger} -- design $R_1$, $R_2$ and $V_R$ for the 45/40\,$^\circ$C thresholds; hysteresis loop.
+  \item \emph{Power stage} -- MOSFET fan driver with flyback diode and BJT LED indicator.
+  \item \emph{Complete system} -- connect all blocks and verify the switching times of the fan.
+\end{enumerate}
+\noindent\textbf{Advanced exercises} (turning the prototype into a product):
+\begin{enumerate}[label=\textbf{Adv~6.A\arabic*},leftmargin=4.8em,itemsep=2pt]
+  \item \emph{Proportional fan control with PWM} -- the fan speed rises continuously with the temperature.
+  \item \emph{Fail-safe fan} -- a window comparator detects an open or shorted sensor and forces the fan ON.
+\end{enumerate}
+
+\clearpage
+\input{labs/lab6/ex01}
+\input{labs/lab6/ex02}
+\input{labs/lab6/ex03}
+\input{labs/lab6/ex04}
+\input{labs/lab6/ex05}
+
+\clearpage
+\input{labs/lab6/adv01}
+\input{labs/lab6/adv02}

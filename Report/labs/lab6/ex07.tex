@@ -1,9 +1,9 @@
-% Lab 6 -- Exercise 7  |  Nguyễn Huỳnh Hữu Đức – 2510290  |  Mini Project B, block 2  |  Status: Replace (new)
+% Lab 6 -- Exercise 7  |  Nguyễn Huỳnh Hữu Đức – 2510290  |  Mini Project 2, block 2  |  Status: Replace (new)
 % Netlist (Lab6/Ex07.asc): IF 0 la (current source) ; DLED la lc LEDIR ; VLED lc 0 0
 %   BPD1 0 pd I=Ipd(I(VLED)) ; RPD pd 0 10k
 % ngspice cross-check: V(pd) = 0.0500 / 0.2198 V at IF = 1 / 5 mA (CTR 0.500 / 0.440 %), VF(5 mA) = 1.59 V
-\exercise{Optocoupler Model: CTR and its Non-Linearity}{Replace}{New -- Mini Project B, block 2}
-\statusreason{New exercise of Mini Project~B. It extends the PC817-equivalent optocoupler of Lab~3 (Exercise~3.10) with a
+\exercise{Optocoupler Model: CTR and its Non-Linearity}{Replace}{New -- Mini Project 2, block 2}
+\statusreason{New exercise of Mini Project~2. It extends the PC817-equivalent optocoupler of Lab~3 (Exercise~3.10) with a
 non-linear, temperature-dependent current transfer ratio, as in a linear optocoupler of the HCNR201 type.}
 
 \task{The optocoupler is modelled by an infrared LED and a photodiode whose current is given by the function
@@ -66,8 +66,8 @@ $-13.5$\,\% and LED ageing another $-10$ to $-30$\,\%.
 
 \subsubsection*{Theory vs. Simulation}
 \begin{comparison}[3]{Theory vs. simulation, Exercise 6.7}
-\cmprow{CTR at 1\,mA}{\%}{0.500}{\todo{LTspice}}{}
-\cmprow{CTR at 5\,mA}{\%}{0.440}{\todo{LTspice}}{}
-\cmprow{CTR at 10\,mA}{\%}{0.416}{\todo{LTspice}}{}
-\cmprow{Non-linearity error at 10\,mA}{\%}{$-16.8$}{\todo{LTspice}}{}
+\cmprow{CTR at 1\,mA}{\%}{0.500}{0.500}{0.0}
+\cmprow{CTR at 5\,mA}{\%}{0.440}{0.440}{$-0.1$}
+\cmprow{CTR at 10\,mA}{\%}{0.416}{0.416}{0.0}
+\cmprow{Non-linearity error at 10\,mA}{\%}{$-16.8$}{$-16.8$}{0.1}
 \end{comparison}

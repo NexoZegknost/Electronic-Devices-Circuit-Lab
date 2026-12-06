@@ -1,4 +1,4 @@
-% Lab 6 -- Advanced Exercise 4  |  Nguyễn Huỳnh Hữu Đức – 2510290  |  Mini Project B
+% Lab 6 -- Advanced Exercise 4  |  Nguyễn Huỳnh Hữu Đức – 2510290  |  Mini Project 2
 % Netlist (Lab6/Adv04.asc): VCCA v12 0 12 ; LP1 v12 d1 1m ; LP2 d2 v12 1m ; LS s1 s2 1.96m ; K1 LP1 LP2 LS 0.999
 %   M1 d1 g1 0 0 SW ; M2 d2 g2 0 0 SW ; VG1 PULSE(0 10 0 20n 20n 4.9u 10u) ; VG2 PULSE(0 10 5u 20n 20n 4.9u 10u)
 %   bridge D1..D4 1N5819 (s1,s2 -> vr, gb) ; C3 vr gb 10u ; RS vr vb 220 ; DZB gb vb BZX84C12L ; C4 vb gb 1u ; RLOAD vb gb {RL}
@@ -8,7 +8,7 @@
 \advexercise{Isolated Supply for Side B: a Push-Pull Converter}{\texttt{.tran}, coupled inductors \texttt{K}, \texttt{.four}, \texttt{.step param}}
 
 \subsubsection*{Objective}
-In Project~B the output op-amp U2 was powered by an ideal floating source \texttt{VCCB}. In a real product this supply must
+In Mini Project~2 the output op-amp U2 was powered by an ideal floating source \texttt{VCCB}. In a real product this supply must
 itself be isolated, otherwise the ground of side~B is connected to side~A again. The usual solution is a tiny transformer
 driven at 100\,kHz by a push-pull stage (integrated circuits such as the TI SN6505 do exactly this), followed by a rectifier
 (Lab~2) and a regulator.
@@ -58,7 +58,7 @@ about 18\,\%: almost all the power is burnt in $R_S$ and the Zener. An LDO regul
 (b) Ripple at 200\,kHz: $19.5\,\text{mA}/(200\,\text{kHz}\cdot10\,\mu\text{F}) \approx 10$\,mV.
 Magnetising ripple: $12\cdot4.9\,\mu\text{s}/1\,\text{mH} = 59$\,mA. Ideal drain voltage when OFF: $2V_{CCA} = 24$\,V.
 
-(c) \todo{insert LTspice values of Vrect, Vripple, VCCB, Iin and the drain peak for every RL}
+(c) LTspice for $R_L = 1.2/2.4/10$\,k$\Omega$: $V_{rect} = 16.338/16.340/16.340$\,V, ripple $=1.2$\,mV (about $-88$\,\% below the 10\,mV estimate, because the real ripple current is smaller), $V_{CCB} = 12.28/12.34/12.37$\,V, $I_{in} = 26.0/25.6/25.4$\,mA and efficiency $40/21/5$\,\%. The drain voltage shows start-up spikes of several kV in the ideal-switch model.
 The simulated drain peak is much higher than 24\,V: the 0.1\,\% leakage inductance and the dead time produce spikes. A real
 design adds an RC snubber or a clamp, or uses a transformer with tighter coupling.
 \end{solution}
@@ -83,8 +83,8 @@ K1 LP1 LP2 LS 0.999
 
 \subsubsection*{Theory vs. Simulation}
 \begin{comparison}[3]{Theory vs. simulation, Advanced Exercise 6.A4 ($R_L = 2.4$\,k$\Omega$)}
-\cmprow{Rectified voltage $V_{rect}$}{V}{16.3}{\todo{LTspice}}{}
-\cmprow{Regulated $V_{CCB}$}{V}{12.0}{\todo{LTspice}}{}
-\cmprow{Ripple on $C_3$ (peak-to-peak)}{mV}{10}{\todo{LTspice}}{}
-\cmprow{Overall efficiency}{\%}{$\approx 18$}{\todo{LTspice}}{}
+\cmprow{Rectified voltage $V_{rect}$}{V}{16.3}{16.34}{0.2}
+\cmprow{Regulated $V_{CCB}$}{V}{12.0}{12.34}{2.8}
+\cmprow{Ripple on $C_3$ (peak-to-peak)}{mV}{10}{1.21}{$-87.9$}
+\cmprow{Overall efficiency}{\%}{$\approx 18$}{20.7}{14.7}
 \end{comparison}
