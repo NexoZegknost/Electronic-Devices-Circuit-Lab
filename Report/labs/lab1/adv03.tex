@@ -108,6 +108,8 @@ right-click and choose \emph{Plot .step'ed .meas data} to plot \texttt{v1}--\tex
 .meas OP V4 FIND V(adc) AT=4
 .meas OP V5 FIND V(adc) AT=5
 \end{spice}
+\texttt{AT=}$k$ picks the operating point with \texttt{BTN}$=k$ because \texttt{BTN} is the first (innermost)
+\texttt{.step}; keep the two \texttt{.step} lines in this order. The 10-bit ADC codes follow from the voltages as in (b).
 \begin{tipbox}
 For the nominal levels set \texttt{tol=0} and delete the \texttt{.step param run} line: LTspice then runs only six
 operating points, one per button.
@@ -119,8 +121,8 @@ operating points, one per button.
 \cmprow{$V_2$ nominal}{V}{0.968}{0.968}{0.00}
 \cmprow{$V_3$ nominal}{V}{2.024}{2.024}{0.00}
 \cmprow{$V_5$ nominal}{V}{3.980}{3.979}{0.03}
-\cmprow{$V_3$ max (worst case / Monte Carlo)}{V}{2.145}{2.131}{0.65}
-\cmprow{$V_4$ min (worst case / Monte Carlo)}{V}{2.879}{2.898}{0.66}
+\cmprow{$V_3$ max (worst case / Monte Carlo)}{V}{2.145}{2.131}{inside bound}
+\cmprow{$V_4$ min (worst case / Monte Carlo)}{V}{2.879}{2.898}{inside bound}
 \end{comparison}
 
 \subsubsection*{Questions}

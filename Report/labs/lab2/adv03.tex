@@ -74,17 +74,29 @@ diode drop and the conduction angle change with the signal level).
 (d) Expected trend: for 4.7--10\,nF the audio is clean ($H_1$ close to 1\,V, THD around 1\,\%); for 1\,nF the carrier
 ripple is large (visible as the 455\,kHz line in the FFT of \texttt{out}); for 47\,nF diagonal clipping makes the THD rise
 to well above 10\,\%. From the LTspice \texttt{.four} and \texttt{.meas} output:
-$C_1 = 1$\,nF gives $V_{dc} = 1.311$\,V, $H_1 = 0.887$\,V, $\mathrm{THD} = 0.51\,\%$ ($13.44\,\%$ total with carrier ripple);
+$C_1 = 1$\,nF gives $V_{dc} = 1.311$\,V, $H_1 = 0.887$\,V, $\mathrm{THD} = 0.51\,\%$;
 $C_1 = 4.7$\,nF gives $V_{dc} = 1.375$\,V, $H_1 = 0.941$\,V, $\mathrm{THD} = 0.88\,\%$;
 $C_1 = 10$\,nF gives $V_{dc} = 1.384$\,V, $H_1 = 0.944$\,V, $\mathrm{THD} = 1.23\,\%$; and
 $C_1 = 47$\,nF gives $V_{dc} = 1.559$\,V, $H_1 = 0.737$\,V, $\mathrm{THD} = 18.79\,\%$.
-An additional sweep around the theoretical limit ($C_1 \in \{20, 25, 27, 30, 35\}$\,nF) shows THD rising from $3.76\,\%$ at $20$\,nF to $6.61\,\%$ at $25$\,nF and $7.89\,\%$ at $27$\,nF, because the ${\approx}0.6$\,V diode drop lowers $V_{dc}$ and raises the effective modulation index ($m_{\mathrm{eff}} \approx 0.68$), causing diagonal clipping to begin near $20$\,nF rather than the ideal $27.6$\,nF.
+The 1\,nF case has the lowest THD although its ripple is the largest: \texttt{.four 1k 9} only counts harmonics 2--9 of
+the 1\,kHz tone, so the 455\,kHz ripple does not enter the THD figure. It has to be judged from the waveform and the FFT.
+
+Limit of $C_1$ with the real diode: the ideal limit $C_1 = 27.6$\,nF assumes $m = 0.5$. The diode drop lowers the DC level while the audio amplitude
+stays almost the same, so the detector actually sees $m_{\mathrm{eff}} = H_1/V_{dc} = 0.944/1.384 \approx 0.68$. With this
+value the no-clipping condition gives
+\[ RC \le \frac{\sqrt{1-m_{\mathrm{eff}}^2}}{\omega_m m_{\mathrm{eff}}} = \frac{\sqrt{1-0.68^2}}{2\pi\cdot10^3\cdot0.68}
+\approx 171\,\mu\text{s}\quad\Rightarrow\quad C_1 \le 17.1\,\text{nF}. \]
+A finer sweep confirms this. THD grows slowly up to 14\,nF (1.48\,\% at 12\,nF, 1.81\,\% at 14\,nF), then faster:
+2.28\,\% at 16\,nF, 2.92\,\% at 18\,nF, 3.76\,\% at 20\,nF, 6.61\,\% at 25\,nF and 7.89\,\% at 27\,nF. Taking the point
+where the THD curve bends upward as the onset of diagonal clipping, the limit lies between 16 and 18\,nF, in line with the
+corrected value and well below the ideal 27.6\,nF.
 \end{solution}
 
 \subsubsection*{Simulation}
 \begin{spice}
 .param C=10n
 .step param C list 1n 4.7n 10n 47n
+* finer sweep for the C1 limit: .step param C list 10n 12n 14n 16n 18n 20n 25n 27n
 .tran 0 5m 0 20n
 .options plotwinsize=0
 .four 1k 9 V(out)
@@ -102,7 +114,8 @@ carrier period; a larger step makes the detected waveform jagged.
 \begin{comparison}[3]{Theory vs. simulation, Advanced Exercise 2.A3 ($C_1 = 10$\,nF unless stated)}
 \cmprow{Audio amplitude $H_1$ (1\,kHz)}{V}{$\approx 1.0$}{0.944}{5.60}
 \cmprow{DC output level}{V}{$\approx 1.4$}{1.384}{1.14}
-\cmprow{Maximum $C_1$ (no clipping)}{nF}{27.6}{$\approx 20$}{27.54}
+\cmprow{Maximum $C_1$, ideal diode ($m = 0.5$)}{nF}{27.6}{--}{--}
+\cmprow{Maximum $C_1$, $m_{\mathrm{eff}} = 0.68$}{nF}{17.1}{16--18}{in range}
 \cmprow{THD, $C_1 = 47$\,nF}{\%}{$>10$ (clipping)}{18.79}{--}
 \end{comparison}
 
