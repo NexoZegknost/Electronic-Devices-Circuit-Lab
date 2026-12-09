@@ -15,7 +15,7 @@ does not: its gain falls with frequency (gain--bandwidth product, GBW) and its o
 sounds dull and harsh at high frequencies}, then correct the design and prove with \texttt{.ac} and \texttt{.four} that it
 covers the full audio band 20\,Hz--20\,kHz.
 
-\photofig{microphone_mixer.jpg}{A dynamic microphone and the preamplifier inputs of an audio mixer}{source: Wikimedia Commons, see credits}
+\photofig{microphone_mixer.jpg}{A dynamic microphone and the preamplifier inputs of an audio mixer}{Christian Dahlqvist, CC BY-SA 2.0, \href{https://commons.wikimedia.org/?curid=26341750}{Wikimedia Commons}}
 
 \begin{knowledge}{Gain--bandwidth product, cascaded stages and slew rate}
 \begin{itemize}[leftmargin=*,itemsep=2pt]
@@ -32,12 +32,12 @@ covers the full audio band 20\,Hz--20\,kHz.
         \[ f_{\max} = \frac{\mathrm{SR}}{2\pi V_p}. \]
         Above $f_{\max}$ the sine turns into a triangle: \emph{slew-induced distortion}, seen as a sudden rise of THD.
         GBW limits small signals; SR limits large signals.
-  \item \textbf{Real op-amp models in LTspice.} The symbols \texttt{LT1013} and \texttt{LT1028} (\keycap{F2} $\rightarrow$
+  \item \textbf{Real op-amp models in LTspice.} The symbols \texttt{LT1013} and \texttt{LT1028} (\keycap{P} $\rightarrow$
         \texttt{OpAmps}) have five pins: $+$IN, $-$IN, V$+$, V$-$ and OUT, and must be powered. Their models are
         included in the offline library. Typical datasheet values: LT1013 GBW $\approx 0.7$\,MHz, SR $\approx 0.4$\,V/$\mu$s;
         LT1028 GBW $\approx 75$\,MHz, SR $\approx 15$\,V/$\mu$s.
 \end{itemize}
-\further{\href{https://www.ti.com/product/lt1013}{TI LT1013 product page (GBW, slew rate)} \textbullet\ \href{https://www.analog.com/en/products/lt1013.html}{ADI LT1013 data sheet} \textbullet\ \href{https://en.wikipedia.org/wiki/Gain-bandwidth_product}{Gain--bandwidth product} \textbullet\ \href{https://en.wikipedia.org/wiki/Slew_rate}{Slew rate}}
+\further{\href{https://www.ti.com/product/lt1013}{TI LT1013 product page (GBW, slew rate)}; \href{https://www.analog.com/en/products/lt1013.html}{ADI LT1013 data sheet}; \href{https://en.wikipedia.org/wiki/Gain-bandwidth_product}{Gain--bandwidth product}; \href{https://en.wikipedia.org/wiki/Slew_rate}{Slew rate}}
 \end{knowledge}
 
 \subsubsection*{Task}
@@ -78,14 +78,36 @@ Part B: LT1013: $f_{\max} = 0.4\,\text{V}/\mu\text{s}/(2\pi\cdot5\,\text{V}) = 1
 LT1028: $15/(2\pi\cdot5) = 477$\,kHz.
 
 Part C at 20\,kHz: design 1 has only $\approx 101/\sqrt{1+(20/6.9)^2} \approx 33$ of gain, so $V_p \approx 1.6$\,V (small slope,
-little distortion but wrong amplitude). Design 2 has almost the full gain ($V_p \approx 4.7$\,V), but needs
+little distortion but wrong amplitude).\par\smallskip
+Design 2 has almost the full gain ($V_p \approx 4.7$\,V), but needs
 $2\pi\cdot20\,\text{kHz}\cdot4.7\,\text{V} = 0.59\,\text{V}/\mu\text{s} > 0.4\,\text{V}/\mu$s: the second stage slews, the sine
-becomes a triangle and the THD rises to several percent (harsh sound). Design 3 reproduces 5\,V cleanly.
-At 1\,kHz all designs are correct; at 10\,kHz design 2 is still below $f_{\max}$.
-Conclusion: splitting the gain fixes the GBW problem but not the slew-rate problem; only the faster op-amp (or a
+becomes a triangle and the THD rises to several percent (harsh sound).\par\smallskip
+Design 3 reproduces 5\,V cleanly.\par\smallskip
+At 1\,kHz all designs are correct;
+at 10\,kHz design 2 is still below $f_{\max}$.\par\smallskip
+Conclusion: splitting the gain fixes the GBW problem but not the slew-rate problem;
+only the faster op-amp (or a
 lower output level) meets the full specification.
-\todo{insert LTspice values: G1--G3, fH1--fH3, and H1/THD of o1, o2, o3 at 1, 10 and 20 kHz}
+
+LTspice, Part A: $G_1 = 40.04$\,dB, $G_2 = 40.17$\,dB, $G_3 = 40.09$\,dB;
+$f_{H1} = 11.07$\,kHz, $f_{H2} = 83.5$\,kHz,
+$f_{H3} = 768$\,kHz.\par\smallskip
+The LT1013 model is therefore faster than the typical datasheet value:
+$\mathrm{GBW} = 101\cdot11.07\,\text{kHz} \approx 1.12$\,MHz.\par\smallskip
+With this GBW, design 1 still cuts the treble
+($f_H < 20$\,kHz) and design 2 still covers the audio band, so the conclusions of Part A do not change.
+
+LTspice, Part C ($H_1$ / THD from \texttt{.four}):
+at 20\,kHz, o1: 2.166\,V / 1.40\,\%, o2: 3.994\,V / 9.27\,\%, o3: 4.999\,V / 0.001\,\%;
+at 10\,kHz, o1: 3.550\,V / 0.87\,\%, o2: 5.009\,V / 0.79\,\%, o3: 4.999\,V / $<0.001$\,\%;
+at 1\,kHz, o1: 4.976\,V / 1.07\,\%, o2: 5.049\,V / 0.09\,\%, o3: 4.999\,V / 0.003\,\%.
+Design 2 slews at 20\,kHz (THD 9.3\,\%, amplitude 4.0\,V instead of 5\,V) but is clean at 10\,kHz, as predicted.
+The 1.07\,\% of o1 at 1\,kHz is spread almost equally over all harmonics, which points to a start-up transient left in
+the analysed period rather than to real distortion; a longer \texttt{.tran} gives a cleaner value. Only design 3 meets the
+specification at every frequency.
 \end{solution}
+
+\videolink
 
 \subsubsection*{Simulation}
 The schematic holds two blocks of directives. For Parts A--B the \texttt{.ac} block is active. For Part C, right-click
@@ -109,15 +131,20 @@ For 1\,kHz and 10\,kHz change both \texttt{F} and the first number of \texttt{.f
 contains at least five periods (e.g. \texttt{.tran 0 6m 0 50n} at 1\,kHz). To measure the slew rate directly, zoom into
 the triangle of \texttt{V(o2)} and drag a cursor pair along one edge: the window shows the slope.
 \end{tipbox}
-\simfig{adv03_sim}{Bode plots of the three designs and the 20\,kHz output waveforms (Advanced Exercise 4.A3)}
+\simfig{adv03_sim_1}{Bode plots of the three designs and the \texttt{.meas} results of Part A (Advanced Exercise 4.A3)}
+\simfig{adv03_sim_2}{Output waveforms of the three designs at 20\,kHz (Advanced Exercise 4.A3)}
+\simfig{adv03_sim_3}{\texttt{.four} results at 20\,kHz (Advanced Exercise 4.A3)}
+\simfig{adv03_sim_4}{\texttt{.four} results at 10\,kHz (Advanced Exercise 4.A3)}
+\simfig{adv03_sim_5}{\texttt{.four} results at 1\,kHz (Advanced Exercise 4.A3)}
 
 \subsubsection*{Theory vs. Simulation}
 \begin{comparison}[3]{Theory vs. simulation, Advanced Exercise 4.A3}
-\cmprow{$f_H$ design 1 (LT1013, 1 stage)}{kHz}{6.9}{\todo{LTspice}}{}
-\cmprow{$f_H$ design 2 (LT1013, 2 stages)}{kHz}{45}{\todo{LTspice}}{}
-\cmprow{$f_H$ design 3 (LT1028)}{kHz}{743}{\todo{LTspice}}{}
-\cmprow{$f_{\max}$ LT1013 at 5\,V}{kHz}{12.7}{\todo{LTspice}}{}
-\cmprow{THD design 2 / design 3 at 20\,kHz}{\%}{high / $<1$}{\todo{LTspice}}{}
+\cmprow{GBW of the LT1013 (from design 1)}{MHz}{0.7}{1.12}{60.0}
+\cmprow{$f_H$ design 1 (LT1013, 1 stage)}{kHz}{6.9}{11.07}{60.4}
+\cmprow{$f_H$ design 2 (LT1013, 2 stages)}{kHz}{45}{83.5}{85.6}
+\cmprow{$f_H$ design 3 (LT1028)}{kHz}{743}{768}{3.4}
+\cmprow{$f_{\max}$ LT1013 at 5\,V}{kHz}{12.7}{10--20 (o2 clean at 10, slews at 20)}{--}
+\cmprow{THD design 2 / design 3 at 20\,kHz}{\%}{high / $<1$}{9.27 / 0.001}{--}
 \end{comparison}
 
 \subsubsection*{Questions}

@@ -105,7 +105,7 @@ LTspice has four linear dependent sources. Each one has two output pins and is p
 \subsection{Step 7: Automating measurements with \texttt{.meas}}
 Instead of copying numbers from the result window, \texttt{.meas} directives compute them and print them in the SPICE Output Log.
 \begin{enumerate}[itemsep=2pt]
-  \item Add, for example, the following directives next to \texttt{.op} \circnum{1}. Press \texttt{.} to open the directive editor and \texttt{Ctrl+M} to start a new line inside it:
+  \item Add, for example, the following directives next to \texttt{.op} \circnum{1}. Press \texttt{.} to open the directive editor and \texttt{Ctrl+Enter} (or \texttt{Ctrl+M} on Windows) to start a new line inside it:
 \begin{spice}[title=Measurements for Exercise 1.1]
 .meas OP IR1 FIND I(R1)
 .meas OP PR1 PARAM IR1*IR1*4

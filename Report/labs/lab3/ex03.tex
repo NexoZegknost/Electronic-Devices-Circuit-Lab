@@ -65,7 +65,7 @@ the transistor rating ($I_{C(\max)} = 400\text{ mA}$) yields:
   3.00\text{ mA} \le I_B = \frac{I_C}{\beta} \le 4.00\text{ mA}.
 \end{align}
 Since $I_{B(\max)} = 4.00\text{ mA} < 10\text{ mA}$, the logic pin satisfies the
-current limit and maintains $V_{\text{ter}} \ge 5 - (4.00\text{ mA})(100\,\Omega) = 4.60\text{ V} > 4\text{ V}$.
+current limit and maintains $V_{\text{ter}} \ge 5 - (4.00\text{ mA})(100\,\Omega) = 4.60\text{ V} > 4\text{ V}$.\par\smallskip
 Applying KVL to the base loop, $V_3 - I_B(R_{\text{LOGIC}} + R_B) - V_{BE} = 0$:
 \begin{align}
   R_{B(\min)} &= \frac{5 - 0.7}{4.00\text{ mA}} - 100\,\Omega = 975\,\Omega, \\
@@ -123,7 +123,8 @@ for Exercise~03.}
         Ebers--Moll model (\texttt{IS=1e-16}), $V_{BE} = V_T \ln(I_C/I_S)$ rises to
         $0.8756\text{ V}$ at $I_C \approx 50\text{ mA}$ (Part~a) and
         $0.920\text{--}0.928\text{ V}$ at $I_C \approx 285\text{--}379\text{ mA}$
-        (Part~b). This extra $0.18\text{--}0.23\text{ V}$ drop reduces the voltage
+        (Part~b).\par\smallskip
+This extra $0.18\text{--}0.23\text{ V}$ drop reduces the voltage
         across the base resistor and lowers $I_B$ (and $I_C$ in Part~b) by
         $4\text{--}5\%$.
   \item \textbf{Saturation voltage in Part (a):} Although the textbook target

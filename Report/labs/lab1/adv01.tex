@@ -7,6 +7,8 @@ Verify the Maximum Power Transfer Theorem by sweeping a variable load resistance
 \subsubsection*{Task}
 \task{Consider a DC Thevenin equivalent circuit consisting of a voltage source $V_1 = 12\text{ V}$ in series with an internal resistance $R_{th} = 1\text{ k}\Omega$ driving a variable load resistor $R_L$. Sweep $R_L$ from $100\ \Omega$ to $10\text{ k}\Omega$ in $100\ \Omega$ increments, plot the load power $P_L$ versus $R_L$, and use \texttt{.meas} directives to determine the maximum load power $P_{L(\max)}$ and the corresponding optimal load resistance $R_{L(\mathrm{opt})}$.}
 \circuitfig{adv01}{Circuit of Advanced Exercise 1.A1}
+\videolink
+
 \subsubsection*{Simulation}
 Set the resistance of $R_L$ to \texttt{\{RL\}}, assign the net label \texttt{out} to the node between $R_{th}$ and $R_L$, and place the following SPICE directives on the schematic. After running the simulation, plot $P_L = V(\text{out})\cdot I(R_L)$ (or \texttt{Alt+click} on $R_L$) and inspect the \textbf{SPICE Output Log} (\texttt{Ctrl+L}) for the measured values.
 \begin{spice}
@@ -35,6 +37,9 @@ Set the resistance of $R_L$ to \texttt{\{RL\}}, assign the net label \texttt{out
         P_{L(\max)} = \frac{V_1^2}{4 R_{th}} = \frac{12^2}{4 \times 1\text{ k}\Omega} = 36\text{ mW}.
     \]
     Both the $P_L(R_L)$ plot and the SPICE Output Log (\texttt{pmax = 0.036}, \texttt{rl\_opt = 1000}) match the theoretical predictions with $0\%$ error.
-    \item The power transfer efficiency is $\eta = \frac{P_L}{P_S} = \frac{R_L}{R_{th} + R_L}$. At $R_L = 1\text{ k}\Omega$, half of the source power ($36\text{ mW}$ out of $72\text{ mW}$) is dissipated in $R_{th}$, giving $\eta = 50\%$. At $R_L = 10\text{ k}\Omega$, efficiency rises to $\eta = \frac{10}{11} \approx 90.91\%$, but the delivered load power drops to $P_L \approx 11.90\text{ mW}$. Thus, maximizing delivered power sacrifices efficiency, whereas maximizing efficiency requires $R_L \gg R_{th}$.
+    \item The power transfer efficiency is $\eta = \frac{P_L}{P_S} = \frac{R_L}{R_{th} + R_L}$.\par\smallskip
+At $R_L = 1\text{ k}\Omega$, half of the source power ($36\text{ mW}$ out of $72\text{ mW}$) is dissipated in $R_{th}$, giving $\eta = 50\%$.\par\smallskip
+At $R_L = 10\text{ k}\Omega$, efficiency rises to $\eta = \frac{10}{11} \approx 90.91\%$, but the delivered load power drops to $P_L \approx 11.90\text{ mW}$.\par\smallskip
+Thus, maximizing delivered power sacrifices efficiency, whereas maximizing efficiency requires $R_L \gg R_{th}$.
 \end{enumerate}
 \end{solution}

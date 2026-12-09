@@ -49,7 +49,8 @@ current. With the given $V_{CE(\text{sat})} = 0.65\text{ V}$:
 
 Since $I_{C,\text{active}} = 430\text{ mA} \gg I_{C(\text{sat})} = 93.50\text{ mA}$
 (equivalently, $I_B \gg I_{C(\text{sat})}/\beta = 0.935\text{ mA}$), the transistor
-$Q_1$ is \textbf{deeply in saturation}. Therefore:
+$Q_1$ is \textbf{deeply in saturation}.\par\smallskip
+Therefore:
 \begin{align}
   I_B    &= 4.30\text{ mA}, \\
   I_C    &= I_{C(\text{sat})} = 93.50\text{ mA}, \\
@@ -82,8 +83,8 @@ for $Q_1$ in saturation mode.}
         ($I_B = 4.105\text{ mA}$), the collector current cannot reach
         $\beta I_B = 410.5\text{ mA}$ and is instead clamped by the external supply
         $V_{CC} = 10\text{ V}$ and collector resistor $R_2 = 100\,\Omega$
-        ($I_C = 99.085\text{ mA}$, effective forced gain $\beta_{\text{forced}} = I_C / I_B \approx 24.1 \ll 100$).
-        Both the base--emitter and base--collector junctions are forward-biased
+        ($I_C = 99.085\text{ mA}$, effective forced gain $\beta_{\text{forced}} = I_C / I_B \approx 24.1 \ll 100$).\par\smallskip
+Both the base--emitter and base--collector junctions are forward-biased
         ($V_{BE} = 0.8947\text{ V}$, $V_{BC} = V_B - V_C = 0.8031\text{ V} > 0$),
         placing $Q_1$ firmly in deep saturation.
   \item In LTspice, the Ebers--Moll model (\texttt{IS=1e-16}, \texttt{BF=100},

@@ -18,7 +18,8 @@
 The peak rectified output without filtering is $V_{\max} = \frac{220}{10} - 2(0.7) = 20.6\text{ V}$ at a ripple frequency of $2f = 100\text{ Hz}$ ($T_r = 10\text{ ms}$):
 \begin{itemize}
     \item \textbf{Step 1 (Unfiltered):} Pulsating DC swinging between $0\text{ V}$ and $20.6\text{ V}$ ($V_{r(\text{p-p})} = 20.6\text{ V}$).
-    \item \textbf{Step 2 ($C_1 = 10\ \mu\text{F}$):} Since $\tau = R_1 C_1 = 10\text{ ms} = T/2$, the small-ripple approximation breaks down and the exact exponential discharge must be used. With $\omega = 2\pi f = 100\pi\text{ rad/s}$, the diodes turn off at $t_1$ where the sine-wave slope matches the $RC$ discharge rate:
+    \item \textbf{Step 2 ($C_1 = 10\ \mu\text{F}$):} Since $\tau = R_1 C_1 = 10\text{ ms} = T/2$, the small-ripple approximation breaks down and the exact exponential discharge must be used.\par\smallskip
+With $\omega = 2\pi f = 100\pi\text{ rad/s}$, the diodes turn off at $t_1$ where the sine-wave slope matches the $RC$ discharge rate:
   \begin{align*}
     \tan(\omega t_1) &= -\omega\tau = -\pi \implies \omega t_1 \approx 1.879\text{ rad}\ (t_1 \approx 5.98\text{ ms}), \\
     V(t_1) &= V_{\max}\sin(\omega t_1) \approx 19.63\text{ V}.
@@ -28,7 +29,8 @@ The peak rectified output without filtering is $V_{\max} = \frac{220}{10} - 2(0.
     V_{\min} &\approx 10.98\text{ V}, \quad V_{r(\text{p-p})} = V_{\max} - V_{\min} = 20.60 - 10.98 = 9.62\text{ V}, \\
     V_{dc} &\approx \frac{V_{\max} + V_{\min}}{2} = 15.79\text{ V}.
   \end{align*}
-    \item \textbf{Step 3 ($C_1 = 680\ \mu\text{F}$):} $\tau = 680\text{ ms} \gg T_r$; ripple drops sharply to $V_{r(\text{p-p})} \approx \frac{V_{\max}}{2 f R_1 C_1} = \frac{20.6}{100 \times 1000 \times 680\times 10^{-6}} \approx 0.303\text{ V}$, with $V_{dc} \approx 20.45\text{ V}$.
+    \item \textbf{Step 3 ($C_1 = 680\ \mu\text{F}$):} $\tau = 680\text{ ms} \gg T_r$;
+ripple drops sharply to $V_{r(\text{p-p})} \approx \frac{V_{\max}}{2 f R_1 C_1} = \frac{20.6}{100 \times 1000 \times 680\times 10^{-6}} \approx 0.303\text{ V}$, with $V_{dc} \approx 20.45\text{ V}$.
     \item \textbf{Step 4 ($V_Z = 22\text{ V}$):} Because $V_{\max} = 20.6\text{ V} < 22\text{ V}$, the Zener diode never enters breakdown and has no effect on $V(\text{out})$.
     \item \textbf{Step 5 ($V_Z = 20\text{ V}$):} Because $V_{\max} > 20\text{ V}$, the Zener breaks down and clamps the output voltage to $\approx 20.0\text{ V}$, suppressing ripple further (in practical designs, a series current-limiting resistor is required before $D_5$ to prevent excessive surge current).
 \end{itemize}
@@ -66,5 +68,8 @@ K1 L1 L2 1
 \cmprow{Step 5: $V_{dc}$ ($V_Z = 20\text{ V}$)}{V}{20.00}{19.915}{0.43}
 \end{comparison}
 \begin{solution}
-In Step~3, the large charging current spikes into the $680\ \mu\text{F}$ capacitor increase the forward voltage drop across two series \texttt{1N4148} diodes above $1.4\text{ V}$, lowering $V_{dc}$ from $20.45\text{ V}$ to $20.05\text{ V}$. Meanwhile, the small-ripple formula $V_{r(\text{p-p})} \approx \frac{V_{\max}}{2 f R_1 C_1} = 0.303\text{ V}$ overestimates the simulated ripple ($0.265\text{ V}$) because it ignores the finite diode conduction interval. In Step~4, \texttt{DZ22} produces virtually identical readings ($V_{dc} = 20.050\text{ V}$, $V_{r(\text{p-p})} = 0.265\text{ V}$) since $V_{\max} < 22\text{ V}$. In Step~5, \texttt{DZ20} clamps $V_{dc}$ down to $19.915\text{ V}$, while its soft reverse breakdown knee draws extra discharge current from $C_1$ just after each peak, slightly raising $V_{r(\text{p-p})}$ to $0.300\text{ V}$.
+In Step~3, the large charging current spikes into the $680\ \mu\text{F}$ capacitor increase the forward voltage drop across two series \texttt{1N4148} diodes above $1.4\text{ V}$, lowering $V_{dc}$ from $20.45\text{ V}$ to $20.05\text{ V}$.\par\smallskip
+Meanwhile, the small-ripple formula $V_{r(\text{p-p})} \approx \frac{V_{\max}}{2 f R_1 C_1} = 0.303\text{ V}$ overestimates the simulated ripple ($0.265\text{ V}$) because it ignores the finite diode conduction interval.\par\smallskip
+In Step~4, \texttt{DZ22} produces virtually identical readings ($V_{dc} = 20.050\text{ V}$, $V_{r(\text{p-p})} = 0.265\text{ V}$) since $V_{\max} < 22\text{ V}$.\par\smallskip
+In Step~5, \texttt{DZ20} clamps $V_{dc}$ down to $19.915\text{ V}$, while its soft reverse breakdown knee draws extra discharge current from $C_1$ just after each peak, slightly raising $V_{r(\text{p-p})}$ to $0.300\text{ V}$.
 \end{solution}

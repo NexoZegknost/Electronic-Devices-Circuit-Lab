@@ -1,6 +1,11 @@
 % Lab 4 -- Advanced Exercise 1  |  Nguyễn Quốc Đạt – 2510287
 \advexercise{2nd-Order Butterworth Sallen--Key Low-Pass Filter}{\texttt{.ac}, \texttt{.meas}}
 
+\subsubsection*{Objective}
+Design check of a second-order Butterworth Sallen--Key low-pass filter: derive its transfer function and verify the
+gain, cutoff frequency and roll-off with an LTspice AC sweep.
+
+\subsubsection*{Task}
 \task{Construct the second-order Butterworth Sallen--Key low-pass filter shown in
 \texttt{Lab4/Adv01.asc} using equal-value frequency-determining elements
 $R_1 = R_2 = 10\,\mathrm{k}\Omega$, $C_1 = C_2 = 10\,\mathrm{nF}$, and
@@ -18,10 +23,15 @@ $R_F = 5.86\,\mathrm{k}\Omega$:
         attenuation slope is $-40\,\mathrm{dB/decade}$.
 \end{enumerate}}
 
-\subsubsection*{Circuit}
 \circuitfig{adv01}{Schematic of Lab~4 Advanced Exercise~01: Equal-component
 second-order Butterworth Sallen--Key low-pass filter ($f_c \approx 1.59\,\mathrm{kHz}$).}
-\components{Operational Amplifier: $U_1$ modeled as an ideal op-amp via \texttt{.lib opamp.sub}; AC Excitation Source: $V_{\text{IN}}$ configured with small-signal sweep amplitude \texttt{AC 1} ($0\,\mathrm{dBV}$); Frequency-Determining Network: Equal-value resistors $R_1 = R_2 = 10\,\mathrm{k}\Omega$ and equal-value capacitors $C_1 = C_2 = 10\,\mathrm{nF}$; Non-Inverting Gain Network: Feedback resistor $R_F = 5.86\,\mathrm{k}\Omega$ and ground-referenced input resistor $R_I = 10\,\mathrm{k}\Omega$.}
+\components{
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Operational Amplifier: $U_1$ modeled as an ideal op-amp via \texttt{.lib opamp.sub}.
+  \item AC Excitation Source: $V_{\text{IN}}$ configured with small-signal sweep amplitude \texttt{AC 1} ($0\,\mathrm{dBV}$).
+  \item Frequency-Determining Network: Equal-value resistors $R_1 = R_2 = 10\,\mathrm{k}\Omega$ and equal-value capacitors $C_1 = C_2 = 10\,\mathrm{nF}$.
+  \item Non-Inverting Gain Network: Feedback resistor $R_F = 5.86\,\mathrm{k}\Omega$ and ground-referenced input resistor $R_I = 10\,\mathrm{k}\Omega$.
+\end{itemize}}
 
 \subsubsection*{Theoretical Calculation}
 \answerspace{8}
@@ -65,6 +75,8 @@ $f_c = f_0 = 1591.55\,\mathrm{Hz}$, with a phase shift of $\angle H(jf_c) = -90^
 and an asymptotic stopband roll-off of $-40\,\mathrm{dB/decade}$.
 \end{solution}
 
+\videolink
+
 \subsubsection*{Simulation}
 \begin{spice}
 .lib opamp.sub
@@ -83,11 +95,20 @@ Lab~4 Advanced Exercise~01.}
 \cmprow{$-3\,\mathrm{dB}$ Cutoff Frequency $f_c$}{Hz}{1591.55}{1591.65}{0.01}
 \cmprow{Butterworth Quality Factor $Q$}{--}{0.7071}{0.7072}{0.01}
 \end{comparison}
+
+\subsubsection*{Questions}
+\begin{enumerate}[itemsep=2pt]
+  \item What is the role of $C_1$, and how does the gain $K$ set the quality factor $Q$?
+  \item What happens if the ratio $R_F/R_I$ is increased?
+  \item How does the stopband slope compare with that of the single-pole filter of Exercise~4.7?
+\end{enumerate}
+\answerspace{8}
 \begin{solution}
-\begin{itemize}
+\begin{enumerate}[itemsep=2pt]
   \item \textbf{Role of positive feedback in pole-Q control:} Capacitor $C_1$
         provides frequency-selective positive feedback from $V_{\text{out}}$ back
-        to intermediate node $x$. Setting the non-inverting amplifier gain to
+        to intermediate node $x$.\par\smallskip
+Setting the non-inverting amplifier gain to
         $K = 3 - \sqrt{2} = 1.5858$ places the complex-conjugate pole pair at
         $\pm 45^\circ$ from the negative real axis in the $s$-plane ($Q = 0.7071$),
         eliminating passband ripple while maximizing transition steepness.
@@ -98,7 +119,7 @@ Lab~4 Advanced Exercise~01.}
   \item \textbf{Stopband attenuation:} Above $f_c = 1.592\,\mathrm{kHz}$, the
         two cascaded $RC$ sections provide $-40\,\mathrm{dB/decade}$ ($-12\,\mathrm{dB/octave}$)
         roll-off—twice the attenuation rate of the single-pole active low-pass
-        filter in Exercise~06—while the op-amp output maintains a low driving
+        filter in Exercise~4.7—while the op-amp output maintains a low driving
         impedance independent of external load variations.
-\end{itemize}
+\end{enumerate}
 \end{solution}

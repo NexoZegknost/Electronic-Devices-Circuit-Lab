@@ -39,7 +39,8 @@ output stage.}
 \begin{solution}
 \textbf{Case 1 --- Input Switch CLOSED ($V_{\text{CTRL}} = 1\text{ V}$):}
 With $V_{\text{CTRL}} = 1\text{ V} > V_t = 0.5\text{ V}$, switch $S_1$ closes
-($R_{\text{on}} = 1\text{ m}\Omega \approx 0$). Applying KVL around the isolated
+($R_{\text{on}} = 1\text{ m}\Omega \approx 0$).\par\smallskip
+Applying KVL around the isolated
 primary loop gives the LED forward current $I_F$:
 \begin{align}
   I_F &= \frac{V_{\text{BAT}} - V_{F,\text{LED}}}{R_1 + R_{\text{on}}}
@@ -73,7 +74,8 @@ $\text{CTR}_{\text{forced}} = I_{C(\text{sat})} / I_F = 1.034\text{ mA} / 0.730\
 \textbf{Case 2 --- Input Switch OPEN ($V_{\text{CTRL}} = 0\text{ V}$):}
 When $S_1$ is open ($R_{\text{off}} = 1\text{ G}\Omega$), $I_F \approx 0$,
 $I_{\text{photo}} = 0$, and $Q_1$ enters **cutoff** ($I_C = 0$), so the pull-up
-resistor $R_2$ holds $V_{\text{out}} = V_{CC} = 5.00\text{ V}$. Because signal
+resistor $R_2$ holds $V_{\text{out}} = V_{CC} = 5.00\text{ V}$.\par\smallskip
+Because signal
 transfer occurs strictly via optical flux ($B_{\text{PHOTO1}}$) across
 $R_{\text{ISO}} = 1\text{ T}\Omega$, the input ground (\texttt{gnd\_in}) and
 output ground (\texttt{0}) remain galvanically isolated.
@@ -112,7 +114,8 @@ the PC817-equivalent optocoupler circuit in Exercise~10.}
         In the output stage, $V_{\text{out}} = 0.1427\text{ V} < V_{\text{bphoto}}
         = 0.7753\text{ V}$, confirming that $Q_1$'s base--collector junction is
         forward-biased ($V_{BC1} = 0.633\text{ V}$) and $Q_1$ operates in
-        saturation. Thus the optocoupler cleanly translates a $9\text{ V}$
+        saturation.\par\smallskip
+Thus the optocoupler cleanly translates a $9\text{ V}$
         battery-referenced control signal into an isolated $5\text{ V}$ TTL/CMOS-compatible
         logic output ($5.00\text{ V} \leftrightarrow 0.143\text{ V}$).
   \item \textbf{Galvanic isolation verification:} The current through the

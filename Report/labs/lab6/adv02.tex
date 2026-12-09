@@ -24,7 +24,7 @@ forces the fan ON and lights an alarm LED.
   \item In LTspice the fault is injected with \texttt{if()}: \texttt{MODE = 1} replaces the NTC by 1\,G$\Omega$ (open),
         \texttt{MODE = 2} by 1\,$\Omega$ (short).
 \end{itemize}
-\further{\href{https://en.wikipedia.org/wiki/Fail-safe}{Fail-safe} \textbullet\ \href{https://en.wikipedia.org/wiki/Comparator}{Comparator (window comparator)}}
+\further{\href{https://en.wikipedia.org/wiki/Fail-safe}{Fail-safe}; \href{https://en.wikipedia.org/wiki/Comparator}{Comparator (window comparator)}}
 \end{knowledge}
 
 \subsubsection*{Task}
@@ -45,14 +45,18 @@ forces the fan ON and lights an alarm LED.
 \subsubsection*{Theoretical Calculation}
 \answerspace{9}
 \begin{solution}
-(a) $V_{HI} = 5.1\cdot48.1/51.1 = 4.80$\,V, $V_{LO} = 5.1\cdot5.1/51.1 = 0.509$\,V.
-$V_S = 4.80$\,V $\Rightarrow R_{NTC} = 625\,\Omega \Rightarrow T = 104\,^\circ$C; $V_S = 0.509$\,V $\Rightarrow R_{NTC} = 90.2$\,k$\Omega \Rightarrow T = -17\,^\circ$C.
+(a) $V_{HI} = 5.1\cdot48.1/51.1 = 4.80$\,V, $V_{LO} = 5.1\cdot5.1/51.1 = 0.509$\,V.\par\smallskip
+$V_S = 4.80$\,V $\Rightarrow R_{NTC} = 625\,\Omega \Rightarrow T = 104\,^\circ$C;
+$V_S = 0.509$\,V $\Rightarrow R_{NTC} = 90.2$\,k$\Omega \Rightarrow T = -17\,^\circ$C.\par\smallskip
 Valid range $-17$ to $104\,^\circ$C, which covers every real operating condition.
 
-(b) Normal, 30\,$^\circ$C: $R_{NTC} = 8.04$\,k$\Omega$, $V_S = 2.83$\,V, inside the window and below $V_L$: FAULT = 0, fan off, alarm off.
-Open: $V_S \approx 0 < V_{LO}$: U2 high ($\approx 11.5$\,V), FAULT $\approx 11.5 - 0.75 = 10.75$\,V, gate $\approx 10$\,V: fan ON, alarm ON.
-Short: $V_S \approx 5.1\,\text{V} > V_{HI}$: U3 high, FAULT $\approx 10.75$\,V; the Schmitt trigger is also high: fan ON, alarm ON.
+(b) Normal, 30\,$^\circ$C: $R_{NTC} = 8.04$\,k$\Omega$, $V_S = 2.83$\,V, inside the window and below $V_L$: FAULT = 0, fan off, alarm off.\par\smallskip
+Open: $V_S \approx 0 < V_{LO}$: U2 high ($\approx 11.5$\,V), FAULT $\approx 11.5 - 0.75 = 10.75$\,V, gate $\approx 10$\,V: fan ON, alarm ON.\par\smallskip
+Short: $V_S \approx 5.1\,\text{V} > V_{HI}$: U3 high, FAULT $\approx 10.75$\,V;
+the Schmitt trigger is also high: fan ON, alarm ON.
 \end{solution}
+
+\videolink
 
 \subsubsection*{Simulation}
 \begin{spice}

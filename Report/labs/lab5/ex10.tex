@@ -34,7 +34,7 @@ compute the motor current in both directions, and observe the current drawn from
 \end{enumerate}
 \answerspace{12}
 \begin{solution}
-$V_{IN} = -5$\,V: $V_{GS,P} = -5-5 = -10$\,V (ON), $V_{GS,N} = -5-(-5) = 0$ (OFF): the motor is connected to $+5$\,V.
+$V_{IN} = -5$\,V: $V_{GS,P} = -5-5 = -10$\,V (ON), $V_{GS,N} = -5-(-5) = 0$ (OFF): the motor is connected to $+5$\,V.\par\smallskip
 $V_{IN} = +5$\,V: $V_{GS,P} = 0$ (OFF), $V_{GS,N} = +10$\,V (ON): the motor is connected to $-5$\,V.
 \[
   R_{DS(\mathrm{on})} \approx \frac{1}{0.5\cdot(10-2)} = 0.25\,\Omega,\qquad
@@ -66,9 +66,12 @@ During each 1\,$\mu$s edge the input crosses this range and a large current flow
 \cmprow{Shoot-through peak $I(V_{DD})$}{A}{2.25}{$\approx 2.4$}{$\approx 5$}
 \end{comparison}
 \begin{solution}
-The steady currents should agree within rounding. The shoot-through peak is estimated by the saturation current at $V_{IN}=0$, $I \approx \tfrac{K_P}{2}(5-2)^2 = 2.25$\,A; students should
-also report it from the plot and explain its origin. The motor current settles at about $\pm247$\,mA with a time constant of about
-0.1\,ms, and $V(\mathrm{out})$ switches between $-5$ and $+5$\,V, as expected.
+The steady currents should agree within rounding.\par\smallskip
+The shoot-through peak is estimated by the saturation current at $V_{IN}=0$, $I \approx \tfrac{K_P}{2}(5-2)^2 = 2.25$\,A;
+students should
+also report it from the plot and explain its origin.\par\smallskip
+The motor current settles at about $\pm247$\,mA with a time constant of about
+0.1\,ms, and $V(\mathrm{out})$ switches between $-5$ and $+5$\,V, as expected.\par\smallskip
 Around each edge $I(V_{DD})$ and $I(V_{SS})$ show a spike of about 2.4\,A that lasts less than 1\,$\mu$s (about 10 times the steady motor current of
 0.25\,A), because both transistors conduct while $-3\,\mathrm{V} < V_{IN} < 3\,\mathrm{V}$.
 \end{solution}

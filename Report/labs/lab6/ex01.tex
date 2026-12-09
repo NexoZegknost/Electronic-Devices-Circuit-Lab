@@ -11,23 +11,7 @@ that is supplied from a 5.1\,V Zener reference, so the sensor voltage $V_S$ does
 Calculate $V_{REF}$, the NTC resistance and $V_S$ at 25, 40 and 45\,$^\circ$C, and the sensitivity $dV_S/dT$ near 45\,$^\circ$C.
 Verify with a DC sweep of the temperature.}
 
-\photofig{ntc_thermistor.jpg}{NTC thermistors as used in chargers and power supplies}{source: Wikimedia Commons, see credits}
-
-\begin{knowledge}{NTC thermistors and the B-parameter model}
-\begin{itemize}[leftmargin=*,itemsep=2pt]
-  \item An NTC (negative temperature coefficient) thermistor is a ceramic resistor whose resistance \emph{falls} strongly
-        with temperature. It is the cheapest temperature sensor and is found in chargers, 3D printers and air conditioners.
-  \item Its resistance is described by the B-parameter equation ($T$ in kelvin, $T_{25} = 298.15$\,K):
-        \[ R(T) = R_{25}\,\exp\!\left[B\left(\frac{1}{T}-\frac{1}{T_{25}}\right)\right]. \]
-  \item Placed at the \emph{top} of a divider, the NTC makes $V_S = V_{REF}\,R_B/(R_B+R(T))$ \emph{rise} with temperature.
-        With $R_B = R(T_0)$ the divider is most sensitive around $T_0$.
-  \item A Zener reference removes the dependence on the supply: $V_{REF} \approx V_Z$ as long as the Zener current stays
-        well above its knee (Lab~2, Exercise~2.8).
-  \item In LTspice the NTC is a behavioural current source \texttt{I=V(vref,vs)/Rntc(V(temp))} and \texttt{VTEMP} is the
-        temperature in $^\circ$C (see Step~3 of the Guide).
-\end{itemize}
-\further{\href{https://en.wikipedia.org/wiki/Thermistor}{Thermistor and the B-parameter equation}}
-\end{knowledge}
+\photofig{ntc_thermistor.jpg}{NTC thermistors as used in chargers and power supplies}{Soumyapatra13, CC BY-SA 4.0, \href{https://commons.wikimedia.org/?curid=66010516}{Wikimedia Commons}}
 
 \subsubsection*{Circuit}
 \circuitfig{ex01}{Circuit of Exercise 6.1: Zener reference and NTC temperature sensor}
@@ -43,7 +27,7 @@ Verify with a DC sweep of the temperature.}
 Zener current $\approx (12-5.1)/1\,\text{k} - V_{REF}/(R_B+R_{NTC}) \approx 6.9 - 0.26 = 6.6$\,mA $>$ 5\,mA, so $V_{REF} \approx 5.1$\,V.
 \[ R(40^\circ\text{C}) = 10\text{k}\cdot e^{3950(1/313.15-1/298.15)} = 5.30\,\text{k}\Omega,\qquad
    R(45^\circ\text{C}) = 10\text{k}\cdot e^{3950(1/318.15-1/298.15)} = 4.35\,\text{k}\Omega \]
-$V_S(25) = 5.1\cdot10/20 = 2.55$\,V, $V_S(40) = 5.1\cdot10/15.30 = 3.33$\,V, $V_S(45) = 5.1\cdot10/14.35 = 3.55$\,V.
+$V_S(25) = 5.1\cdot10/20 = 2.55$\,V, $V_S(40) = 5.1\cdot10/15.30 = 3.33$\,V, $V_S(45) = 5.1\cdot10/14.35 = 3.55$\,V.\par\smallskip
 Sensitivity between 40 and 45\,$^\circ$C: $(3.55-3.33)/5 \approx 44$\,mV/$^\circ$C.
 \end{solution}
 

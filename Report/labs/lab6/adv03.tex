@@ -53,6 +53,8 @@ Servo loop: 4.931\,V in all nine cases; the LED current rises from 4.6\,mA (new,
 still far from U1's limit ($\approx 10$\,mA with $R_3 = 1$\,k$\Omega$).
 \end{solution}
 
+\videolink
+
 \subsubsection*{Simulation}
 \begin{spice}
 .model LEDIR D(Is=1e-20 N=1.5 Rs=2 Cjo=20p)
@@ -86,9 +88,12 @@ still far from U1's limit ($\approx 10$\,mA with $R_3 = 1$\,k$\Omega$).
 \answerspace{5}
 \begin{solution}
 \begin{enumerate}[itemsep=2pt]
-  \item U1 can lower its output to about 0\,V, so $I_{F,max} \approx (12-1.65)/1\,\text{k} \approx 10.3$\,mA. The loop fails when the
-        required $I_F$ exceeds this. With $I_F \propto (AG\cdot f_T)^{-1/0.92}$ and $I_F = 4.96$\,mA for a new part at 25\,$^\circ$C, the limit is
-        $AG\cdot f_T \approx 0.51$: about $AG = 0.6$ at 70\,$^\circ$C and $AG = 0.5$ at 25\,$^\circ$C. (The real LT1013 cannot pull its output
+  \item U1 can lower its output to about 0\,V, so $I_{F,max} \approx (12-1.65)/1\,\text{k} \approx 10.3$\,mA.\par\smallskip
+The loop fails when the
+        required $I_F$ exceeds this.\par\smallskip
+With $I_F \propto (AG\cdot f_T)^{-1/0.92}$ and $I_F = 4.96$\,mA for a new part at 25\,$^\circ$C, the limit is
+        $AG\cdot f_T \approx 0.51$: about $AG = 0.6$ at 70\,$^\circ$C and $AG = 0.5$ at 25\,$^\circ$C.\par\smallskip
+(The real LT1013 cannot pull its output
         fully to 0\,V while sinking 10\,mA, so the limit comes slightly earlier.) U1 then saturates and the output falls below the
         correct value, like the open-loop channel.
   \item Only the servo channel ($V_{OUT} \propto K_3$): the output drops by 5\,\% to 4.68\,V. Because $K_3$ is stable over time and

@@ -1,0 +1,11 @@
+% Phụ lục: manual có quickref; solutions có quickref + link video
+\appendix
+\renewcommand{\thechapter}{\Alph{chapter}}
+\addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{Appendix~}\protect\cftsetindents{chapter}{0em}{7em}}
+\titleformat{\chapter}[display]{\bfseries\huge\color{blue!60!black}}{\Large Appendix \thechapter}{0.3em}{}[\vspace{2pt}{\color{blue!60!black}\titlerule[1pt]}]
+\chapter{PSpice for TI to LTspice Quick Reference}
+\input{appendix/quickref}
+\ifsolution % phụ lục video chỉ có ở bản solutions
+\chapter{Video Walkthroughs}
+\input{appendix/videos}
+\fi

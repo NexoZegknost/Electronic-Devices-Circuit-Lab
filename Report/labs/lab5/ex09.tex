@@ -40,7 +40,8 @@ a real MOSFET) and observe what happens to $V_{DS}$.}
   \tau_{\mathrm{on}} = \frac{L}{R_L+R_{DS(\mathrm{on})}} \approx 99\,\mu\mathrm{s},\qquad
   \tau_{\mathrm{off}} \approx \frac{L}{R_L} = 100\,\mu\mathrm{s}
 \]
-$1\,\mathrm{ms} \approx 10\tau$, so the current reaches its final value. At turn-off the inductor keeps its current, which
+$1\,\mathrm{ms} \approx 10\tau$, so the current reaches its final value.\par\smallskip
+At turn-off the inductor keeps its current, which
 flows through D1: $V_{DS(\mathrm{peak})} \approx V_{DD} + V_F \approx 12.7$\,V.
 
 Without D1 the current can only charge $C_{DS}$:
@@ -75,11 +76,16 @@ Without D1 the current can only charge $C_{DS}$:
 \end{comparison}
 \begin{solution}
 The decay is not exactly exponential because the diode voltage is not constant, and the peak $V_{DS}$ depends on the
-\texttt{1N4148} model at about 120\,mA. Without D1 the simulated peak is lower than the lossless estimate because
-$R_L$ damps the oscillation. With D1 the current rises to about 119\,mA (63\,\% reached after about 0.1\,ms) and the drain is
-clamped at about 12.9\,V. After turn-off the current falls to zero in about 0.3\,ms; it reaches zero in a finite time because the
-diode keeps a voltage of about 0.7\,V across the inductor.
+\texttt{1N4148} model at about 120\,mA.\par\smallskip
+Without D1 the simulated peak is lower than the lossless estimate because
+$R_L$ damps the oscillation.\par\smallskip
+With D1 the current rises to about 119\,mA (63\,\% reached after about 0.1\,ms) and the drain is
+clamped at about 12.9\,V.\par\smallskip
+After turn-off the current falls to zero in about 0.3\,ms;
+it reaches zero in a finite time because the
+diode keeps a voltage of about 0.7\,V across the inductor.\par\smallskip
 The time for the current to fall to 37\,\% (44\,mA) after $t = 1$\,ms is about 90\,$\mu$s, a little shorter than $L/R_L = 100\,\mu$s because
-the 0.7\,V diode drop adds to the decay. In run 2 (D1 replaced by $C_{DS} = 1$\,nF) $V(d)$ rings and peaks at about 379\,V just after
+the 0.7\,V diode drop adds to the decay.\par\smallskip
+In run 2 (D1 replaced by $C_{DS} = 1$\,nF) $V(d)$ rings and peaks at about 379\,V just after
 turn-off, close to the lossless estimate of 388\,V.
 \end{solution}

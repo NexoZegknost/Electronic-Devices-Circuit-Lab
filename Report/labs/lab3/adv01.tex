@@ -1,6 +1,11 @@
 % Lab 3 -- Advanced Exercise 1  |  Nguyễn Quốc Đạt – 2510287
 \advexercise{BJT Differential Amplifier with Current Mirror Tail}{\texttt{.op}, \texttt{.ac}, \texttt{.meas}}
 
+\subsubsection*{Objective}
+Bias a BJT differential pair with a current-mirror tail source, then find its differential gain, common-mode gain and CMRR
+by hand and in LTspice.
+
+\subsubsection*{Task}
 \task{Construct the BJT differential amplifier biased by a current-mirror tail
 source shown in \texttt{Lab3/\allowbreak Adv01.asc} ($V_{CC} = +12\,\mathrm{V}$,
 $V_{EE} = -12\,\mathrm{V}$, $R_{\text{ref}} = 23.3\,\mathrm{k}\Omega$,
@@ -20,10 +25,15 @@ $R_{C1} = R_{C2} = 5\,\mathrm{k}\Omega$, and matched \texttt{QLAB} transistors):
         excitations, and compare simulated results against analytical values.
 \end{enumerate}}
 
-\subsubsection*{Circuit}
 \circuitfig{adv01}{Schematic of Lab~3 Advanced Exercise~01: BJT differential
 amplifier with a current-mirror tail current source ($Q_3, Q_4$).}
-\components{Dual DC Power Supplies: Positive supply $V_{CC} = +12\,\mathrm{V}$ and negative supply $V_{EE} = -12\,\mathrm{V}$; Matched NPN Transistors: Differential pair $Q_1, Q_2$ and current-mirror pair $Q_3, Q_4$ modeled with \texttt{.model QLAB NPN(IS=1e-16 BF=100 BR=1 VAF=100)} ($V_T \approx 25.86\,\mathrm{mV}$ at $27^\circ\mathrm{C}$); Biasing and Load Resistors: Current-mirror reference resistor $R_{\text{ref}} = 23.3\,\mathrm{k}\Omega$ and matched collector load resistors $R_{C1} = R_{C2} = 5\,\mathrm{k}\Omega$; AC Test Sources: Independent sources $V_{\text{IN1}}$ and $V_{\text{IN2}}$ configured for differential-mode (\texttt{AC 0.5} / \texttt{AC 0.5 180}) and common-mode (\texttt{AC 1 0} / \texttt{AC 1 0}) excitation.}
+\components{
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Dual DC Power Supplies: Positive supply $V_{CC} = +12\,\mathrm{V}$ and negative supply $V_{EE} = -12\,\mathrm{V}$.
+  \item Matched NPN Transistors: Differential pair $Q_1, Q_2$ and current-mirror pair $Q_3, Q_4$ modeled with \texttt{.model QLAB NPN(IS=1e-16 BF=100 BR=1 VAF=100)} ($V_T \approx 25.86\,\mathrm{mV}$ at $27^\circ\mathrm{C}$).
+  \item Biasing and Load Resistors: Current-mirror reference resistor $R_{\text{ref}} = 23.3\,\mathrm{k}\Omega$ and matched collector load resistors $R_{C1} = R_{C2} = 5\,\mathrm{k}\Omega$.
+  \item AC Test Sources: Independent sources $V_{\text{IN1}}$ and $V_{\text{IN2}}$ configured for differential-mode (\texttt{AC 0.5} / \texttt{AC 0.5 180}) and common-mode (\texttt{AC 1 0} / \texttt{AC 1 0}) excitation.
+\end{itemize}}
 
 \subsubsection*{Theoretical Calculation}
 \answerspace{8}
@@ -31,7 +41,8 @@ amplifier with a current-mirror tail current source ($Q_3, Q_4$).}
 \textbf{DC Operating Point:}
 For $Q_3$ diode-connected ($V_{BC3} = 0$) at $T = 27^\circ\mathrm{C}$ ($V_T = kT/q = 25.865\,\mathrm{mV}$),
 the base-emitter voltage settles at $V_{BE3} = V_T \ln(I_{C3}/I_S) \approx 0.774\,\mathrm{V}$
-($V_{B34} = V_{EE} + V_{BE3} = -11.226\,\mathrm{V}$). Accounting for base currents
+($V_{B34} = V_{EE} + V_{BE3} = -11.226\,\mathrm{V}$).\par\smallskip
+Accounting for base currents
 into $Q_3$ and $Q_4$ ($\beta_F = 100$):
 \begin{align}
   I_{\text{ref}} &= \frac{V_{CC} - V_{B34}}{R_{\text{ref}}}
@@ -81,7 +92,7 @@ the differential voltage gains for $v_{\text{id}} = v_{\text{in1}} - v_{\text{in
                        = 100.81\,\mathrm{V/V} \quad (40.07\,\mathrm{dB}).
 \end{align}
 The tail current mirror presents a finite small-signal tail resistance
-$R_{\text{tail}} = r_{o4} = (V_A + V_{CE4})/I_{C4} = (100 + 11.244)/1.079\,\mathrm{mA} = 103.1\,\mathrm{k}\Omega$.
+$R_{\text{tail}} = r_{o4} = (V_A + V_{CE4})/I_{C4} = (100 + 11.244)/1.079\,\mathrm{mA} = 103.1\,\mathrm{k}\Omega$.\par\smallskip
 Under pure common-mode excitation ($v_{\text{in1}} = v_{\text{in2}} = v_{cm}$),
 the single-ended common-mode gain and $\mathrm{CMRR}$ are:
 \begin{align}
@@ -92,6 +103,8 @@ the single-ended common-mode gain and $\mathrm{CMRR}$ are:
                  = 34.05 - (-32.31) = 66.36\,\mathrm{dB}.
 \end{align}
 \end{solution}
+
+\videolink
 
 \subsubsection*{Simulation}
 \begin{spice}
@@ -121,8 +134,16 @@ measurement outputs for Lab~3 Advanced Exercise~01.}
 \cmprow{Single-Ended Common-Mode Gain $A_{cm,\text{single}}$}{dB}{-32.31}{-32.41}{0.31}
 \cmprow{Common-Mode Rejection Ratio $\mathrm{CMRR}$}{dB}{66.36}{66.46}{0.15}
 \end{comparison}
+
+\subsubsection*{Questions}
+\begin{enumerate}[itemsep=2pt]
+  \item Why is a current mirror used as the tail source instead of a resistor?
+  \item How does the differential output $V(c_2,c_1)$ compare with the single-ended output $V(c_2)$?
+  \item Why is $I_{C4}$ larger than $I_{C3}$?
+\end{enumerate}
+\answerspace{8}
 \begin{solution}
-\begin{itemize}
+\begin{enumerate}[itemsep=2pt]
   \item \textbf{Role of the active current mirror:} Replacing a passive emitter
         tail resistor with the $Q_3$--$Q_4$ current mirror provides a high dynamic
         tail impedance ($r_{o4} \approx 103\,\mathrm{k}\Omega$) without requiring
@@ -134,9 +155,9 @@ measurement outputs for Lab~3 Advanced Exercise~01.}
         from $34.06\,\mathrm{dB}$ to $40.08\,\mathrm{dB}$) while ideally canceling
         symmetric common-mode fluctuations completely ($A_{cm,\text{diff}} \to -\infty\,\mathrm{dB}$).
   \item \textbf{Early-effect current mismatch:} Because $V_{CE4} = 11.24\,\mathrm{V}$
-        exceeds $V_{CE3} = 0.77\,\mathrm{V}$ by $10.47\,\mathrm{V}$, channel-length/base-width
+        exceeds $V_{CE3} = 0.77\,\mathrm{V}$ by $10.47\,\mathrm{V}$, base-width
         modulation ($V_{AF} = 100\,\mathrm{V}$) causes $I_{C4}$ ($1.080\,\mathrm{mA}$)
         to exceed $I_{C3}$ ($0.977\,\mathrm{mA}$) by $10.5\%$, which is accurately
         captured by both the hand analysis and SPICE simulation.
-\end{itemize}
+\end{enumerate}
 \end{solution}

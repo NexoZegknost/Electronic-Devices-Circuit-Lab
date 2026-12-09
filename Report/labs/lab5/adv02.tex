@@ -24,6 +24,8 @@ $E_{\mathrm{off}}$ and the average MOSFET power for $R_G$ = 10, 100 and 1000\,$\
   \item Gate drive: \texttt{PULSE(0 10 0 10n 10n 50u 100u)} through $R_G$ = \texttt{\{RG\}}.
 \end{itemize}}
 
+\videolink
+
 \subsubsection*{Simulation}
 \begin{spice}
 .model SW NMOS(Level=1 Vto=2 Kp=0.5 Lambda=0)
@@ -50,7 +52,7 @@ $E_{\mathrm{off}}$ and the average MOSFET power for $R_G$ = 10, 100 and 1000\,$\
 \end{enumerate}
 \answerspace{10}
 \begin{solution}
-With $k = 0.25\,\mathrm{A/V^2}$: $V_{\mathrm{pl}} = 2 + \sqrt{0.5/0.25} \approx 3.41$\,V.
+With $k = 0.25\,\mathrm{A/V^2}$: $V_{\mathrm{pl}} = 2 + \sqrt{0.5/0.25} \approx 3.41$\,V.\par\smallskip
 Order-of-magnitude estimates for $R_G = 100\,\Omega$ (constant capacitances, $\tau_G = R_G(C_{GS}+C_{GD}) = 110$\,ns):
 \begin{itemize}[itemsep=1pt]
   \item turn-on: current rise $\approx \tau_G\ln\frac{10-2}{10-3.41} \approx 21$\,ns, voltage fall $\approx \frac{C_{GD}V_{DD}}{(10-3.41)/R_G} \approx 18$\,ns
@@ -59,15 +61,23 @@ Order-of-magnitude estimates for $R_G = 100\,\Omega$ (constant capacitances, $\t
         $\Rightarrow E_{\mathrm{off}} \approx 0.28\,\mu$J.
 \end{itemize}
 $P_{\mathrm{sw}} \approx 0.40\,\mu\mathrm{J}\times 10\,\mathrm{kHz} \approx 4$\,mW, while
-$P_{\mathrm{cond}} = 0.5^2\cdot0.25\cdot0.5 \approx 31$\,mW. Switching loss equals conduction loss at about
-$31\,\mathrm{mW}/0.40\,\mu\mathrm{J} \approx 78$\,kHz. Switching times and energies scale roughly with $R_G$: for $R_G = 1\,\mathrm{k}\Omega$
-the switching loss ($\approx 40$\,mW) already exceeds the conduction loss at 10\,kHz.
+$P_{\mathrm{cond}} = 0.5^2\cdot0.25\cdot0.5 \approx 31$\,mW.\par\smallskip
+Switching loss equals conduction loss at about
+$31\,\mathrm{mW}/0.40\,\mu\mathrm{J} \approx 78$\,kHz.\par\smallskip
+Switching times and energies scale roughly with $R_G$: for $R_G = 1\,\mathrm{k}\Omega$
+the switching loss ($\approx 40$\,mW) already exceeds the conduction loss at 10\,kHz.\par\smallskip
 Turn-off is slower because the gate discharges from only $V_{\mathrm{pl}}$ towards 0\,V (small current $V_{\mathrm{pl}}/R_G$), while at
-turn-on it is charged by the larger difference $10\,\mathrm{V}-V_{\mathrm{pl}}$.
+turn-on it is charged by the larger difference $10\,\mathrm{V}-V_{\mathrm{pl}}$.\par\smallskip
 A reference run (level-1 models as above) gives, for $R_G = 10$, 100 and 1000\,$\Omega$: $E_{\mathrm{off}} \approx 0.014$, 0.23 and
-2.4\,$\mu$J; $E_{\mathrm{on}} \approx 0.22$, 0.32 and 1.4\,$\mu$J; $P_{\mathrm{avg}} \approx 32$, 35 and 68\,mW. The Miller plateau is at
-about 3.5\,V (turn-on) and 3.4\,V (turn-off), close to $V_{\mathrm{pl}} = 3.41$\,V. At $R_G = 100\,\Omega$ the measured $E_{\mathrm{off}}$
-(0.23\,$\mu$J) is close to the estimate. $E_{\mathrm{on}}$ (0.32\,$\mu$J) is larger than the 0.12\,$\mu$J estimate because the
+2.4\,$\mu$J;
+$E_{\mathrm{on}} \approx 0.22$, 0.32 and 1.4\,$\mu$J;
+$P_{\mathrm{avg}} \approx 32$, 35 and 68\,mW.\par\smallskip
+The Miller plateau is at
+about 3.5\,V (turn-on) and 3.4\,V (turn-off), close to $V_{\mathrm{pl}} = 3.41$\,V.\par\smallskip
+At $R_G = 100\,\Omega$ the measured $E_{\mathrm{off}}$
+(0.23\,$\mu$J) is close to the estimate.\par\smallskip
+$E_{\mathrm{on}}$ (0.32\,$\mu$J) is larger than the 0.12\,$\mu$J estimate because the
 3\,$\mu$s \texttt{.meas} window also contains about 0.19\,$\mu$J of conduction loss ($0.5\,\mathrm{A}\times0.126\,\mathrm{V}\times3\,\mu\mathrm{s}$);
-without it the two agree. The loss grows roughly in proportion to $R_G$ for $R_G \ge 100\,\Omega$.
+without it the two agree.\par\smallskip
+The loss grows roughly in proportion to $R_G$ for $R_G \ge 100\,\Omega$.
 \end{solution}

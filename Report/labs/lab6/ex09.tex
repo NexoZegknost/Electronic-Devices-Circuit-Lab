@@ -11,21 +11,6 @@ current into a voltage. Choose $R_2$ so that full scale ($V_{IN} = 2.182$\,V) gi
 Calculate the transfer $V_{OUT}/V_{IN}$, then sweep $V_{IN}$ and repeat the sweep with side~B lifted by
 $V_{ISO} = 100$\,V and 500\,V with respect to side~A.}
 
-\begin{knowledge}{Transimpedance amplifier and the isolated transfer function}
-\begin{itemize}[leftmargin=*,itemsep=2pt]
-  \item A \textbf{transimpedance amplifier} (current-to-voltage converter) holds the photodiode at a virtual ground and
-        forces its current through the feedback resistor: $V_{OUT} = I_{PD2}\,R_2$. $C_2$ across $R_2$ limits the bandwidth
-        and suppresses noise ($f_c = 1/2\pi R_2C_2$).
-  \item Combining with Exercise~6.8: $I_{PD2} = K_3\,I_{PD1} = K_3\,V_{IN}/R_1$, so
-        \[ V_{OUT} = K_3\,\frac{R_2}{R_1}\,V_{IN}. \]
-        Neither the CTR nor the LED appears: only the matching $K_3$ of the two photodiodes and two resistors set the gain.
-  \item \textbf{Measuring an isolated side.} Every voltage of side B must be measured against \texttt{gb}: \texttt{V(ob,gb)}.
-        In the simulation the only link between the sides is the controlled source PD2, exactly like light in the real part.
-        LTspice needs a DC path from every node to ground, so \texttt{VISO} defines the potential of \texttt{gb}.
-\end{itemize}
-\further{\href{https://en.wikipedia.org/wiki/Transimpedance_amplifier}{Transimpedance amplifier} \textbullet\ \href{https://en.wikipedia.org/wiki/Galvanic_isolation}{Galvanic isolation}}
-\end{knowledge}
-
 \subsubsection*{Circuit}
 \circuitfig{ex09}{Circuit of Exercise 6.9: input servo loop, photodiode PD2, transimpedance amplifier U2 and isolated ground}
 \components{
@@ -38,9 +23,10 @@ $V_{ISO} = 100$\,V and 500\,V with respect to side~A.}
 \subsubsection*{Theoretical Calculation}
 \answerspace{8}
 \begin{solution}
-Required $R_2 = 4.93\,\text{V}\cdot R_1/2.182\,\text{V} = 226$\,k$\Omega$ (E96 value).
-Transfer: $V_{OUT}/V_{IN} = R_2/R_1 = 2.26$; $V_{OUT} = 4.931$\,V at full scale, 2.26\,V at 1\,V, 0.226\,V at 0.1\,V.
-The result is independent of $V_{ISO}$ because nothing in the transfer function refers to the potential between the two grounds.
+Required $R_2 = 4.93\,\text{V}\cdot R_1/2.182\,\text{V} = 226$\,k$\Omega$ (E96 value).\par\smallskip
+Transfer: $V_{OUT}/V_{IN} = R_2/R_1 = 2.26$;
+$V_{OUT} = 4.931$\,V at full scale, 2.26\,V at 1\,V, 0.226\,V at 0.1\,V.\par\smallskip
+The result is independent of $V_{ISO}$ because nothing in the transfer function refers to the potential between the two grounds.\par\smallskip
 Output pole: $1/(2\pi\cdot226\,\text{k}\cdot100\,\text{p}) = 7.0$\,kHz.
 \end{solution}
 

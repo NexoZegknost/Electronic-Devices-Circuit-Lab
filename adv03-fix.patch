@@ -1,0 +1,115 @@
+From 2fd38aaeceec799c730fbd55b81e793a58c9fa34 Mon Sep 17 00:00:00 2001
+From: NexoZegknost <NexoZegknost@users.noreply.github.com>
+Date: Sun, 6 Dec 2026 15:00:58 +0700
+Subject: [PATCH] fix(lab1,lab2): tighten adv03 analysis after PR #2
+
+- Lab 2: derive the C1 limit with the effective modulation index
+  (m_eff = 0.68 -> 17.1 nF) and add a finer sweep (12-18 nF) that
+  places the onset of diagonal clipping between 16 and 18 nF.
+- Lab 2: explain why 1 nF has the lowest THD (.four ignores the
+  455 kHz ripple) and drop the unexplained 13.44 % figure.
+- Lab 2: split the comparison row into ideal and corrected limits.
+- Lab 1: Monte Carlo extremes are reported as inside the worst-case
+  bound instead of as a percentage error.
+- Lab 1: note that AT=k relies on BTN being the innermost .step.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01DoLbbQREX12jokwfhtmw8L
+---
+ Report/labs/lab1/adv03.tex    |  6 ++++--
+ Report/labs/lab2/adv03.tex    | 19 ++++++++++++++++---
+ Report/ltspice/Lab1/Adv03.asc |  1 +
+ Report/ltspice/Lab2/Adv03.asc |  1 +
+ 4 files changed, 22 insertions(+), 5 deletions(-)
+
+diff --git a/Report/labs/lab1/adv03.tex b/Report/labs/lab1/adv03.tex
+index 7297b9d..42142c9 100644
+--- a/Report/labs/lab1/adv03.tex
++++ b/Report/labs/lab1/adv03.tex
+@@ -108,6 +108,8 @@ right-click and choose \emph{Plot .step'ed .meas data} to plot \texttt{v1}--\tex
+ .meas OP V4 FIND V(adc) AT=4
+ .meas OP V5 FIND V(adc) AT=5
+ \end{spice}
++\texttt{AT=}$k$ picks the operating point with \texttt{BTN}$=k$ because \texttt{BTN} is the first (innermost)
++\texttt{.step}; keep the two \texttt{.step} lines in this order. The 10-bit ADC codes follow from the voltages as in (b).
+ \begin{tipbox}
+ For the nominal levels set \texttt{tol=0} and delete the \texttt{.step param run} line: LTspice then runs only six
+ operating points, one per button.
+@@ -119,8 +121,8 @@ operating points, one per button.
+ \cmprow{$V_2$ nominal}{V}{0.968}{0.968}{0.00}
+ \cmprow{$V_3$ nominal}{V}{2.024}{2.024}{0.00}
+ \cmprow{$V_5$ nominal}{V}{3.980}{3.979}{0.03}
+-\cmprow{$V_3$ max (worst case / Monte Carlo)}{V}{2.145}{2.131}{0.65}
+-\cmprow{$V_4$ min (worst case / Monte Carlo)}{V}{2.879}{2.898}{0.66}
++\cmprow{$V_3$ max (worst case / Monte Carlo)}{V}{2.145}{2.131}{inside bound}
++\cmprow{$V_4$ min (worst case / Monte Carlo)}{V}{2.879}{2.898}{inside bound}
+ \end{comparison}
+ 
+ \subsubsection*{Questions}
+diff --git a/Report/labs/lab2/adv03.tex b/Report/labs/lab2/adv03.tex
+index 7269b0f..22ad3c2 100644
+--- a/Report/labs/lab2/adv03.tex
++++ b/Report/labs/lab2/adv03.tex
+@@ -74,17 +74,29 @@ diode drop and the conduction angle change with the signal level).
+ (d) Expected trend: for 4.7--10\,nF the audio is clean ($H_1$ close to 1\,V, THD around 1\,\%); for 1\,nF the carrier
+ ripple is large (visible as the 455\,kHz line in the FFT of \texttt{out}); for 47\,nF diagonal clipping makes the THD rise
+ to well above 10\,\%. From the LTspice \texttt{.four} and \texttt{.meas} output:
+-$C_1 = 1$\,nF gives $V_{dc} = 1.311$\,V, $H_1 = 0.887$\,V, $\mathrm{THD} = 0.51\,\%$ ($13.44\,\%$ total with carrier ripple);
++$C_1 = 1$\,nF gives $V_{dc} = 1.311$\,V, $H_1 = 0.887$\,V, $\mathrm{THD} = 0.51\,\%$;
+ $C_1 = 4.7$\,nF gives $V_{dc} = 1.375$\,V, $H_1 = 0.941$\,V, $\mathrm{THD} = 0.88\,\%$;
+ $C_1 = 10$\,nF gives $V_{dc} = 1.384$\,V, $H_1 = 0.944$\,V, $\mathrm{THD} = 1.23\,\%$; and
+ $C_1 = 47$\,nF gives $V_{dc} = 1.559$\,V, $H_1 = 0.737$\,V, $\mathrm{THD} = 18.79\,\%$.
+-An additional sweep around the theoretical limit ($C_1 \in \{20, 25, 27, 30, 35\}$\,nF) shows THD rising from $3.76\,\%$ at $20$\,nF to $6.61\,\%$ at $25$\,nF and $7.89\,\%$ at $27$\,nF, because the ${\approx}0.6$\,V diode drop lowers $V_{dc}$ and raises the effective modulation index ($m_{\mathrm{eff}} \approx 0.68$), causing diagonal clipping to begin near $20$\,nF rather than the ideal $27.6$\,nF.
++The 1\,nF case has the lowest THD although its ripple is the largest: \texttt{.four 1k 9} only counts harmonics 2--9 of
++the 1\,kHz tone, so the 455\,kHz ripple does not enter the THD figure. It has to be judged from the waveform and the FFT.
++
++Limit of $C_1$ with the real diode: the ideal limit $C_1 = 27.6$\,nF assumes $m = 0.5$. The diode drop lowers the DC level while the audio amplitude
++stays almost the same, so the detector actually sees $m_{\mathrm{eff}} = H_1/V_{dc} = 0.944/1.384 \approx 0.68$. With this
++value the no-clipping condition gives
++\[ RC \le \frac{\sqrt{1-m_{\mathrm{eff}}^2}}{\omega_m m_{\mathrm{eff}}} = \frac{\sqrt{1-0.68^2}}{2\pi\cdot10^3\cdot0.68}
++\approx 171\,\mu\text{s}\quad\Rightarrow\quad C_1 \le 17.1\,\text{nF}. \]
++A finer sweep confirms this. THD grows slowly up to 14\,nF (1.48\,\% at 12\,nF, 1.81\,\% at 14\,nF), then faster:
++2.28\,\% at 16\,nF, 2.92\,\% at 18\,nF, 3.76\,\% at 20\,nF, 6.61\,\% at 25\,nF and 7.89\,\% at 27\,nF. Taking the point
++where the THD curve bends upward as the onset of diagonal clipping, the limit lies between 16 and 18\,nF, in line with the
++corrected value and well below the ideal 27.6\,nF.
+ \end{solution}
+ 
+ \subsubsection*{Simulation}
+ \begin{spice}
+ .param C=10n
+ .step param C list 1n 4.7n 10n 47n
++* finer sweep for the C1 limit: .step param C list 10n 12n 14n 16n 18n 20n 25n 27n
+ .tran 0 5m 0 20n
+ .options plotwinsize=0
+ .four 1k 9 V(out)
+@@ -102,7 +114,8 @@ carrier period; a larger step makes the detected waveform jagged.
+ \begin{comparison}[3]{Theory vs. simulation, Advanced Exercise 2.A3 ($C_1 = 10$\,nF unless stated)}
+ \cmprow{Audio amplitude $H_1$ (1\,kHz)}{V}{$\approx 1.0$}{0.944}{5.60}
+ \cmprow{DC output level}{V}{$\approx 1.4$}{1.384}{1.14}
+-\cmprow{Maximum $C_1$ (no clipping)}{nF}{27.6}{$\approx 20$}{27.54}
++\cmprow{Maximum $C_1$, ideal diode ($m = 0.5$)}{nF}{27.6}{--}{--}
++\cmprow{Maximum $C_1$, $m_{\mathrm{eff}} = 0.68$}{nF}{17.1}{16--18}{in range}
+ \cmprow{THD, $C_1 = 47$\,nF}{\%}{$>10$ (clipping)}{18.79}{--}
+ \end{comparison}
+ 
+diff --git a/Report/ltspice/Lab1/Adv03.asc b/Report/ltspice/Lab1/Adv03.asc
+index 3b31f15..0eb5bc9 100644
+--- a/Report/ltspice/Lab1/Adv03.asc
++++ b/Report/ltspice/Lab1/Adv03.asc
+@@ -64,3 +64,4 @@ TEXT -32 -96 Left 2 ;Lab 1 - Adv03 - Analog Keypad on One ADC Pin (5 push-button
+ TEXT -32 -64 Left 2 ;RSWk = push-button k (1 mOhm pressed, 1 GOhm released). BTN = 0: no button pressed
+ TEXT -32 400 Left 2 !.param tol=0.05\n.step param BTN 0 5 1\n.step param run 1 100 1\n.op\n.meas OP V1 FIND V(adc) AT=1\n.meas OP V2 FIND V(adc) AT=2\n.meas OP V3 FIND V(adc) AT=3\n.meas OP V4 FIND V(adc) AT=4\n.meas OP V5 FIND V(adc) AT=5
+ TEXT 560 400 Left 2 ;Nominal check: set tol=0 and remove the .step param run line
++TEXT -32 720 Left 2 ;Keep .step param BTN before .step param run: AT=k in .meas OP picks BTN=k (innermost step)
+diff --git a/Report/ltspice/Lab2/Adv03.asc b/Report/ltspice/Lab2/Adv03.asc
+index c2d7367..7ee3fda 100644
+--- a/Report/ltspice/Lab2/Adv03.asc
++++ b/Report/ltspice/Lab2/Adv03.asc
+@@ -30,3 +30,4 @@ SYMATTR InstName R1
+ TEXT -32 -128 Left 2 ;Lab 2 - Adv03 - AM Radio Receiver: Diode Envelope Detector
+ TEXT -32 -96 Left 2 ;B1: AM signal from the IF stage, carrier 455 kHz, audio 1 kHz, modulation index m = 0.5
+ TEXT -32 304 Left 2 !.param C=10n\n.step param C list 1n 4.7n 10n 47n\n.tran 0 5m 0 20n\n.options plotwinsize=0\n.four 1k 9 V(out)\n.meas TRAN Vdc AVG V(out) FROM 4m TO 5m\n.meas TRAN Vpp PP V(out) FROM 4m TO 5m
++TEXT -32 560 Left 2 ;Finer sweep for the C1 limit: .step param C list 10n 12n 14n 16n 18n 20n 25n 27n
+-- 
+2.43.0
+

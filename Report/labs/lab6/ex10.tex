@@ -11,22 +11,10 @@ characterised in the time and frequency domains.}
 The bus is 24\,V with 1\,V of 100\,Hz ripple and drops to 12\,V between 10 and 20\,ms.
 \begin{enumerate}[label=(\alph*),itemsep=1pt]
   \item Calculate the overall gain $V_{OUT}/V_{BUS}$ and the output for 24\,V and 12\,V.
-  \item Calculate the bandwidth of the input servo loop (see the Key Knowledge box) and the expected 100\,Hz ripple at the output.
+  \item Calculate the bandwidth of the input servo loop using
+        $f_{-3\,\text{dB}} \approx \mathrm{CTR}_{inc}/[2\pi C_1(R_3+r_d)]$, where $\mathrm{CTR}_{inc} = dI_{PD}/dI_F = 0.92\,I_{PD}/I_F$, and the expected 100\,Hz ripple at the output.
   \item Run the \texttt{.ac} block (bandwidth), then the \texttt{.tran} block (waveforms and \texttt{.four} of the output).
 \end{enumerate}}
-
-\begin{knowledge}{Bandwidth of the servo loop}
-\begin{itemize}[leftmargin=*,itemsep=2pt]
-  \item A small change $\Delta V_{O1}$ of U1's output changes the LED current by $-\Delta V_{O1}/(R_3+r_d)$ and the photocurrent by
-        the \emph{incremental} CTR, $\mathrm{CTR}_{inc} = dI_{PD}/dI_F = 0.92\,I_{PD}/I_F$ for this model.
-  \item U1 with $C_1$ is an integrator, so the loop behaves as a first-order low-pass filter with
-        \[ f_{-3\,\text{dB}} \approx \frac{\mathrm{CTR}_{inc}}{2\pi\,C_1\,(R_3+r_d)} . \]
-        A smaller $C_1$ gives more bandwidth but less stability margin.
-  \item Ripple at the output: $V_{r,out} = V_{r,bus}\cdot G\,/\sqrt{1+(f/f_{-3\,\text{dB}})^2}$. \texttt{.four 100 V(ob,gb)} gives the DC value
-        and the 100\,Hz component directly.
-\end{itemize}
-\further{\href{https://www.broadcom.com/products/optocouplers/industrial-plastic/specific-function/high-linearity-analog/hcnr201}{Broadcom HCNR201 data sheet}}
-\end{knowledge}
 
 \subsubsection*{Circuit}
 \circuitfig{ex10}{Circuit of Exercise 6.10: complete isolated bus-voltage monitor}
@@ -43,8 +31,8 @@ The bus is 24\,V with 1\,V of 100\,Hz ripple and drops to 12\,V between 10 and 2
 
 (b) At 24\,V: $I_F = 4.96$\,mA, $I_{PD} = 21.8\,\mu$A, $\mathrm{CTR}_{inc} = 0.92\cdot21.8\,\mu/4.96\,\text{m} = 4.05\cdot10^{-3}$,
 $r_d \approx N V_T/I_F + R_S = 0.039/4.96\,\text{m} + 2 = 10\,\Omega$:
-$f_{-3\,\text{dB}} = 4.05\cdot10^{-3}/(2\pi\cdot1\,\text{nF}\cdot1010\,\Omega) = 638$\,Hz.
-Ripple: $1\,\text{V}\cdot0.2055/\sqrt{1+(100/638)^2} = 0.203$\,V amplitude at 100\,Hz, phase $-\arctan(100/638) = -8.9^\circ$.
+$f_{-3\,\text{dB}} = 4.05\cdot10^{-3}/(2\pi\cdot1\,\text{nF}\cdot1010\,\Omega) = 638$\,Hz.\par\smallskip
+Ripple: $1\,\text{V}\cdot0.2055/\sqrt{1+(100/638)^2} = 0.203$\,V amplitude at 100\,Hz, phase $-\arctan(100/638) = -8.9^\circ$.\par\smallskip
 Response time to the bus step: $\tau = 1/(2\pi\cdot638) = 0.25$\,ms, 10--90\,\% rise time $2.2\tau \approx 0.55$\,ms.
 \end{solution}
 

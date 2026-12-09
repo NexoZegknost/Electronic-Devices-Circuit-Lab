@@ -11,20 +11,6 @@ simulation short), and $\pm0.3\,^\circ$C of 1\,kHz interference is added, as a l
 Calculate $V_R$ and the switching temperature, estimate the noise amplitude at $V_S$, then simulate and count how many
 times the output switches.}
 
-\begin{knowledge}{Op-amp as a comparator, and why noise causes chattering}
-\begin{itemize}[leftmargin=*,itemsep=2pt]
-  \item Without feedback an op-amp is a comparator: $V_{OUT} = V_{OH}$ when $V_+ > V_-$ and $V_{OUT} = V_{OL}$ when
-        $V_+ < V_-$. The huge open-loop gain makes the transition region only microvolts wide.
-  \item When a slowly changing signal crosses the threshold, any noise larger than this region makes it cross
-        \emph{several} times. The output then switches back and forth (\emph{chattering}). A relay or a fan motor would be
-        switched dozens of times, which wears the contacts and produces electrical interference.
-  \item Noise referred to the sensor: $\Delta V_S \approx \dfrac{dV_S}{dT}\,\Delta T$.
-  \item The LT1013 is not a fast comparator: its slew rate (0.4\,V/$\mu$s) makes every edge last about 25\,$\mu$s.
-        This is acceptable for a fan.
-\end{itemize}
-\further{\href{https://en.wikipedia.org/wiki/Comparator}{Comparator}}
-\end{knowledge}
-
 \subsubsection*{Circuit}
 \circuitfig{ex02}{Circuit of Exercise 6.2: comparator without hysteresis}
 \components{
@@ -36,10 +22,12 @@ times the output switches.}
 \subsubsection*{Theoretical Calculation}
 \answerspace{8}
 \begin{solution}
-$V_R = 5.1\cdot22/(10+22) = 3.506$\,V. Switching when $V_S = V_R$:
+$V_R = 5.1\cdot22/(10+22) = 3.506$\,V.\par\smallskip
+Switching when $V_S = V_R$:
 $R_{NTC} = 10\text{k}\,(5.1/3.506-1) = 4.55$\,k$\Omega$, so
-$1/T = 1/298.15 + \ln(0.455)/3950 = 3.1544\cdot10^{-3}$, $T = 317.0$\,K $= 43.9\,^\circ$C.
-Noise at $V_S$: $44\,\text{mV}/^\circ\text{C}\cdot0.3\,^\circ\text{C} \approx \pm13$\,mV. The temperature ramp is 0.16\,$^\circ$C/ms, so the
+$1/T = 1/298.15 + \ln(0.455)/3950 = 3.1544\cdot10^{-3}$, $T = 317.0$\,K $= 43.9\,^\circ$C.\par\smallskip
+Noise at $V_S$: $44\,\text{mV}/^\circ\text{C}\cdot0.3\,^\circ\text{C} \approx \pm13$\,mV.\par\smallskip
+The temperature ramp is 0.16\,$^\circ$C/ms, so the
 signal stays inside the noise band ($\pm0.3\,^\circ$C) for about $0.6/0.16 \approx 3.7$\,ms, i.e. three to four noise periods:
 the output should switch three to four times instead of once.
 \end{solution}

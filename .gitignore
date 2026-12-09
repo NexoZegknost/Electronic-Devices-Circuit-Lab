@@ -10,6 +10,7 @@ Setup/
 # ---- Local working files ----
 Implement/_git_upload.tar
 Report/kit/
+Claude outputs
 /Report/*.pdf
 ~$*
 Thumbs.db

@@ -51,5 +51,7 @@ Build the series circuit with $R_1$ set to \texttt{\{R1\}}, $D_1$ set to \texttt
 \cmprow{$I$ ($R_1 = 1.5\text{ k}\Omega$)}{mA}{2.7742}{2.8176}{1.56}
 \end{comparison}
 \begin{solution}
-Adding the external $R_d = 50\ \Omega$ resistor after \texttt{1N4148} closely reproduces the complete diode model. The remaining small discrepancies occur because LTspice evaluates the exponential Shockley diode equation rather than a constant $0.7\text{ V}$ barrier potential: at $R_1 = 220\ \Omega$ ($I \approx 15.86\text{ mA}$), the junction drop across \texttt{1N4148} alone is $\approx 0.718\text{ V}$ (slightly above $0.7\text{ V}$), raising $V_D$ by $1.00\%$; at $R_1 = 1.5\text{ k}\Omega$ ($I \approx 2.82\text{ mA}$), the junction drop falls to $\approx 0.633\text{ V}$ (below $0.7\text{ V}$), reducing total $V_D$ by $7.76\%$ and slightly increasing $I$ and $V_R$ by $1.56\%$.
+Adding the external $R_d = 50\ \Omega$ resistor after \texttt{1N4148} closely reproduces the complete diode model.\par\smallskip
+The remaining small discrepancies occur because LTspice evaluates the exponential Shockley diode equation rather than a constant $0.7\text{ V}$ barrier potential: at $R_1 = 220\ \Omega$ ($I \approx 15.86\text{ mA}$), the junction drop across \texttt{1N4148} alone is $\approx 0.718\text{ V}$ (slightly above $0.7\text{ V}$), raising $V_D$ by $1.00\%$;
+at $R_1 = 1.5\text{ k}\Omega$ ($I \approx 2.82\text{ mA}$), the junction drop falls to $\approx 0.633\text{ V}$ (below $0.7\text{ V}$), reducing total $V_D$ by $7.76\%$ and slightly increasing $I$ and $V_R$ by $1.56\%$.
 \end{solution}

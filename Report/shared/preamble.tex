@@ -174,8 +174,22 @@
   \refstepcounter{advexercise}\setcounter{simidx}{0}%
   \subsection*{Advanced Exercise \thechapter.A\arabic{advexercise}: #1}%
   \addcontentsline{toc}{subsection}{\protect\numberline{Adv~\thechapter.A\arabic{advexercise}}#1}%
+  \expandafter\gdef\csname advT@\thechapter-\arabic{advexercise}\endcsname{#1}% tên bài cho phụ lục video
   \noindent\tcbox[on line,colback=violet!70!black,colframe=violet!70!black,coltext=white,boxsep=1pt,left=4pt,right=4pt,top=1pt,bottom=1pt,arc=1mm]{\small\bfseries Advanced}%
   \hfill{\small\itshape Technique: #2\ifsolution\ \quad|\quad LTspice file: \texttt{Lab\thechapter/Adv\twodigit{advexercise}.asc}\fi}\par\medskip}
+
+% Link video của bài Advanced: khai báo trong shared/videos.tex bằng \setvideo{lab}{bài}{URL}
+\newcommand{\setvideo}[3]{\if\relax\detokenize{#3}\relax\else
+  \expandafter\def\csname vid@#1-#2\endcsname{\href{#3}{\nolinkurl{#3}}}\fi}
+% #1 = lab, #2 = số bài advanced: in link, chưa có thì in ô chờ
+\newcommand{\showvideo}[2]{\ifcsname vid@#1-#2\endcsname\csname vid@#1-#2\endcsname
+  \else\textit{Video link will be added here.}\fi}
+% \videolink: ô video trong bài Advanced, CHỈ in ở bản solutions
+\newcommand{\videolink}{\ifsolution
+  \begin{tcolorbox}[enhanced,colback=red!3,colframe=red!60!black,boxrule=0.6pt,arc=1mm,left=6pt,right=6pt,top=3pt,bottom=3pt,
+      fonttitle=\bfseries\small,title=Video walkthrough]
+  \small\showvideo{\thechapter}{\arabic{advexercise}}
+  \end{tcolorbox}\fi}
 
 % Lý do thay đổi (chỉ in trong bản lời giải)
 \newcommand{\statusreason}[1]{\ifsolution\begin{tcolorbox}[colback=orange!6,colframe=orange!70!black,boxrule=0.6pt,arc=1mm,left=6pt,right=6pt,top=3pt,bottom=3pt,fonttitle=\bfseries\small,title=Reason for status (instructor only)]\small #1\end{tcolorbox}\fi}
@@ -303,7 +317,7 @@
       \end{tcolorbox}}%
     \caption{#2 {\scriptsize (#3)}}
   \end{figure}}
-% Dòng tài liệu đọc thêm trong khung kiến thức: \further{\href{url}{tên} \textbullet\ ...}
+% Dòng tài liệu đọc thêm trong khung kiến thức: \further{\href{url}{tên}; ...}
 \newcommand{\further}[1]{\par\smallskip\noindent{\footnotesize\textbf{Further reading:} #1}}
 
 % Phím bấm dạng keycap: \keycap{R}, \keycap{Ctrl}+\keycap{R}

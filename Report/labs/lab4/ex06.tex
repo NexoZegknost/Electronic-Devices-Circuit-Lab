@@ -93,15 +93,16 @@ the two-input inverting summing amplifier in Exercise~4.6.}
         is held at virtual ground ($V_{\text{inn}} = 349.98\,\mu\mathrm{V} \approx 0\,\mathrm{V}$),
         each input source sees a constant input resistance equal solely to its
         own series resistor ($R_{\text{in},1} = R_1 = 1\,\mathrm{k}\Omega$,
-        $R_{\text{in},2} = R_2 = 2\,\mathrm{k}\Omega$). Unlike the non-inverting
+        $R_{\text{in},2} = R_2 = 2\,\mathrm{k}\Omega$).\par\smallskip
+Unlike the non-inverting
         summer in Exercise~4.5, no current flows between $V_{i1}$ and $V_{i2}$,
         so each channel's weight ($-R_3/R_1 = -10$ and $-R_3/R_2 = -5$) can be
         adjusted independently.
   \item \textbf{Linear macromodel behavior:} LTspice's behavioral \texttt{opamp.sub}
         model has no power-supply rail clamping and produces $V_{\text{out}} =
         -34.9944\,\mathrm{V}$ ($-0.02\%$ error caused by $V_{\text{inn}} = 349.98\,\mu\mathrm{V}$
-        reducing the voltage drops across $R_1$ and $R_2$ by $0.35\,\mathrm{mV}$).
-        In a practical circuit powered from $\pm 15\,\mathrm{V}$ rails, the
+        reducing the voltage drops across $R_1$ and $R_2$ by $0.35\,\mathrm{mV}$).\par\smallskip
+In a practical circuit powered from $\pm 15\,\mathrm{V}$ rails, the
         output would saturate at the negative rail ($-V_{\text{sat}} \approx -13.5\,\mathrm{V}$).
 \end{itemize}
 \end{solution}

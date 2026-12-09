@@ -12,7 +12,7 @@ radio wave into sound, and every AM receiver still contains this \emph{envelope 
 behind the 455\,kHz intermediate-frequency (IF) stage of an AM receiver, look at the signal in the frequency domain with
 the FFT, and use the Fourier analysis \texttt{.four} to choose the filter capacitor that gives the cleanest audio.
 
-\photofig{crystal_radio.jpg}{A crystal radio receiver: tuning coil, crystal (diode) detector and earphone}{source: Wikimedia Commons, see credits}
+\photofig{crystal_radio.jpg}{A crystal radio receiver: tuning coil, crystal (diode) detector and earphone}{ArnoldReinhold, CC BY-SA 3.0, \href{https://commons.wikimedia.org/?curid=34870718}{Wikimedia Commons}}
 
 \begin{knowledge}{Amplitude modulation, envelope detection and Fourier analysis}
 \begin{itemize}[leftmargin=*,itemsep=2pt]
@@ -36,7 +36,7 @@ the FFT, and use the Fourier analysis \texttt{.four} to choose the filter capaci
         waveform window shows the whole spectrum. Add \texttt{.options plotwinsize=0} so that LTspice does not compress
         the waveform data, otherwise the harmonic values are inaccurate.
 \end{itemize}
-\further{\href{https://en.wikipedia.org/wiki/Amplitude_modulation}{Amplitude modulation} \textbullet\ \href{https://en.wikipedia.org/wiki/Envelope_detector}{Envelope detector} \textbullet\ \href{https://en.wikipedia.org/wiki/Crystal_radio}{Crystal radio} \textbullet\ \href{https://en.wikipedia.org/wiki/Fourier_series}{Fourier series} \textbullet\ \href{https://en.wikipedia.org/wiki/Total_harmonic_distortion}{Total harmonic distortion}}
+\further{\href{https://en.wikipedia.org/wiki/Amplitude_modulation}{Amplitude modulation}; \href{https://en.wikipedia.org/wiki/Envelope_detector}{Envelope detector}; \href{https://en.wikipedia.org/wiki/Crystal_radio}{Crystal radio}; \href{https://en.wikipedia.org/wiki/Fourier_series}{Fourier series}; \href{https://en.wikipedia.org/wiki/Total_harmonic_distortion}{Total harmonic distortion}}
 \end{knowledge}
 
 \subsubsection*{Task}
@@ -53,7 +53,7 @@ is diode D1 (\texttt{1N4148}) followed by $R_1 = 10$\,k$\Omega$ in parallel with
 \circuitfig{adv03}{Circuit of Advanced Exercise 2.A3: diode envelope detector of an AM receiver}
 \components{
 \begin{itemize}[leftmargin=*,itemsep=1pt]
-  \item B1: \texttt{V=2*(1+0.5*sin(2*pi*1k*time))*sin(2*pi*455k*time)} (behavioural voltage source, \keycap{F2} $\rightarrow$ \texttt{bv}).
+  \item B1: \texttt{V=2*(1+0.5*sin(2*pi*1k*time))*sin(2*pi*455k*time)} (behavioural voltage source, \keycap{P} $\rightarrow$ \texttt{bv}).
   \item D1: \texttt{1N4148}, $R_1 = 10$\,k$\Omega$, $C_1 = $ \texttt{\{C\}}.
 \end{itemize}}
 
@@ -63,26 +63,33 @@ is diode D1 (\texttt{1N4148}) followed by $R_1 = 10$\,k$\Omega$ in parallel with
 (a) Side bands at $455 \pm 1$\,kHz, i.e. 454\,kHz and 456\,kHz, each with amplitude $mA/2 = 0.5\cdot2/2 = 0.5$\,V;
 carrier 2\,V at 455\,kHz. There is no line at 1\,kHz.
 
-(b) $RC \ge 10/f_c = 22\,\mu$s $\Rightarrow C \ge 2.2$\,nF.
-$RC \le \sqrt{1-0.25}/(2\pi\cdot1000\cdot0.5) = 0.866/3141.6 = 276\,\mu$s $\Rightarrow C \le 27.6$\,nF.
+(b) $RC \ge 10/f_c = 22\,\mu$s $\Rightarrow C \ge 2.2$\,nF.\par\smallskip
+$RC \le \sqrt{1-0.25}/(2\pi\cdot1000\cdot0.5) = 0.866/3141.6 = 276\,\mu$s $\Rightarrow C \le 27.6$\,nF.\par\smallskip
 So 1\,nF gives too much carrier ripple, 4.7\,nF and 10\,nF are inside the range, 47\,nF causes diagonal clipping.
 
-(c) Ideal detector: the output follows $2[1+0.5\sin\omega_m t]$, so DC $= 2$\,V and audio amplitude $mA = 1$\,V.
+(c) Ideal detector: the output follows $2[1+0.5\sin\omega_m t]$, so DC $= 2$\,V and audio amplitude $mA = 1$\,V.\par\smallskip
 With a 0.6\,V diode drop: DC $\approx 1.4$\,V, audio amplitude still close to 1\,V (slightly smaller, because the
 diode drop and the conduction angle change with the signal level).
 
-(d) Expected trend: for 4.7--10\,nF the audio is clean ($H_1$ close to 1\,V, THD around 1\,\%); for 1\,nF the carrier
-ripple is large (visible as the 455\,kHz line in the FFT of \texttt{out}); for 47\,nF diagonal clipping makes the THD rise
-to well above 10\,\%. From the LTspice \texttt{.four} and \texttt{.meas} output:
+(d) Expected trend: for 4.7--10\,nF the audio is clean ($H_1$ close to 1\,V, THD around 1\,\%);
+for 1\,nF the carrier
+ripple is large (visible as the 455\,kHz line in the FFT of \texttt{out});
+for 47\,nF diagonal clipping makes the THD rise
+to well above 10\,\%.\par\smallskip
+From the LTspice \texttt{.four} and \texttt{.meas} output:
 $C_1 = 1$\,nF gives $V_{dc} = 1.311$\,V, $H_1 = 0.887$\,V, $\mathrm{THD} = 0.51\,\%$;
 $C_1 = 4.7$\,nF gives $V_{dc} = 1.375$\,V, $H_1 = 0.941$\,V, $\mathrm{THD} = 0.88\,\%$;
-$C_1 = 10$\,nF gives $V_{dc} = 1.384$\,V, $H_1 = 0.944$\,V, $\mathrm{THD} = 1.23\,\%$; and
-$C_1 = 47$\,nF gives $V_{dc} = 1.559$\,V, $H_1 = 0.737$\,V, $\mathrm{THD} = 18.79\,\%$.
+$C_1 = 10$\,nF gives $V_{dc} = 1.384$\,V, $H_1 = 0.944$\,V, $\mathrm{THD} = 1.23\,\%$;
+and
+$C_1 = 47$\,nF gives $V_{dc} = 1.559$\,V, $H_1 = 0.737$\,V, $\mathrm{THD} = 18.79\,\%$.\par\smallskip
 The 1\,nF case has the lowest THD although its ripple is the largest: \texttt{.four 1k 9} only counts harmonics 2--9 of
-the 1\,kHz tone, so the 455\,kHz ripple does not enter the THD figure. It has to be judged from the waveform and the FFT.
+the 1\,kHz tone, so the 455\,kHz ripple does not enter the THD figure.\par\smallskip
+It has to be judged from the waveform and the FFT.
 
-Limit of $C_1$ with the real diode: the ideal limit $C_1 = 27.6$\,nF assumes $m = 0.5$. The diode drop lowers the DC level while the audio amplitude
-stays almost the same, so the detector actually sees $m_{\mathrm{eff}} = H_1/V_{dc} = 0.944/1.384 \approx 0.68$. With this
+Limit of $C_1$ with the real diode: the ideal limit $C_1 = 27.6$\,nF assumes $m = 0.5$.\par\smallskip
+The diode drop lowers the DC level while the audio amplitude
+stays almost the same, so the detector actually sees $m_{\mathrm{eff}} = H_1/V_{dc} = 0.944/1.384 \approx 0.68$.\par\smallskip
+With this
 value the no-clipping condition gives
 \[ RC \le \frac{\sqrt{1-m_{\mathrm{eff}}^2}}{\omega_m m_{\mathrm{eff}}} = \frac{\sqrt{1-0.68^2}}{2\pi\cdot10^3\cdot0.68}
 \approx 171\,\mu\text{s}\quad\Rightarrow\quad C_1 \le 17.1\,\text{nF}. \]
@@ -91,6 +98,8 @@ A finer sweep confirms this. THD grows slowly up to 14\,nF (1.48\,\% at 12\,nF, 
 where the THD curve bends upward as the onset of diagonal clipping, the limit lies between 16 and 18\,nF, in line with the
 corrected value and well below the ideal 27.6\,nF.
 \end{solution}
+
+\videolink
 
 \subsubsection*{Simulation}
 \begin{spice}
@@ -123,7 +132,7 @@ carrier period; a larger step makes the detected waveform jagged.
 \begin{enumerate}[itemsep=2pt]
   \item Why does the FFT of \texttt{V(am)} contain no line at 1\,kHz although the audio is clearly ``inside'' the signal?
         Which component creates the 1\,kHz line at the output?
-  \item Replace D1 by the Schottky diode \texttt{BAT54} (\keycap{Ctrl}+right-click the diode, \emph{Pick New Diode}).
+  \item Replace D1 by the Schottky diode \texttt{BAT54} (right-click the diode, \emph{Pick New Diode}).
         How do the DC level, $H_1$ and THD change? Why did crystal-radio builders prefer germanium diodes?
   \item What happens to the 47\,nF case if the modulation index is reduced to $m = 0.2$? Use the $RC$ condition to explain.
 \end{enumerate}

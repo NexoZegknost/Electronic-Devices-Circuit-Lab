@@ -94,13 +94,14 @@ feedback time constant $\tau_f = R_2 C$:
   \item \textbf{High-frequency attenuation mechanism:} At low frequencies
         ($f \ll f_H$), capacitor $C$ acts nearly as an open circuit ($|X_C| \gg R_2$),
         so the circuit behaves as a standard inverting amplifier with gain
-        $-R_2/R_1 = -10$ ($|V_{\text{out}}| = 19.998\,\mathrm{V} = 26.02\,\mathrm{dB}$).
-        As frequency increases above $f_H$, the capacitive reactance $X_C =
+        $-R_2/R_1 = -10$ ($|V_{\text{out}}| = 19.998\,\mathrm{V} = 26.02\,\mathrm{dB}$).\par\smallskip
+As frequency increases above $f_H$, the capacitive reactance $X_C =
         1/(2\pi f C)$ decreases, shunting $R_2$ and reducing the closed-loop
         gain at $-20\,\mathrm{dB/decade}$.
   \item \textbf{Source of the $-1.58\%$ shift in $f_H$:} The ideal formula
         $f_H = 1/(2\pi R_2 C) = 15.915\,\mathrm{kHz}$ assumes an infinite op-amp
-        gain--bandwidth product ($\mathrm{GBW} \to \infty$). In LTspice's
+        gain--bandwidth product ($\mathrm{GBW} \to \infty$).\par\smallskip
+In LTspice's
         \texttt{opamp.sub} model ($\mathrm{GBW} = 10\,\mathrm{MHz}$), the closed-loop
         noise gain $1 + R_2/R_1 = 11$ introduces a secondary op-amp pole at
         $f_{\text{op}} \approx \mathrm{GBW}/11 \approx 909\,\mathrm{kHz}$ and

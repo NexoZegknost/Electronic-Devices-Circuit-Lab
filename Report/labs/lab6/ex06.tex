@@ -13,18 +13,6 @@ voltage converter), this is the first block of Mini Project~2.}
 divider loaded by 100\,k$\Omega$, and the divider followed by an LT1013 voltage follower. Calculate the three outputs and
 the loading error, then verify with a DC sweep of the bus voltage.}
 
-\begin{knowledge}{Loading of a divider and the buffer}
-\begin{itemize}[leftmargin=*,itemsep=2pt]
-  \item Seen from its output, a divider is a Thévenin source $V_{TH} = V\,R_B/(R_A+R_B)$ with
-        $R_{TH} = R_A\parallel R_B$. A load $R_L$ reduces the output to $V_{TH}\,R_L/(R_{TH}+R_L)$.
-  \item A voltage follower has an input resistance of many megaohms and an output resistance of a few ohms, so it
-        separates the divider from the load. The LT1013 accepts inputs down to 0\,V on a single supply, which a
-        general-purpose op-amp often does not.
-  \item Large divider resistors draw little current from the bus (24\,V/110\,k$\Omega$ = 0.22\,mA) but make the divider sensitive to loading.
-\end{itemize}
-\further{\href{https://en.wikipedia.org/wiki/Buffer_amplifier}{Buffer amplifier}}
-\end{knowledge}
-
 \subsubsection*{Circuit}
 \circuitfig{ex06}{Circuit of Exercise 6.6: bus divider alone, loaded, and buffered}
 \components{
@@ -36,8 +24,10 @@ the loading error, then verify with a DC sweep of the bus voltage.}
 \subsubsection*{Theoretical Calculation}
 \answerspace{7}
 \begin{solution}
-Alone: $24\cdot10/110 = 2.182$\,V. Loaded: $R_B\parallel R_L = 9.09$\,k$\Omega$, $24\cdot9.09/109.09 = 2.000$\,V, error $-8.3$\,\%.
-Buffered: 2.182\,V (error practically 0). A gain error of 8.3\,\% would make a 24\,V bus read as 22\,V.
+Alone: $24\cdot10/110 = 2.182$\,V.\par\smallskip
+Loaded: $R_B\parallel R_L = 9.09$\,k$\Omega$, $24\cdot9.09/109.09 = 2.000$\,V, error $-8.3$\,\%.\par\smallskip
+Buffered: 2.182\,V (error practically 0).\par\smallskip
+A gain error of 8.3\,\% would make a 24\,V bus read as 22\,V.
 \end{solution}
 
 \subsubsection*{Simulation}

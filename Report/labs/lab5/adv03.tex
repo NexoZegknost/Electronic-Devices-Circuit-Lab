@@ -14,7 +14,7 @@ voltage divider does not work either. The standard solution, found on every ``lo
 single N-channel MOSFET (BSS138) and two pull-up resistors (NXP application note AN10441). You will explain how one transistor passes a low level in
 \emph{both} directions, and choose the pull-up resistors that meet the I$^2$C rise-time specification.
 
-\photofig{level_shifter.jpg}{A BSS138 bidirectional logic level converter module}{source: Wikimedia Commons, see credits}
+\photofig{level_shifter.jpg}{A BSS138 bidirectional logic level converter module}{SparkFun Electronics, CC BY-SA 4.0, \href{https://learn.sparkfun.com/tutorials/bi-directional-logic-level-converter-hookup-guide}{learn.sparkfun.com}}
 
 \begin{knowledge}{Open-drain buses, the MOSFET level shifter and the I$^2$C rise time}
 \begin{itemize}[leftmargin=*,itemsep=2pt]
@@ -36,7 +36,7 @@ single N-channel MOSFET (BSS138) and two pull-up resistors (NXP application note
         The I$^2$C specification allows $t_r \le 1000$\,ns (standard mode, 100\,kHz) and $t_r \le 300$\,ns (fast mode, 400\,kHz).
         A smaller $R_p$ is faster but raises the low level $V_{OL}$ and the current each device must sink.
 \end{itemize}
-\further{\href{https://www.mouser.com/pdfDocs/AN10441.pdf}{AN10441: Level shifting techniques in I$^2$C-bus design} \textbullet\ \href{https://www.nxp.com/docs/en/user-guide/UM10204.pdf}{NXP UM10204: I$^2$C-bus specification} \textbullet\ \href{https://en.wikipedia.org/wiki/I2C}{I$^2$C}}
+\further{\href{https://www.mouser.com/pdfDocs/AN10441.pdf}{AN10441: Level shifting techniques in I$^2$C-bus design}; \href{https://www.nxp.com/docs/en/user-guide/UM10204.pdf}{NXP UM10204: I$^2$C-bus specification}; \href{https://en.wikipedia.org/wiki/I2C}{I$^2$C}}
 \end{knowledge}
 
 \subsubsection*{Task}
@@ -60,7 +60,8 @@ ML pulls \texttt{sda\_l} low from 5 to 15\,$\mu$s, MH pulls \texttt{sda\_h} low 
 \subsubsection*{Theoretical Calculation}
 \answerspace{10}
 \begin{solution}
-(a) Idle: $V_S = 3.3$\,V, $V_{GS} = 0$ $\Rightarrow$ OFF; \texttt{sda\_l} = 3.3\,V, \texttt{sda\_h} = 5\,V (the two sides are isolated).
+(a) Idle: $V_S = 3.3$\,V, $V_{GS} = 0$ $\Rightarrow$ OFF;
+\texttt{sda\_l} = 3.3\,V, \texttt{sda\_h} = 5\,V (the two sides are isolated).
 3.3\,V device low: $V_{GS} = 3.3 - 0 = 3.3\,\text{V} > 1.5$\,V $\Rightarrow$ ON (triode), \texttt{sda\_h} $\approx 0$.
 5\,V device low: when $V_{sda\_h} < 1.8$\,V the voltage from gate to the (now) lower terminal exceeds 1.5\,V $\Rightarrow$ the channel conducts in reverse, \texttt{sda\_l} $\approx 0$.
 
@@ -71,6 +72,8 @@ ML pulls \texttt{sda\_l} low from 5 to 15\,$\mu$s, MH pulls \texttt{sda\_h} low 
 formula. The 3.3\,V side rises \emph{faster} than calculated: while $V_S < 3.3 - V_{th} = 1.8$\,V the MOSFET is still ON and
 both pull-ups charge both capacitances in parallel. Simulated ($R_p = 2.2$, 4.7, 10\,k$\Omega$): low level on the 5\,V side 27.8, 13.0, 6.1\,mV; on the 3.3\,V side 19.2, 9.0, 4.2\,mV; rise time of the 5\,V side 191, 409, 872\,ns; rise time of the 3.3\,V side (0.99 to 2.31\,V) 162, 343, 725\,ns.
 \end{solution}
+
+\videolink
 
 \subsubsection*{Simulation}
 \begin{spice}

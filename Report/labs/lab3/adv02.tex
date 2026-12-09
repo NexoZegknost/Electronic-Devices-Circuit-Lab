@@ -1,6 +1,11 @@
 % Lab 3 -- Advanced Exercise 2  |  Nguyễn Quốc Đạt – 2510287
 \advexercise{Two-Stage Direct-Coupled CE--CC Amplifier}{\texttt{.ac}, \texttt{.meas}}
 
+\subsubsection*{Objective}
+Analyse a two-stage direct-coupled CE--CC amplifier: DC bias, midband gain of each stage and the $-3\,\mathrm{dB}$
+bandwidth, and check the results with an LTspice AC sweep.
+
+\subsubsection*{Task}
 \task{Construct the two-stage direct-coupled CE--CC amplifier shown in
 \texttt{Lab3/Adv02.asc} ($V_{CC} = 12\,\mathrm{V}$, $R_1 = 33\,\mathrm{k}\Omega$,
 $R_2 = 10\,\mathrm{k}\Omega$, $R_{C1} = 4.7\,\mathrm{k}\Omega$,
@@ -20,10 +25,15 @@ $C_{\text{in}} = C_{\text{out}} = 10\,\mu\mathrm{F}$):
         bandwidth against analytical predictions.
 \end{enumerate}}
 
-\subsubsection*{Circuit}
 \circuitfig{adv02}{Schematic of Lab~3 Advanced Exercise~02: Two-stage
 direct-coupled common-emitter / common-collector (CE--CC) amplifier.}
-\components{DC Power Supply and AC Source: $V_{CC} = 12\,\mathrm{V}$; small-signal AC input source $V_{\text{IN}}$ (\texttt{AC 10m}); NPN Transistors: Gain stage $Q_1$ and output buffer $Q_2$ modeled with \texttt{.model QLAB NPN(IS=1e-16 BF=100 BR=1 Cje=2p Cjc=1p TF=0.3n)} ($V_T \approx 25.865\,\mathrm{mV}$ at $27^\circ\mathrm{C}$); Stage~1 (CE) Bias and Load Network: Voltage-divider resistors $R_1 = 33\,\mathrm{k}\Omega$, $R_2 = 10\,\mathrm{k}\Omega$; collector resistor $R_{C1} = 4.7\,\mathrm{k}\Omega$; split emitter resistors $R_{E1A} = 100\,\Omega$ (unbypassed) and $R_{E1B} = 900\,\Omega$ (bypassed by $C_E = 47\,\mu\mathrm{F}$); Stage~2 (CC) and Coupling Network: Emitter load $R_{E2} = 1\,\mathrm{k}\Omega$, external load $R_L = 1\,\mathrm{k}\Omega$, input coupling capacitor $C_{\text{in}} = 10\,\mu\mathrm{F}$, and output coupling capacitor $C_{\text{out}} = 10\,\mu\mathrm{F}$.}
+\components{
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item DC Power Supply and AC Source: $V_{CC} = 12\,\mathrm{V}$; small-signal AC input source $V_{\text{IN}}$ (\texttt{AC 10m}).
+  \item NPN Transistors: Gain stage $Q_1$ and output buffer $Q_2$ modeled with \texttt{.model QLAB NPN(IS=1e-16 BF=100 BR=1 Cje=2p Cjc=1p TF=0.3n)} ($V_T \approx 25.865\,\mathrm{mV}$ at $27^\circ\mathrm{C}$).
+  \item Stage~1 (CE) Bias and Load Network: Voltage-divider resistors $R_1 = 33\,\mathrm{k}\Omega$, $R_2 = 10\,\mathrm{k}\Omega$; collector resistor $R_{C1} = 4.7\,\mathrm{k}\Omega$; split emitter resistors $R_{E1A} = 100\,\Omega$ (unbypassed) and $R_{E1B} = 900\,\Omega$ (bypassed by $C_E = 47\,\mu\mathrm{F}$).
+  \item Stage~2 (CC) and Coupling Network: Emitter load $R_{E2} = 1\,\mathrm{k}\Omega$, external load $R_L = 1\,\mathrm{k}\Omega$, input coupling capacitor $C_{\text{in}} = 10\,\mu\mathrm{F}$, and output coupling capacitor $C_{\text{out}} = 10\,\mu\mathrm{F}$.
+\end{itemize}}
 
 \subsubsection*{Theoretical Calculation}
 \answerspace{8}
@@ -62,9 +72,9 @@ of $Q_1$ and $Q_2$ are:
   r_{e2} = \frac{\alpha_F}{g_{m2}} = 10.61\,\Omega.
 \end{align}
 The AC emitter load of Stage~2 is $R_{L2} = R_{E2} \parallel R_L = 1\,\mathrm{k}\Omega \parallel 1\,\mathrm{k}\Omega = 500\,\Omega$,
-yielding input resistance $R_{\text{in2}} = r_{\pi 2} + (\beta_F + 1)R_{L2} = 1.072\,\mathrm{k}\Omega + 50.5\,\mathrm{k}\Omega = 51.57\,\mathrm{k}\Omega$.
+yielding input resistance $R_{\text{in2}} = r_{\pi 2} + (\beta_F + 1)R_{L2} = 1.072\,\mathrm{k}\Omega + 50.5\,\mathrm{k}\Omega = 51.57\,\mathrm{k}\Omega$.\par\smallskip
 The total AC collector load seen by $Q_1$ is $R_{L1} = R_{C1} \parallel R_{\text{in2}}
-= 4.7\,\mathrm{k}\Omega \parallel 51.57\,\mathrm{k}\Omega = 4.307\,\mathrm{k}\Omega$.
+= 4.7\,\mathrm{k}\Omega \parallel 51.57\,\mathrm{k}\Omega = 4.307\,\mathrm{k}\Omega$.\par\smallskip
 With unbypassed emitter degeneration $R_{E1A} = 100\,\Omega$:
 \begin{align}
   |A_{v1,\text{mid}}| &= \frac{\beta_F R_{L1}}{r_{\pi 1} + (\beta_F + 1)R_{E1A}}
@@ -97,6 +107,8 @@ with $C_{be1} \approx 24.4\,\mathrm{pF}$ to form the dominant input pole at node
 \end{align}
 \end{solution}
 
+\videolink
+
 \subsubsection*{Simulation}
 \begin{spice}
 .model QLAB NPN(IS=1e-16 BF=100 BR=1 Cje=2p Cjc=1p TF=0.3n)
@@ -125,13 +137,22 @@ measurement outputs for Lab~3 Advanced Exercise~02.}
 \cmprow{Lower $-3\,\mathrm{dB}$ Cutoff Frequency $f_L$}{Hz}{39.90}{39.92}{0.05}
 \cmprow{Upper $-3\,\mathrm{dB}$ Cutoff Frequency $f_H$}{MHz}{19.10}{19.13}{0.16}
 \end{comparison}
+
+\subsubsection*{Questions}
+\begin{enumerate}[itemsep=2pt]
+  \item What is the purpose of the CC output stage? What happens to the gain without it?
+  \item Why is $R_{E1A}$ left unbypassed?
+  \item What is gained by coupling $Q_1$ to $Q_2$ directly?
+\end{enumerate}
+\answerspace{8}
 \begin{solution}
-\begin{itemize}
+\begin{enumerate}[itemsep=2pt]
   \item \textbf{Impedance buffering by the CC stage:} Without Stage~2, connecting
         $R_L = 1\,\mathrm{k}\Omega$ directly to $Q_1$'s collector ($R_{C1} = 4.7\,\mathrm{k}\Omega$)
         would drop the effective collector load to $825\,\Omega$ and collapse
         the voltage gain from $36.66\,\mathrm{V/V}$ down to $7.17\,\mathrm{V/V}$
-        (an $80\%$ loss). The emitter follower $Q_2$ presents an input impedance
+        (an $80\%$ loss).\par\smallskip
+The emitter follower $Q_2$ presents an input impedance
         of $R_{\text{in2}} = 51.57\,\mathrm{k}\Omega$ to $Q_1$ while delivering
         $97.9\%$ ($-0.18\,\mathrm{dB}$) of the signal voltage to the $1\,\mathrm{k}\Omega$
         load with low output impedance ($R_{\text{out}} = r_{e2} + \frac{R_{C1}}{\beta_F + 1}
@@ -144,5 +165,5 @@ measurement outputs for Lab~3 Advanced Exercise~02.}
         capacitor between $Q_1$ and $Q_2$ saves a low-frequency roll-off pole and
         uses $V_{C1} = 3.234\,\mathrm{V}$ directly to forward-bias $Q_2$'s
         base-emitter junction ($V_{E2} = 2.437\,\mathrm{V}$).
-\end{itemize}
+\end{enumerate}
 \end{solution}

@@ -33,7 +33,7 @@ from $[-5, 0]$\,V to $[-5, +2]$\,V to show the enhancement region.}
 \end{enumerate}
 \answerspace{10}
 \begin{solution}
-With $W/L = 1$: $I_D = 1\,\mathrm{mA/V^2}\,(V_{GS}+3)^2 = 9\,\mathrm{mA}\,(1+V_{GS}/3)^2$, so $V_P = -3$\,V and $I_{DSS} = 9$\,mA.
+With $W/L = 1$: $I_D = 1\,\mathrm{mA/V^2}\,(V_{GS}+3)^2 = 9\,\mathrm{mA}\,(1+V_{GS}/3)^2$, so $V_P = -3$\,V and $I_{DSS} = 9$\,mA.\par\smallskip
 $I_D(-2\,\mathrm{V}) = 1$\,mA, $I_D(-1\,\mathrm{V}) = 4$\,mA, $I_D(+1\,\mathrm{V}) = 16$\,mA (enhancement region).
 
 In part (a), at $V_{GS} = +1$\,V the drain voltage is $V_{DS} = 10 - 0.1\cdot16 = 8.4$\,V, still in saturation.
@@ -70,9 +70,11 @@ $V_D = 12 - 1.697\cdot2 = 8.61$\,V, $V_S = 1.70$\,V, $V_{DS} = 6.91\,\mathrm{V} 
 \cmprow{$V_{DS}$ (self-bias)}{V}{6.91}{$\approx 6.91$}{$\approx 0$}
 \end{comparison}
 \begin{solution}
-The level-1 model with \texttt{Lambda=0} reproduces the square law exactly; check that $L$ and $W$ are equal on the
-schematic, otherwise $I_D$ is scaled by $W/L$. In part (a) the curve leaves zero at about $-3$\,V and passes about 9\,mA at
-$V_{GS}=0$ and 16\,mA at $+1$\,V (read on the grid of the plot).
+The level-1 model with \texttt{Lambda=0} reproduces the square law exactly;
+check that $L$ and $W$ are equal on the
+schematic, otherwise $I_D$ is scaled by $W/L$.\par\smallskip
+In part (a) the curve leaves zero at about $-3$\,V and passes about 9\,mA at
+$V_{GS}=0$ and 16\,mA at $+1$\,V (read on the grid of the plot).\par\smallskip
 For part (b), the \texttt{.op} analysis gives $I_D(\mathrm{M2}) = 1.70$\,mA, $V_G = 0$, $V_S = 1.70$\,V (so $V_{GS} = -1.70$\,V) and
 $V_D = 8.61$\,V ($V_{DS} = 6.91$\,V), which confirms the choice of the root $I_D = 1.70$\,mA.
 \end{solution}

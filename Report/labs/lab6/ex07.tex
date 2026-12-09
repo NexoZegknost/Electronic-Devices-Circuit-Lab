@@ -11,24 +11,7 @@ $I_{PD} = K_1\,I_F\,(I_F/1\,\text{mA})^{-0.08}\,[1+TC_K(T_A-25)]\,AG$, with $K_1
 ageing factor $AG = 1$ (new part). Sweep the LED current from 0 to 12\,mA. Calculate and measure the CTR at 1, 5 and
 10\,mA, and the error that a direct (open-loop) use of the optocoupler would have at 10\,mA if it were calibrated at 1\,mA.}
 
-\photofig{optocoupler.jpg}{An optocoupler on a circuit board, bridging the isolation gap}{source: Wikimedia Commons, see credits}
-
-\begin{knowledge}{Galvanic isolation, optocouplers and the current transfer ratio}
-\begin{itemize}[leftmargin=*,itemsep=2pt]
-  \item \textbf{Galvanic isolation} means that no conductor connects two circuits: they share no ground and can be at very
-        different potentials (hundreds of volts). Energy and information cross the barrier by light, a magnetic field or
-        an electric field. It protects people and equipment and breaks ground loops.
-  \item An \textbf{optocoupler} contains an LED and, facing it, a photodiode or phototransistor in the same package. The
-        current transfer ratio is $\mathrm{CTR} = I_{\text{out}}/I_F$. A photodiode has a small CTR (about 0.5\,\%) but is fast and
-        nearly linear; a phototransistor has a CTR of 50--300\,\% but is slow and very non-linear.
-  \item The CTR depends on the LED current, falls with temperature and decreases as the LED ages (typically by 10--30\,\%
-        over the life of the part). An analog signal sent \emph{directly} through an optocoupler is therefore inaccurate.
-  \item A \textbf{linear optocoupler} (e.g. HCNR201) has one LED and \emph{two} matched photodiodes: PD1 on the input side
-        for feedback, PD2 on the output side. Their ratio $K_3 = I_{PD2}/I_{PD1}$ is close to 1 and stable, because both see the
-        same light. Exercises~6.8--6.10 use this property.
-\end{itemize}
-\further{\href{https://en.wikipedia.org/wiki/Opto-isolator}{Opto-isolator} \textbullet\ \href{https://en.wikipedia.org/wiki/Galvanic_isolation}{Galvanic isolation} \textbullet\ \href{https://www.broadcom.com/products/optocouplers/industrial-plastic/specific-function/high-linearity-analog/hcnr201}{Broadcom HCNR201}}
-\end{knowledge}
+\photofig{optocoupler.jpg}{Two optocouplers in dual in-line (DIP) packages}{155LA3, CC BY 4.0, \href{https://commons.wikimedia.org/?curid=157347806}{Wikimedia Commons}}
 
 \subsubsection*{Circuit}
 \circuitfig{ex07}{Circuit of Exercise 6.7: optocoupler model with LED, sense source and photodiode}
@@ -43,9 +26,13 @@ ageing factor $AG = 1$ (new part). Sweep the LED current from 0 to 12\,mA. Calcu
 \subsubsection*{Theoretical Calculation}
 \answerspace{8}
 \begin{solution}
-$\mathrm{CTR}(I_F) = 0.5\,\%\cdot(I_F/1\,\text{mA})^{-0.08}$: 1\,mA: 0.500\,\%; 5\,mA: $0.5\cdot5^{-0.08} = 0.440$\,\%; 10\,mA:
-$0.5\cdot10^{-0.08} = 0.416$\,\%. $V_{PD}$ = 0.050\,V, 0.220\,V and 0.416\,V.
-Calibrated at 1\,mA, a direct reading at 10\,mA is $(0.416-0.5)/0.5 = -16.8$\,\% too low. A temperature rise of 45\,$^\circ$C adds
+$\mathrm{CTR}(I_F) = 0.5\,\%\cdot(I_F/1\,\text{mA})^{-0.08}$: 1\,mA: 0.500\,\%;
+5\,mA: $0.5\cdot5^{-0.08} = 0.440$\,\%;
+10\,mA:
+$0.5\cdot10^{-0.08} = 0.416$\,\%.\par\smallskip
+$V_{PD}$ = 0.050\,V, 0.220\,V and 0.416\,V.\par\smallskip
+Calibrated at 1\,mA, a direct reading at 10\,mA is $(0.416-0.5)/0.5 = -16.8$\,\% too low.\par\smallskip
+A temperature rise of 45\,$^\circ$C adds
 $-13.5$\,\% and LED ageing another $-10$ to $-30$\,\%.
 \end{solution}
 

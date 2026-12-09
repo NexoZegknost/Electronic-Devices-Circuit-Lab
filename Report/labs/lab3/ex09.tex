@@ -79,7 +79,7 @@ node \texttt{out\_b} is left **floating** (high-impedance / High-Z) rather than
 driven to $5\text{ V}$.
 
 \textbf{Part (c) --- Open Collector with External Pull-Up ($R_{P\_C} = 220\,\Omega$):}
-When $V_{\text{in},C} = 0\text{ V}$, $Q_3$ is in cutoff and $V_{OH} = 5.00\text{ V}$.
+When $V_{\text{in},C} = 0\text{ V}$, $Q_3$ is in cutoff and $V_{OH} = 5.00\text{ V}$.\par\smallskip
 When $V_{\text{in},C} = 5\text{ V}$ ($I_B \approx 0.430\text{ mA}$), the collector
 saturation current is:
 \begin{align}
@@ -94,10 +94,11 @@ current than Part~(a) ($P_{\text{ON}} \approx V_{CC} I_{C(\text{sat})} \approx 1
 
 \textbf{Part (d) --- Wired Open Collectors ($R_{P\_D} = 4.7\text{ k}\Omega$):}
 The shared collector node \texttt{out\_d} stays HIGH ($5.00\text{ V}$) if and
-only if **both** $Q_4$ and $Q_5$ are in cutoff ($D_1 = 0$ and $D_2 = 0$). If
+only if **both** $Q_4$ and $Q_5$ are in cutoff ($D_1 = 0$ and $D_2 = 0$).\par\smallskip
+If
 either $D_1 = 1$ or $D_2 = 1$ (or both), at least one transistor saturates
 ($I_{C(\text{sat})} \approx 5.0 / 4.7\text{ k}\Omega = 1.06\text{ mA}$,
-$k \approx 40$) and pulls \texttt{out\_d} to $V_{OL} \approx 0.05\text{ V}$.
+$k \approx 40$) and pulls \texttt{out\_d} to $V_{OL} \approx 0.05\text{ V}$.\par\smallskip
 Hence the circuit implements a **2-input NOR gate** ($Y = \overline{D_1 + D_2}
 = \overline{D_1} \cdot \overline{D_2}$, i.e., wired-AND of the inverted signals).
 \end{solution}
@@ -141,7 +142,8 @@ showing the input pulses and logic output responses for Parts~A, B, C, and~D.}
         ($R_P = 220\,\Omega$, $k \approx 1.9$), both achieve full logic-HIGH
         ($5.00\text{ V}$) when the transistor is off, while heavier overdrive
         in Part~(a) drives $V_{CE(\text{sat})}$ deeper down to $32\text{ mV}$
-        compared to $124\text{ mV}$ in Part~(c). Conversely, a smaller pull-up
+        compared to $124\text{ mV}$ in Part~(c).\par\smallskip
+Conversely, a smaller pull-up
         resistor ($220\,\Omega$) provides much faster rising edges when driving
         capacitive loads at the expense of higher static ON-state power.
   \item \textbf{Necessity of pull-up in open-collector topologies:} In Part~(b),
@@ -152,7 +154,8 @@ showing the input pulses and logic output responses for Parts~A, B, C, and~D.}
         is shifted by $25\text{ ms}$ ($T/4$) relative to $V_{\text{in},D1}$,
         all four input combinations $(0,0)$, $(1,0)$, $(1,1)$, and $(0,1)$
         occur sequentially every $25\text{ ms}$ within each $100\text{ ms}$
-        period. \texttt{out\_d} goes HIGH ($5\text{ V}$) only during the
+        period.\par\smallskip
+\texttt{out\_d} goes HIGH ($5\text{ V}$) only during the
         $25\text{ ms}$ window where $D_1 = D_2 = 0$ ($25\%$ duty cycle) and stays
         LOW ($\approx 41\text{ mV}$) for the remaining $75\text{ ms}$, confirming
         the wired-NOR truth table.

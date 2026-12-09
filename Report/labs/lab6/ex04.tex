@@ -13,21 +13,7 @@ with $L = 1$\,mH) and a BJT switches an indicator LED. The Schmitt-trigger outpu
 Calculate the fan current, $R_{DS(on)}$, $V_{DS(on)}$, the LED current and the base current, and check that the BJT is saturated.
 Simulate both cases and compare the drain voltage peak when the fan is switched off.}
 
-\photofig{fan_80mm.jpg}{A 12\,V brushless cooling fan, the load of Mini Project~1}{source: Wikimedia Commons, see credits}
-
-\begin{knowledge}{Switching inductive loads and driving LEDs}
-\begin{itemize}[leftmargin=*,itemsep=2pt]
-  \item A motor winding is an inductance: its current cannot change instantly, $v_L = L\,di/dt$. When the MOSFET turns off,
-        the inductance forces its current on and the drain voltage jumps until something conducts: without protection the
-        MOSFET breaks down (avalanche) and may be destroyed.
-  \item A \textbf{flyback (freewheeling) diode} across the load gives the current a path: the drain is clamped to
-        $V_{CC}+V_F$, and the current decays in the loop $L$--$R$--diode with $\tau = L/R$. A Schottky diode (1N5819) has a low $V_F$.
-  \item MOSFET in the ohmic region (level-1 model, $W = L$): $R_{DS(on)} \approx \dfrac{1}{K_P\,(V_{GS}-V_{th})}$.
-  \item \textbf{BJT as a switch}: it is saturated when $\beta I_B > I_C$; design with an overdrive factor of 2 or more.
-        LED current: $I_C = (V_{CC}-V_F-V_{CE(sat)})/R_{LED}$.
-\end{itemize}
-\further{\href{https://en.wikipedia.org/wiki/Flyback_diode}{Flyback diode}}
-\end{knowledge}
+\photofig{fan_80mm.jpg}{A 12\,V brushless cooling fan, the load of Mini Project~1}{SparkFun Electronics, CC BY 2.0, \href{https://commons.wikimedia.org/?curid=26785876}{Wikimedia Commons}}
 
 \subsubsection*{Circuit}
 \circuitfig{ex04}{Circuit of Exercise 6.4: MOSFET fan driver with flyback diode and BJT LED indicator}
@@ -41,11 +27,15 @@ Simulate both cases and compare the drain voltage peak when the fan is switched 
 \subsubsection*{Theoretical Calculation}
 \answerspace{10}
 \begin{solution}
-$R_{DS(on)} = 1/(0.5\cdot(11-2)) = 0.22\,\Omega$; $I_{FAN} = 12/(24+0.22) = 0.495$\,A; $V_{DS(on)} = 0.495\cdot0.22 = 0.11$\,V;
-fan power $\approx 5.9$\,W.
-LED: $V_F \approx 1.85$\,V at 10\,mA, $I_C = (12-1.85-0.1)/1\,\text{k} \approx 10$\,mA. $I_B = (11-0.7)/47\,\text{k} = 0.22$\,mA,
-$\beta I_B = 22\,\text{mA} > 10$\,mA: saturated with an overdrive of 2.2.
-With the diode the drain peak is $12 + V_F \approx 12.4$\,V. Without the diode the current (0.5\,A) must fall to zero in about
+$R_{DS(on)} = 1/(0.5\cdot(11-2)) = 0.22\,\Omega$;
+$I_{FAN} = 12/(24+0.22) = 0.495$\,A;
+$V_{DS(on)} = 0.495\cdot0.22 = 0.11$\,V;
+fan power $\approx 5.9$\,W.\par\smallskip
+LED: $V_F \approx 1.85$\,V at 10\,mA, $I_C = (12-1.85-0.1)/1\,\text{k} \approx 10$\,mA.\par\smallskip
+$I_B = (11-0.7)/47\,\text{k} = 0.22$\,mA,
+$\beta I_B = 22\,\text{mA} > 10$\,mA: saturated with an overdrive of 2.2.\par\smallskip
+With the diode the drain peak is $12 + V_F \approx 12.4$\,V.\par\smallskip
+Without the diode the current (0.5\,A) must fall to zero in about
 the 1\,$\mu$s switching time: $v_L \approx 1\,\text{mH}\cdot0.5\,\text{A}/1\,\mu\text{s} = 500$\,V, far above the rating of any small MOSFET.
 \end{solution}
 

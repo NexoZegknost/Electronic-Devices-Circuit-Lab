@@ -9,7 +9,7 @@ A mini project has many blocks, and long wires between them make the schematic u
 node and let LTspice connect all pins that carry the same name. The figure shows the Zener reference of Exercise~6.1
 drawn without a single wire between the three components.
 \begin{enumerate}[itemsep=2pt]
-  \item Place the components of the block and press \keycap{F4} (\emph{Label Net}). Type \texttt{v12}, click on the $+$
+  \item Place the components of the block and press \keycap{N} (\emph{Label Net}). Type \texttt{v12}, click on the $+$
         terminal of the source \texttt{VCC1} and the name is attached to that pin \circnum{1}.
   \item Do the same for the cathode of the Zener diode \texttt{DZ1}, with the name \texttt{vref} \circnum{2}.
   \item Attach the same names to the two ends of the resistor \texttt{RZ1}: \texttt{vref} on the left and \texttt{v12}
@@ -24,7 +24,7 @@ every signal that crosses from one block to the next.
 
 \subsection{Step 2: Placing a real op-amp with supply pins}
 \begin{enumerate}[itemsep=2pt]
-  \item Press \keycap{F2} to open the \emph{Component} window. Type \texttt{LT1013} in the \emph{Search} box \circnum{1} and
+  \item Press \keycap{P} to open the \emph{Component} window. Type \texttt{LT1013} in the \emph{Search} box \circnum{1} and
         select it in the list, folder \texttt{[OpAmps]} \circnum{2}.
   \item The preview shows that, unlike the ideal \texttt{opamp} of Lab~4, this symbol has five pins: $-$IN (upper left),
         $+$IN (lower left), V$+$ (top), V$-$ (bottom) and OUT (right) \circnum{3}.
@@ -38,13 +38,13 @@ every signal that crosses from one block to the next.
 
 \subsection{Step 3: Behavioural sources and user functions}
 \begin{enumerate}[itemsep=2pt]
-  \item A sensor whose resistance follows a formula is modelled by a \emph{behavioural current source}: press \keycap{F2},
+  \item A sensor whose resistance follows a formula is modelled by a \emph{behavioural current source}: press \keycap{P},
         search for \texttt{bi} and place it between the two nodes of the sensor (here \texttt{vref} and \texttt{vs}), with the
         instance name \texttt{BNTC} \circnum{4}.
   \item Hold \keycap{Ctrl} and right-click the symbol to open the \emph{Component Attribute Editor}. In the row \emph{Value}
         enter \texttt{I=V(vref,vs)/Rntc(V(temp))} \circnum{1} and confirm with \emph{OK} \circnum{2}. A current $V/R$ between
         two nodes behaves exactly like a resistor $R$.
-  \item Define the formula \texttt{Rntc} once with a SPICE directive (\keycap{S}) \circnum{3}:\\[2pt]
+  \item Define the formula \texttt{Rntc} once with a SPICE directive (\keycap{.}) \circnum{3}:\\[2pt]
         \hspace*{1.5em}\texttt{.func Rntc(t)=10k*exp(3950*(1/(t+273.15)-1/298.15))}
   \item Represent the temperature by a voltage source \texttt{VTEMP} (1\,V = 1\,$^\circ$C). A \texttt{.dc VTEMP 0 100 0.5}
         then sweeps the temperature, and a \texttt{PWL} source creates a temperature profile in time.
@@ -65,7 +65,7 @@ in series with a component (\texttt{VLED} in Mini Project~2) is the standard tri
         hysteresis loop. While the temperature rises, the output jumps from 0 to about 11.4\,V near 46\,$^\circ$C \circnum{4};
         while it falls, the output returns to 0 only near 40\,$^\circ$C \circnum{5}. The horizontal axis is now
         \texttt{V(temp)}, i.e.\ the temperature in $^\circ$C \circnum{6}.
-  \item Read the exact switching temperatures and \texttt{VOH} with the \texttt{.meas} results in the \emph{SPICE Error Log}
+  \item Read the exact switching temperatures and \texttt{VOH} with the \texttt{.meas} results in the \emph{SPICE Output Log}
         (\keycap{Ctrl}+\keycap{L}) rather than from the cursor.
 \end{enumerate}
 \begin{figure}[H]
@@ -91,6 +91,6 @@ in series with a component (\texttt{VLED} in Mini Project~2) is the standard tri
         block off before you switch the other on.
   \item The voltage of side~B must always be measured against its own ground: plot \texttt{V(ob,gb)}, not \texttt{V(ob)}.
         To do this, click the \texttt{ob} label, hold the mouse button, and release on the \texttt{gb} label.
-  \item The \texttt{.four} results and all \texttt{.meas} results are printed in the \emph{SPICE Error Log} (\keycap{Ctrl}+\keycap{L}).
+  \item The \texttt{.four} results and all \texttt{.meas} results are printed in the \emph{SPICE Output Log} (\keycap{Ctrl}+\keycap{L}).
 \end{enumerate}
 \guidefig{step05_directives}{The \texttt{.tran} block (1, active) and the \texttt{.ac} block (2, switched off), and the \emph{Edit Text} window: (3)~\emph{Comment} or \emph{SPICE directive}, (4)~\emph{OK}}

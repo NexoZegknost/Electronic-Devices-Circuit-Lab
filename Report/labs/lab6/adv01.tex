@@ -36,11 +36,17 @@ and 55\,$^\circ$C (full power $12^2/24 = 6$\,W). Simulate with \texttt{.step par
 \subsubsection*{Theoretical Calculation}
 \answerspace{7}
 \begin{solution}
-$V_S = 5.1\cdot10/(10+R_{NTC})$: 35\,$^\circ$C: 3.09\,V, $D = 9$\,\%, 0.5\,W; 40\,$^\circ$C: 3.33\,V, 33\,\%, 2.0\,W;
-45\,$^\circ$C: 3.55\,V, 55\,\%, 3.3\,W; 50\,$^\circ$C: 3.75\,V, 75\,\%, 4.5\,W; 55\,$^\circ$C: 3.93\,V, 93\,\%, 5.6\,W.
-Below 33\,$^\circ$C the fan is off; above 57\,$^\circ$C ($V_S > 4$\,V) it runs continuously.
+$V_S = 5.1\cdot10/(10+R_{NTC})$: 35\,$^\circ$C: 3.09\,V, $D = 9$\,\%, 0.5\,W;
+40\,$^\circ$C: 3.33\,V, 33\,\%, 2.0\,W;
+45\,$^\circ$C: 3.55\,V, 55\,\%, 3.3\,W;
+50\,$^\circ$C: 3.75\,V, 75\,\%, 4.5\,W;
+55\,$^\circ$C: 3.93\,V, 93\,\%, 5.6\,W.\par\smallskip
+Below 33\,$^\circ$C the fan is off;
+above 57\,$^\circ$C ($V_S > 4$\,V) it runs continuously.\par\smallskip
 LTspice: $D = 9.2/33.6/55.7/75.6/93.3$\,\% and $I_{fan} = 55/175/285/384/471$\,mA (average), i.e.\ $P_{fan} = 0.44/1.86/3.16/4.34/5.44$\,W at 35/40/45/50/55\,$^\circ$C.
 \end{solution}
+
+\videolink
 
 \subsubsection*{Simulation}
 \begin{spice}

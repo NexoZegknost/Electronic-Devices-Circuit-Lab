@@ -13,7 +13,7 @@ to a voltage divider, so every button produces its own voltage, which the microc
 In this exercise you design such a keypad with standard E24 resistors and use a Monte Carlo analysis to prove that
 the five buttons can still be told apart when the resistors have a real tolerance.
 
-\photofig{keypad_shield.jpg}{A real analog keypad: an LCD shield whose five buttons share one ADC pin}{source: Wikimedia Commons, see credits}
+\photofig{keypad_shield.jpg}{A real analog keypad: an LCD shield whose five buttons share one ADC pin}{Crackopl, CC BY-SA 3.0, \href{https://commons.wikimedia.org/?curid=26994146}{Wikimedia Commons}}
 
 \begin{knowledge}{Resistive keypads, ADC codes and tolerance analysis}
 \begin{itemize}[leftmargin=*,itemsep=2pt]
@@ -33,7 +33,7 @@ the five buttons can still be told apart when the resistors have a real toleranc
   \item \texttt{if(cond,a,b)} inside a value returns \texttt{a} when the condition is true. Here it models a push-button:
         1\,m$\Omega$ when pressed, 1\,G$\Omega$ when released.
 \end{itemize}
-\further{\href{https://www.analog.com/en/resources/technical-articles/how-to-model-statistical-tolerance-analysis.html}{ADI: Statistical tolerance analysis in LTspice} \textbullet\ \href{https://www.analog.com/en/resources/technical-articles/random-numbers-in-ltspice.html}{ADI: Random numbers and mc() in LTspice} \textbullet\ \href{https://www.analog.com/en/resources/technical-articles/ltspice-worst-case-circuit-analysis-with-minimal-simulations-runs.html}{ADI: Worst-case analysis in LTspice} \textbullet\ \href{https://en.wikipedia.org/wiki/Monte_Carlo_method}{Monte Carlo method}}
+\further{\href{https://www.analog.com/en/resources/technical-articles/how-to-model-statistical-tolerance-analysis.html}{ADI: Statistical tolerance analysis in LTspice}; \href{https://www.analog.com/en/resources/technical-articles/random-numbers-in-ltspice.html}{ADI: Random numbers and mc() in LTspice}; \href{https://www.analog.com/en/resources/technical-articles/ltspice-worst-case-circuit-analysis-with-minimal-simulations-runs.html}{ADI: Worst-case analysis in LTspice}; \href{https://en.wikipedia.org/wiki/Monte_Carlo_method}{Monte Carlo method}}
 \end{knowledge}
 
 \subsubsection*{Task}
@@ -94,8 +94,10 @@ Solving numerically, the bands start to overlap at a tolerance of about 19.5\,\%
 20\,\% resistors would not.
 \end{solution}
 
+\videolink
+
 \subsubsection*{Simulation}
-Place the schematic, then add the directives below. Run, open the \emph{SPICE Error Log} (\keycap{Ctrl}+\keycap{L}),
+Place the schematic, then add the directives below. Run, open the \emph{SPICE Output Log} (\keycap{Ctrl}+\keycap{L}),
 right-click and choose \emph{Plot .step'ed .meas data} to plot \texttt{v1}--\texttt{v5} against \texttt{run}.
 \begin{spice}
 .param tol=0.05
@@ -139,8 +141,10 @@ operating points, one per button.
         once, so their spread is smaller. Monte Carlo only estimates a probability: with 100 samples a rare failing
         combination can be missed, so a design is \emph{guaranteed} only by the worst-case calculation.
   \item $R_4\parallel R_5 = 15\text{k}\parallel39\text{k} = 10.83$\,k$\Omega$, $V = 5\cdot10.83/20.83 = 2.60$\,V (code 532), which is
-        above the 2.512\,V threshold and below 3.49\,V: the firmware reports button~4. Two pressed buttons always read as
-        the lower one or as a wrong one; real keypads therefore accept only one button at a time.
+        above the 2.512\,V threshold and below 3.49\,V: the firmware reports button~4.\par\smallskip
+Two pressed buttons always read as
+        the lower one or as a wrong one;
+real keypads therefore accept only one button at a time.
   \item Evenly spaced levels give the same, largest possible distance between neighbours, so every button has the
         same margin against tolerance, noise and ADC error.
 \end{enumerate}

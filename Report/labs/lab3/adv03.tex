@@ -12,7 +12,7 @@ it measures temperature with two bipolar transistors. When two identical BJTs ca
 of their base--emitter voltages is exactly proportional to the absolute temperature (PTAT). In this exercise you verify
 this law, turn it into a 10\,mV/K sensor, and combine it with $V_{BE}$ to obtain the famous ``bandgap'' reference voltage.
 
-\photofig{lm35.jpg}{An integrated temperature sensor (LM35/LM335 family) based on the PTAT principle}{source: Wikimedia Commons, see credits}
+\photofig{lm35.jpg}{An integrated temperature sensor (LM35/LM335 family) based on the PTAT principle}{Nevit Dilmen, CC BY-SA 3.0, \href{https://commons.wikimedia.org/?curid=30725281}{Wikimedia Commons}}
 
 \begin{knowledge}{Temperature behaviour of $V_{BE}$, the PTAT voltage and the bandgap reference}
 \begin{itemize}[leftmargin=*,itemsep=2pt]
@@ -30,7 +30,7 @@ this law, turn it into a 10\,mV/K sensor, and combine it with $V_{BE}$ to obtain
   \item \textbf{LTspice.} \texttt{.dc temp -20 100 1} sweeps the circuit temperature like a source.
         \texttt{.meas DC s DERIV V(x) AT=27} returns the slope $dV/dT$ at 27\,$^\circ$C.
 \end{itemize}
-\further{\href{https://en.wikipedia.org/wiki/Silicon_bandgap_temperature_sensor}{Silicon bandgap temperature sensor} \textbullet\ \href{https://en.wikipedia.org/wiki/Bandgap_voltage_reference}{Bandgap voltage reference} \textbullet\ \href{https://www.ti.com/product/LM35}{TI LM35 temperature sensor}}
+\further{\href{https://en.wikipedia.org/wiki/Silicon_bandgap_temperature_sensor}{Silicon bandgap temperature sensor}; \href{https://en.wikipedia.org/wiki/Bandgap_voltage_reference}{Bandgap voltage reference}; \href{https://www.ti.com/product/LM35}{TI LM35 temperature sensor}}
 \end{knowledge}
 
 \subsubsection*{Task}
@@ -55,7 +55,8 @@ forms $V_{BG} = V_{BE1} + K\,\Delta V_{BE}$.
 \answerspace{10}
 \begin{solution}
 (a) $T = 300.15$\,K, $V_T = 25.87$\,mV, $\ln 8 = 2.079$:
-$\Delta V_{BE} = 25.87\,\text{mV}\cdot2.079 = 53.79$\,mV; slope $= 86.17\,\mu\text{V/K}\cdot2.079 = 0.179$\,mV/K.
+$\Delta V_{BE} = 25.87\,\text{mV}\cdot2.079 = 53.79$\,mV;
+slope $= 86.17\,\mu\text{V/K}\cdot2.079 = 0.179$\,mV/K.\par\smallskip
 $V_{BE1} = V_T\ln(80\,\mu\text{A}/10^{-16}\,\text{A}) = 25.87\,\text{mV}\cdot27.41 = 0.709$\,V;
 $dV_{BE1}/dT \approx (0.709-1.11-3\cdot0.0259)/300.15 = -1.60$\,mV/K.
 
@@ -63,8 +64,14 @@ $dV_{BE1}/dT \approx (0.709-1.11-3\cdot0.0259)/300.15 = -1.60$\,mV/K.
 
 (c) $K = 1.60/0.179 = 8.9$; $V_{BG} = 0.709 + 8.9\cdot0.0538 = 1.19$\,V (the bandgap voltage).
 
-(d) \todo{insert the LTspice .meas values (dVBE27, slopePTAT, slopeVBE, Vout27, slopeBG) for K = 10 and for the calculated K}
+(d) LTspice at 27\,$^\circ$C: $\Delta V_{BE} = 53.78$\,mV, $d\Delta V_{BE}/dT = 0.179$\,mV/K,
+$dV_{BE1}/dT = -1.595$\,mV/K and $V_{out} = 3.001$\,V, independent of $K$.\par\smallskip
+With $K = 10$ the bandgap slope is $+0.197$\,mV/K (too much PTAT, as expected from $-1.595 + 10\cdot0.179$).\par\smallskip
+With the calculated $K = 8.9$ it drops to $-0.0005$\,mV/K: $V_{BG}$ is flat at about 1.187\,V, with a peak near
+27\,$^\circ$C and a small parabolic bow of about 2\,mV over $-20$\ldots$100\,^\circ$C.
 \end{solution}
+
+\videolink
 
 \subsubsection*{Simulation}
 \begin{spice}
@@ -81,15 +88,16 @@ $dV_{BE1}/dT \approx (0.709-1.11-3\cdot0.0259)/300.15 = -1.60$\,mV/K.
 Start with \texttt{K=10}: \texttt{slopeBG} is then slightly positive (too much PTAT). Replace $K$ with your value from (c)
 and run again; the curve of \texttt{V(vbg)} becomes almost flat, with a small parabolic bow (``bandgap curvature'').
 \end{tipbox}
-\simfig{adv03_sim}{$V_{BE1}$, $\Delta V_{BE}$, sensor output and bandgap voltage versus temperature (Advanced Exercise 3.A3)}
+\simfig{adv03_sim_1}{SPICE output log with $K = 10$: the bandgap slope is still positive (Advanced Exercise 3.A3)}
+\simfig{adv03_sim_2}{$V_{BE1}$, $\Delta V_{BE}$, sensor output and bandgap voltage versus temperature with $K = 8.9$ (Advanced Exercise 3.A3)}
 
 \subsubsection*{Theory vs. Simulation}
 \begin{comparison}[3]{Theory vs. simulation, Advanced Exercise 3.A3 (27\,$^\circ$C)}
-\cmprow{$\Delta V_{BE}$}{mV}{53.79}{\todo{LTspice}}{}
-\cmprow{$d\Delta V_{BE}/dT$}{mV/K}{0.179}{\todo{LTspice}}{}
-\cmprow{$dV_{BE1}/dT$}{mV/K}{$-1.60$}{\todo{LTspice}}{}
-\cmprow{Sensor output $V_{out}$}{V}{3.00}{\todo{LTspice}}{}
-\cmprow{$V_{BG}$ with calculated $K$}{V}{1.19}{\todo{LTspice}}{}
+\cmprow{$\Delta V_{BE}$}{mV}{53.79}{53.78}{0.02}
+\cmprow{$d\Delta V_{BE}/dT$}{mV/K}{0.179}{0.179}{0.00}
+\cmprow{$dV_{BE1}/dT$}{mV/K}{$-1.60$}{$-1.595$}{0.31}
+\cmprow{Sensor output $V_{out}$}{V}{3.00}{3.001}{0.04}
+\cmprow{$V_{BG}$ with calculated $K$}{V}{1.19}{$\approx 1.187$}{0.25}
 \end{comparison}
 
 \subsubsection*{Questions}

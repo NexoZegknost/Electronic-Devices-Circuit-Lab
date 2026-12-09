@@ -103,10 +103,12 @@ the non-inverting and inverting op-amp configurations in Exercise~4.1.}
   \item \textbf{Finite open-loop gain effect ($A_{OL} = 100\,\mathrm{kV/V}$):}
         In LTspice's \texttt{opamp.sub} model, the finite open-loop DC gain
         $A_{OL} = 10^5$ requires a tiny differential input voltage $V_d =
-        V_{\text{out}} / A_{OL}$ to sustain the output. In Part~A,
+        V_{\text{out}} / A_{OL}$ to sustain the output.\par\smallskip
+In Part~A,
         $V_{d,A} = 3.99992\,\mathrm{V} / 10^5 = 40.0\,\mu\mathrm{V}$, so
         $V_{\text{inn},A} = 2.00000 - 0.00004 = 1.99996\,\mathrm{V}$ and
-        $V_{\text{out},A} = 3.99992\,\mathrm{V}$ ($-0.002\%$ error). In Part~B,
+        $V_{\text{out},A} = 3.99992\,\mathrm{V}$ ($-0.002\%$ error).\par\smallskip
+In Part~B,
         $V_{\text{inn},B} = -V_{\text{out},B} / A_{OL} = 1.99996\,\mathrm{V} / 10^5
         = 20.02\,\mu\mathrm{V}$, resulting in $V_{\text{out},B} = -1.99996\,\mathrm{V}$
         ($-0.002\%$ error).

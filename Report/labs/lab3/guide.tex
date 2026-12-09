@@ -56,8 +56,8 @@ Saturation: & $V_{BE} \approx 0.7\,\mathrm{V}$ and $V_{BC} > 0$ ($V_{CE} < V_{BE
 .dc V2 0 10 0.05 I1 0 100u 20u
 \end{spice}
         The first source (\texttt{V2}, $V_{CE}$) is the inner sweep forming the x-axis ($0\,\mathrm{V}$ to $10\,\mathrm{V}$ in $50\,\mathrm{mV}$ steps); the second source (\texttt{I1}, $I_B$) is the outer sweep generating one curve per base current ($0$, $20$, $40$, $60$, $80$, $100\,\mu\mathrm{A}$).
-  \item Run (\texttt{Alt+R}), tile the windows vertically, and click the collector pin of \texttt{Q1} (or press \texttt{A} and select \texttt{Ic(Q1)}) to plot the family of collector curves \circnum{3}.
-  \item Click \texttt{Ic(Q1)} at the top of the plot (or press \texttt{C}) to attach \textit{Cursor~1} \circnum{4}. Use the \texttt{Up}/\texttt{Down} arrow keys to step to the fourth curve ($I_B = 60\,\mu\mathrm{A}$) and move the cursor to \texttt{Horz: 5V} in the flat active region to verify \texttt{Vert: 6.00\,mA} ($I_C = \beta I_B = 100 \times 60\,\mu\mathrm{A}$).
+  \item Run (\texttt{Alt+R}), tile the windows vertically, and click the collector pin of \texttt{Q1} (or press \texttt{A} in the waveform window and select \texttt{Ic(Q1)}) to plot the family of collector curves \circnum{3}.
+  \item Click \texttt{Ic(Q1)} at the top of the plot (or press \texttt{C} in the waveform window) to attach \textit{Cursor~1} \circnum{4}. Use the \texttt{Up}/\texttt{Down} arrow keys to step to the fourth curve ($I_B = 60\,\mu\mathrm{A}$) and move the cursor to \texttt{Horz: 5V} in the flat active region to verify \texttt{Vert: 6.00\,mA} ($I_C = \beta I_B = 100 \times 60\,\mu\mathrm{A}$).
 \end{enumerate}
 \guidefig{step03_nested_dc}{BJT output characteristics $I_C(V_{CE})$ generated with \texttt{.dc V2 0 10 0.05 I1 0 100u 20u}: steep saturation knee near $V_{CE}=0\,\mathrm{V}$, flat active plateaus, and Cursor~1 reading \texttt{6.00\,mA} at $V_{CE}=5\,\mathrm{V}$ ($I_B = 60\,\mu\mathrm{A}$).}
 
@@ -65,8 +65,8 @@ Saturation: & $V_{BE} \approx 0.7\,\mathrm{V}$ and $V_{BC} > 0$ ($V_{CE} < V_{BE
 \begin{enumerate}[itemsep=2pt]
   \item Using the same common-emitter circuit from Step~2, right-click the \texttt{.model} directive and parameterize \texttt{BF} in curly braces: \texttt{.model QLAB NPN(IS=1e-16 BF=\{beta\} BR=1)} \circnum{1}.
   \item Add the directive \texttt{.step param beta list 50 100 150} \circnum{2} while keeping \texttt{.op} on the schematic, and run (\texttt{Alt+R}). Because \texttt{.op} is paired with \texttt{.step}, LTspice uses \texttt{beta} as the horizontal axis of the plot window.
-  \item Choose \textit{Window $\rightarrow$ Tile Vertically} to view the plot and schematic side by side. Click the collector pin of \texttt{Q1} (or press \texttt{A} and select \texttt{Ic(Q1)}) to plot collector current versus $\beta$ \circnum{3}.
-  \item Click the trace name \texttt{Ic(Q1)} at the top of the plot (or press \texttt{C}) to attach \textit{Cursor~1} \circnum{4}, and use the \textit{Left}/\textit{Right} arrow keys to move to \texttt{Horz: 100} (\texttt{Vert: 3.905\,mA}), verifying linear scaling of $I_C$ with $\beta$ in the active region.
+  \item Choose \textit{Window $\rightarrow$ Tile Vertically} to view the plot and schematic side by side. Click the collector pin of \texttt{Q1} (or press \texttt{A} in the waveform window and select \texttt{Ic(Q1)}) to plot collector current versus $\beta$ \circnum{3}.
+  \item Click the trace name \texttt{Ic(Q1)} at the top of the plot (or press \texttt{C} in the waveform window) to attach \textit{Cursor~1} \circnum{4}, and use the \textit{Left}/\textit{Right} arrow keys to move to \texttt{Horz: 100} (\texttt{Vert: 3.905\,mA}), verifying linear scaling of $I_C$ with $\beta$ in the active region.
 \end{enumerate}
 \guidefig{step04_step}{Parametric sweep of $\beta_F$ using \texttt{.step param beta list 50 100 150} and \texttt{.op}: \texttt{Ic(Q1)} plotted against \texttt{beta} with Cursor~1 reading \texttt{3.905\,mA} at $\beta = 100$.}
 

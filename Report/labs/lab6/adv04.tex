@@ -13,7 +13,7 @@ itself be isolated, otherwise the ground of side~B is connected to side~A again.
 driven at 100\,kHz by a push-pull stage (integrated circuits such as the TI SN6505 do exactly this), followed by a rectifier
 (Lab~2) and a regulator.
 
-\photofig{isolated_dcdc.jpg}{A small isolated DC--DC converter module with its transformer}{source: Wikimedia Commons, see credits}
+\photofig{isolated_dcdc.jpg}{A DC--DC power module (TI PTH08T255W, a non-isolated type); an isolated supply also needs a transformer}{Razor512, CC BY 2.0, \href{https://commons.wikimedia.org/?curid=105320365}{Wikimedia Commons}}
 
 \begin{knowledge}{Push-pull converter, transformers in LTspice and regulation}
 \begin{itemize}[leftmargin=*,itemsep=2pt]
@@ -28,7 +28,7 @@ driven at 100\,kHz by a push-pull stage (integrated circuits such as the TI SN65
         A Zener shunt regulator then gives 12\,V, at the cost of efficiency: the Zener current is wasted.
   \item The galvanic isolation is kept because the only link between the sides is the magnetic field of the transformer.
 \end{itemize}
-\further{\href{https://en.wikipedia.org/wiki/Push-pull_converter}{Push--pull converter} \textbullet\ \href{https://www.ti.com/product/SN6505B}{TI SN6505B transformer driver}}
+\further{\href{https://en.wikipedia.org/wiki/Push-pull_converter}{Push--pull converter}; \href{https://www.ti.com/product/SN6505B}{TI SN6505B transformer driver}}
 \end{knowledge}
 
 \subsubsection*{Task}
@@ -50,18 +50,26 @@ driven at 100\,kHz by a push-pull stage (integrated circuits such as the TI SN65
 \subsubsection*{Theoretical Calculation}
 \answerspace{10}
 \begin{solution}
-(a) $n = \sqrt{1.96/1} = 1.4$; secondary $\pm16.8$\,V; rectified $16.8 - 2\cdot0.25 \approx 16.3$\,V; $V_{CCB} \approx 12$\,V.
-$I_{RS} = (16.3-12)/220 = 19.5$\,mA, $I_L = 12/2.4\,\text{k} = 5$\,mA, $I_Z = 14.5$\,mA.
+(a) $n = \sqrt{1.96/1} = 1.4$;
+secondary $\pm16.8$\,V; rectified $16.8 - 2\cdot0.25 \approx 16.3$\,V;
+$V_{CCB} \approx 12$\,V.
+$I_{RS} = (16.3-12)/220 = 19.5$\,mA, $I_L = 12/2.4\,\text{k} = 5$\,mA, $I_Z = 14.5$\,mA.\par\smallskip
 $P_{out} = 12\cdot5\,\text{mA} = 60$\,mW, $P_{in} \approx 16.3\cdot19.5\,\text{mA}/\eta_{conv} \approx 0.32$\,W, so the overall efficiency is only
-about 18\,\%: almost all the power is burnt in $R_S$ and the Zener. An LDO regulator and a smaller turns ratio would do much better.
+about 18\,\%: almost all the power is burnt in $R_S$ and the Zener.\par\smallskip
+An LDO regulator and a smaller turns ratio would do much better.
 
-(b) Ripple at 200\,kHz: $19.5\,\text{mA}/(200\,\text{kHz}\cdot10\,\mu\text{F}) \approx 10$\,mV.
-Magnetising ripple: $12\cdot4.9\,\mu\text{s}/1\,\text{mH} = 59$\,mA. Ideal drain voltage when OFF: $2V_{CCA} = 24$\,V.
+(b) Ripple at 200\,kHz: $19.5\,\text{mA}/(200\,\text{kHz}\cdot10\,\mu\text{F}) \approx 10$\,mV.\par\smallskip
+Magnetising ripple: $12\cdot4.9\,\mu\text{s}/1\,\text{mH} = 59$\,mA.\par\smallskip
+Ideal drain voltage when OFF: $2V_{CCA} = 24$\,V.
 
-(c) LTspice for $R_L = 1.2/2.4/10$\,k$\Omega$: $V_{rect} = 16.338/16.340/16.340$\,V, ripple $=1.2$\,mV (about $-88$\,\% below the 10\,mV estimate, because the real ripple current is smaller), $V_{CCB} = 12.28/12.34/12.37$\,V, $I_{in} = 26.0/25.6/25.4$\,mA and efficiency $40/21/5$\,\%. The drain voltage shows start-up spikes of several kV in the ideal-switch model.
-The simulated drain peak is much higher than 24\,V: the 0.1\,\% leakage inductance and the dead time produce spikes. A real
+(c) LTspice for $R_L = 1.2/2.4/10$\,k$\Omega$: $V_{rect} = 16.338/16.340/16.340$\,V, ripple $=1.2$\,mV (about $-88$\,\% below the 10\,mV estimate, because the real ripple current is smaller), $V_{CCB} = 12.28/12.34/12.37$\,V, $I_{in} = 26.0/25.6/25.4$\,mA and efficiency $40/21/5$\,\%.\par\smallskip
+The drain voltage shows start-up spikes of several kV in the ideal-switch model.\par\smallskip
+The simulated drain peak is much higher than 24\,V: the 0.1\,\% leakage inductance and the dead time produce spikes.\par\smallskip
+A real
 design adds an RC snubber or a clamp, or uses a transformer with tighter coupling.
 \end{solution}
+
+\videolink
 
 \subsubsection*{Simulation}
 \begin{spice}
@@ -79,6 +87,7 @@ K1 LP1 LP2 LS 0.999
 .meas TRAN Pout AVG V(vb,gb)*I(RLOAD) FROM 2m TO 3m
 .meas TRAN eff PARAM Pout/(12*Iin)
 \end{spice}
+Plot preset for this exercise (waveform window: right-click $\rightarrow$ \emph{Open Plot Settings File}): \href{https://drive.google.com/file/d/1Hfb1yhRvHZGf2EerNuPvpZlxJNf4OtAH/view?usp=sharing}{Adv04 plot preset}.
 \simfig{adv04_sim}{Drain voltages, secondary voltage and regulated output of the push-pull supply (Advanced Exercise 6.A4)}
 
 \subsubsection*{Theory vs. Simulation}
@@ -88,3 +97,29 @@ K1 LP1 LP2 LS 0.999
 \cmprow{Ripple on $C_3$ (peak-to-peak)}{mV}{10}{1.21}{$-87.9$}
 \cmprow{Overall efficiency}{\%}{$\approx 18$}{20.7}{14.7}
 \end{comparison}
+
+\subsubsection*{Questions}
+\begin{enumerate}[itemsep=2pt]
+  \item Why must the primary be switched in push-pull instead of being fed directly from $V_{CCA}$? Which part of the circuit
+        keeps side~A and side~B isolated?
+  \item Compare the efficiency and the input current for the three loads. Why does the efficiency drop so much at light load?
+  \item Estimate the smallest $R_L$ for which the Zener can still regulate the output.
+  \item Why is the simulated drain-voltage peak much higher than $2V_{CCA}$, and how can it be reduced?
+\end{enumerate}
+\answerspace{8}
+\begin{solution}
+\begin{enumerate}[itemsep=2pt]
+  \item A transformer only passes a changing flux: with a DC voltage the magnetising current would rise until it is limited by
+        the resistance of the circuit. The two MOSFETs apply $+V_{CCA}$ and $-V_{CCA}$ in turn. The isolation is given by the
+        transformer, because the primary and the secondary are linked only by the magnetic field.
+  \item The input current stays almost constant (26.0, 25.6 and 25.4\,mA) while the efficiency falls from 40 to 21 and 5\,\%.
+        The shunt regulator draws about the same current through $R_S$ for every load, and the Zener absorbs what the load
+        does not take.
+  \item Regulation is lost when the load takes all the current of $R_S$:
+        $I_{L,\max} \approx (16.3-12)/220 = 19.5$\,mA, so $R_{L,\min} \approx 12/19.5\,\text{mA} \approx 615\,\Omega$.
+        In practice $R_L$ must be somewhat larger, because the Zener needs a minimum current.
+  \item The leakage inductance ($K = 0.999 < 1$) keeps its current when a MOSFET turns off, and during the dead time that
+        current has no easy path, so the drain voltage spikes. An RC snubber, a clamp or a transformer with tighter coupling
+        reduces the peak.
+\end{enumerate}
+\end{solution}

@@ -8,6 +8,8 @@ Investigate how ambient temperature shifts the forward $I_D$--$V_D$ characterist
 \task{Construct a series circuit consisting of a DC sweep source $V_1$, a $100\,\Omega$ current-limiting resistor $R_1$, and a \texttt{1N4148} diode $D_1$ connected from node \texttt{d} to ground. Sweep $V_1$ from $0\text{ V}$ to $1\text{ V}$ in $1\text{ mV}$ steps across temperatures $T \in \{-25,\ 0,\ 25,\ 50,\ 75,\ 100,\ 125\}\,^\circ\text{C}$. Plot the family of $I_D$ versus $V_D = V(\texttt{d})$ curves and measure $V_F$ at a constant forward current of $I_D = 1\text{ mA}$ for each temperature.}
 \circuitfig{adv01}{Circuit of Advanced Exercise 2.A1}
 
+\videolink
+
 \subsubsection*{Simulation}
 \begin{spice}
 .dc V1 0 1 1m
@@ -25,7 +27,9 @@ Investigate how ambient temperature shifts the forward $I_D$--$V_D$ characterist
 \answerspace{6}
 \begin{solution}
 \begin{enumerate}[itemsep=2pt]
-  \item As temperature rises from $-25\,^\circ\text{C}$ to $125\,^\circ\text{C}$, the entire $I_D$--$V_D$ curve shifts steadily to the left. At $I_D = 1\text{ mA}$, the \texttt{1N4148} forward voltage drops from $V_F(-25\,^\circ\text{C}) = 0.688\text{ V}$ through $V_F(25\,^\circ\text{C}) = 0.589\text{ V}$ down to $V_F(125\,^\circ\text{C}) = 0.384\text{ V}$. The average temperature coefficient across the $150\,^\circ\text{C}$ span is
+  \item As temperature rises from $-25\,^\circ\text{C}$ to $125\,^\circ\text{C}$, the entire $I_D$--$V_D$ curve shifts steadily to the left.\par\smallskip
+At $I_D = 1\text{ mA}$, the \texttt{1N4148} forward voltage drops from $V_F(-25\,^\circ\text{C}) = 0.688\text{ V}$ through $V_F(25\,^\circ\text{C}) = 0.589\text{ V}$ down to $V_F(125\,^\circ\text{C}) = 0.384\text{ V}$.\par\smallskip
+The average temperature coefficient across the $150\,^\circ\text{C}$ span is
   \[
     \frac{\Delta V_F}{\Delta T} = \frac{0.384 - 0.688}{125 - (-25)} = -2.03\text{ mV}/^\circ\text{C},
   \]
